@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createCastVfxPlayer, type VfxJob } from "./castVfxPlayer.ts";
+import type { CastVfxPlayer } from "./castVfxPlayer.ts";
 import { CastVfxBridge } from "./CastVfxBridge.tsx";
 import type { RoomColors } from "./roomColors.ts";
 import type { DungeonLayout } from "../../adapter.ts";
@@ -23,7 +23,8 @@ interface Props {
   readonly onHoverEntity: (hit: PickHit | null) => void;
   /** Called once the renderer exists and the first frame can draw. */
   readonly onReady?: () => void;
-  readonly vfxJobs: readonly VfxJob[];
+  /** Plays every cast and undo effect; owned by the dungeon so it outlives this scene. */
+  readonly vfxPlayer: CastVfxPlayer;
   readonly onTallyFlash?: (active: boolean) => void;
 }
 const NO_FLASH = (): void => undefined;
@@ -31,7 +32,7 @@ const NO_ENTITY_STATES: ReadonlyMap<string, EntityVisualState> = new Map();
 const NO_BATCHES: readonly MonsterBatch[] = [];
 export function DungeonScene({
   layout, entityStates = NO_ENTITY_STATES, selectedEntityId, onSelectEntity, onHoverEntity, onReady,
-  vfxJobs, onTallyFlash = NO_FLASH,
+  vfxPlayer: player, onTallyFlash = NO_FLASH,
 }: Props) {
   const canvasRef    = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -44,11 +45,7 @@ export function DungeonScene({
     onHoverEntity(hit);
   }, [onHoverEntity]);
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // One player per scene: its jobs and ownership outlive every rebuild of the monster batches.
-  const [player] = useState(createCastVfxPlayer);
-  player.sync(vfxJobs);
-  // No ticks run under Reduced_Motion, so no effect owns a monster there.
-  const vfxOwner = useCallback((id: string) => (reducedMotion ? null : player.ownerOf(id)), [player, reducedMotion]);
+  const vfxOwner = useCallback((id: string) => player.ownerOf(id), [player]);
   const {
     handleRoomTick, handleEntityTick, handleOverlayTick, handleAtmosphereTick, handleVfxTick, runTicks,
   } = useTickRegistry();

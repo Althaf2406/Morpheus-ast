@@ -1,5 +1,5 @@
 import { Suspense, useMemo } from "react";
-import type { VfxJob } from "./castVfxPlayer.ts";
+import type { CastVfxPlayer } from "./castVfxPlayer.ts";
 import type { DungeonLayout, NecroCompilerAdapter } from "../../adapter.ts";
 import type { EntityVisualState } from "../../entities/entityTransition.ts";
 import { LazyScene } from "../../engine/LazyScene.tsx";
@@ -13,7 +13,7 @@ interface Props {
   readonly entityStates: ReadonlyMap<string, EntityVisualState>;
   readonly selectedEntityId: string | null;
   readonly loaded: boolean;
-  readonly vfxJobs: readonly VfxJob[];
+  readonly vfxPlayer: CastVfxPlayer;
   readonly onTallyFlash: (active: boolean) => void;
   readonly onSelectEntity: (entityId: string | null) => void;
   readonly onHoverEntity: (hit: PickHit | null) => void;
@@ -40,7 +40,7 @@ export function SceneRegion(props: Props) {
           onSelectEntity={props.onSelectEntity}
           onHoverEntity={props.onHoverEntity}
           onReady={onSceneReady}
-          vfxJobs={props.vfxJobs}
+          vfxPlayer={props.vfxPlayer}
           onTallyFlash={props.onTallyFlash}
         />
       </Suspense>

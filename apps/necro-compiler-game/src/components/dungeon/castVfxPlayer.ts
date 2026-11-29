@@ -11,12 +11,14 @@ export const VFX_LOCATE_WAIT_MS = 2000;
 const MS_PER_SECOND = 1000;
 type PlayedLayer = Pick<CastVfxLayer, "setPending" | "tick">;
 export interface CastVfxPlayer {
-  /** Enqueues the jobs not seen before. */
+  /** Enqueues the jobs not seen before; with no layer attached they are skipped (nothing could show them). */
   sync(jobs: readonly VfxJob[]): void;
   /** Starts the next job on the first tick that can show it, and runs the layer on the shared clock. */
   tick(time: number, layer: PlayedLayer, canLocate: (entityId: string) => boolean): void;
-  /** Continues the running job on a freshly built layer. */
-  rebind(layer: PlayedLayer): void;
+  /** A layer that ticks the player; continues the running job on it (a rebuild of the layer). */
+  attach(layer: PlayedLayer): void;
+  /** The layer is gone. Unless another attaches in the same task, every job is dropped. */
+  detach(): void;
   /** The job on screen, if any. */
   current(): VfxJob | null;
   /**
@@ -24,6 +26,13 @@ export interface CastVfxPlayer {
    * monster and the entity driver holds its pre-effect pose (CAST: alive, UNDO: gone).
    */
   ownerOf(entityId: string): VfxDirection | null;
+  /**
+   * True when the layout may be rebuilt: no effect plays, and the next one (if any) is an undo,
+   * whose monster only exists again after the rebuild. A cast effect needs its monster in place.
+   */
+  readyForLayout(): boolean;
+  /** Called whenever `readyForLayout` may have changed. */
+  subscribe(listener: () => void): () => void;
 }
 const pendingOf = (job: VfxJob): VfxPending => ({ kind: job.kind, entityId: job.entityId });
 /**
@@ -36,13 +45,19 @@ export function createCastVfxPlayer(durationMs = CAST_VFX_DURATION_MS): CastVfxP
   let queue: readonly VfxJob[] = [];
   let active: { readonly job: VfxJob; readonly start: number } | null = null;
   let waitingSince: number | null = null;
+  let attached = false;
+  const listeners = new Set<() => void>();
+  const notify = (): void => listeners.forEach((listener) => listener());
   return {
     sync(jobs) {
       const fresh = jobs.filter((job) => job.id > seen);
+      if (fresh.length === 0) return;
       for (const job of fresh) seen = Math.max(seen, job.id);
-      queue = [...queue, ...fresh];
+      if (attached) queue = [...queue, ...fresh];
+      notify();
     },
     tick(time, layer, canLocate) {
+      const before = queue.length + (active === null ? 0 : 1);
       if (active === null && queue.length > 0) {
         const [next, ...rest] = queue;
         if (canLocate(next.entityId)) {
@@ -63,14 +78,31 @@ export function createCastVfxPlayer(durationMs = CAST_VFX_DURATION_MS): CastVfxP
         active = null;
         layer.setPending(null);
       }
+      if (queue.length + (active === null ? 0 : 1) !== before) notify();
+    },
+    attach(layer) {
+      attached = true;
+      if (active !== null) layer.setPending(pendingOf(active.job), active.start);
+    },
+    detach() {
+      attached = false;
+      // A rebuild detaches and re-attaches in one React commit; only a real unmount drops the jobs.
+      queueMicrotask(() => {
+        if (attached || (active === null && queue.length === 0)) return;
+        active = null;
+        queue = [];
+        notify();
+      });
     },
     current: () => active?.job ?? null,
     ownerOf(entityId) {
       if (active?.job.entityId === entityId) return active.job.kind;
       return queue.find((job) => job.entityId === entityId)?.kind ?? null;
     },
-    rebind(layer) {
-      if (active !== null) layer.setPending(pendingOf(active.job), active.start);
+    readyForLayout: () => active === null && (queue.length === 0 || queue[0].kind === "UNDO"),
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
     },
   };
 }

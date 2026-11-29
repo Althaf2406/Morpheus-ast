@@ -28,6 +28,7 @@ function harness() {
     locate: () => ({ position: new THREE.Vector3(0, 1, 0), radius: 1 }),
   });
   const player = createCastVfxPlayer();
+  player.attach(layer);
   /** One frame: the entity driver writes the settled state first, then the effect layer runs last. */
   const frame = (ms: number, driverDissolve: number) => {
     shown.dissolve = driverDissolve;

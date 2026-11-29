@@ -50,10 +50,12 @@ export function CastVfxBridge({
       shake: (dx, dy) => { rig.dom.style.transform = dx === 0 && dy === 0 ? "" : `translate(${dx}px, ${dy}px)`; },
     });
     // A rebuild (the layout refreshes right after an undo) continues the effect where it was.
-    player.rebind(layer);
+    // No ticks run under Reduced_Motion: the player stays detached and every job is skipped.
+    if (!reducedMotion) player.attach(layer);
     onTickUpdate((t) => player.tick(t, layer, (id) => locateInstance(batches, id) !== null));
     return () => {
       onTickUpdate(null);
+      player.detach();
       layer.dispose();
     };
   }, [rig, batches, rooms, positions, player, reducedMotion, colorsRef, onTickUpdate]);

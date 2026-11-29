@@ -1,24 +1,33 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import type { DungeonLayout, NecroCompilerAdapter } from "../adapter.ts";
-import { CAST_VFX_DURATION_MS } from "../components/dungeon/castVfx.ts";
-import { VFX_LOCATE_WAIT_MS, type VfxJob } from "../components/dungeon/castVfxPlayer.ts";
-/** A cast's layout refresh waits for its effect to end, even when the effect starts a few frames late. */
-const CAST_REFRESH_MS = CAST_VFX_DURATION_MS + VFX_LOCATE_WAIT_MS / 2;
-/** Rebuilds the layout once per requested effect: right away for an undo, after the effect for a cast. */
+import type { CastVfxPlayer, VfxJob } from "../components/dungeon/castVfxPlayer.ts";
+/**
+ * Rebuilds the layout once after each batch of spells, never while an effect needs the old one:
+ * a cast's monster stays in the scene until its effect has finished, and an undo rebuilds first so
+ * its monster exists again for the reform effect. With no scene attached the rebuild is immediate.
+ */
 export function useLayoutRefresh(
   adapter: NecroCompilerAdapter,
   setLayout: (layout: DungeonLayout) => void,
-  jobs: readonly VfxJob[]
+  jobs: readonly VfxJob[],
+  player: CastVfxPlayer
 ): void {
   const handled = useRef(-1);
-  const timers = useRef<number[]>([]);
-  const latest = jobs.length === 0 ? undefined : jobs[jobs.length - 1];
-  useEffect(() => {
+  const dirty = useRef(false);
+  const flush = useRef(() => {});
+  flush.current = () => {
+    if (!dirty.current || !player.readyForLayout()) return;
+    dirty.current = false;
+    setLayout(adapter.buildDungeonLayout());
+  };
+  useLayoutEffect(() => player.subscribe(() => flush.current()), [player]);
+  // A layout effect: the player owns the monster before the next animation frame can draw it purified.
+  useLayoutEffect(() => {
+    player.sync(jobs);
+    const latest = jobs.length === 0 ? undefined : jobs[jobs.length - 1];
     if (latest === undefined || latest.id <= handled.current) return;
     handled.current = latest.id;
-    const refresh = (): void => setLayout(adapter.buildDungeonLayout());
-    if (latest.kind === "UNDO") refresh();
-    else timers.current.push(window.setTimeout(refresh, CAST_REFRESH_MS));
-  }, [adapter, setLayout, latest]);
-  useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
+    dirty.current = true;
+    flush.current();
+  }, [player, jobs]);
 }

@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import type { FindingCategoryTag } from "./components/dungeon/roomTint.ts";
 import type { DungeonLayout, NecroCompilerAdapter } from "./adapter.ts";
+import { createCastVfxPlayer } from "./components/dungeon/castVfxPlayer.ts";
 import { useVfxJobs } from "./components/dungeon/useVfxJobs.ts";
 import { SceneRegion } from "./components/dungeon/SceneRegion.tsx";
 import { DungeonPanels } from "./components/panels/DungeonPanels.tsx";
@@ -42,7 +43,9 @@ export function Dungeon(props: DungeonProps) {
   const game = useSpellGame(layout, adapter);
   const { state } = game;
   const vfxJobs = useVfxJobs(state.history);
-  useLayoutRefresh(adapter, setLayout, vfxJobs);
+  // One player per dungeon: it outlives scene rebuilds and tells the layout refresh when to run.
+  const [player] = useState(createCastVfxPlayer);
+  useLayoutRefresh(adapter, setLayout, vfxJobs, player);
   const inspector = useInspectorOpen();
   // Re-read when a spell is cast or undone, or the layout is refreshed.
   const telemetry = useMemo(
@@ -79,7 +82,7 @@ export function Dungeon(props: DungeonProps) {
           entityStates={state.states}
           selectedEntityId={state.selectedId}
           loaded={loaded}
-          vfxJobs={vfxJobs}
+          vfxPlayer={player}
           onTallyFlash={setFlash}
           onSelectEntity={game.select}
           onHoverEntity={NO_HOVER}
@@ -106,3 +109,4 @@ export function Dungeon(props: DungeonProps) {
     </div>
   );
 }
+

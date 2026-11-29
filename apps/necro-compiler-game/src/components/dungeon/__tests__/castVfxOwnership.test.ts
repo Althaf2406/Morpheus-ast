@@ -26,12 +26,13 @@ function scene(state: EntityVisualState, jobs: readonly VfxJob[], locatable = tr
   if (state === "ALIVE") { states.set("e", "PURIFIED"); driver.sync(0); }
   // The spell resolves within one tick: the state is final before the first frame of the effect.
   states.set("e", state);
-  player.sync(jobs);
   const monsters = createMonsterVfxSink([batch]);
   const layer = createCastVfxLayer({
     scene: new THREE.Scene(), reducedMotion: false, locate: (id) => locateInstance([batch], id),
     sink: { ...monsters, setRoomTintFade() {}, setTallyFlash() {} },
   });
+  player.attach(layer);
+  player.sync(jobs);
   const base = batch.baseMatrices[0];
   const baseScale = new THREE.Vector3().setFromMatrixScale(base).x;
   /** One frame in the render loop's order: the entity driver, then the effect. */
