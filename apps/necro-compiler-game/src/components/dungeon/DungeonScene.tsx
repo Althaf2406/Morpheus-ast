@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { PendingSpell } from "../../spells/spellState.ts";
+import type { VfxJob } from "./castVfxPlayer.ts";
 import { CastVfxBridge } from "./CastVfxBridge.tsx";
 import type { RoomColors } from "./roomColors.ts";
 import type { DungeonLayout } from "../../adapter.ts";
@@ -24,7 +24,7 @@ interface Props {
   readonly onHoverEntity: (hit: PickHit | null) => void;
   /** Called once the renderer exists and the first frame can draw. */
   readonly onReady?: () => void;
-  readonly pending?: PendingSpell | null;
+  readonly vfxJobs: readonly VfxJob[];
   readonly onTallyFlash?: (active: boolean) => void;
 }
 const NO_FLASH = (): void => undefined;
@@ -34,7 +34,7 @@ const NO_BATCHES: readonly MonsterBatch[] = [];
 
 export function DungeonScene({
   layout, entityStates = NO_ENTITY_STATES, selectedEntityId, onSelectEntity, onHoverEntity, onReady,
-  pending = null, onTallyFlash = NO_FLASH,
+  vfxJobs, onTallyFlash = NO_FLASH,
 }: Props) {
   const canvasRef    = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -137,7 +137,7 @@ export function DungeonScene({
             batches={batches}
             rooms={layout.rooms}
             positions={positions}
-            pending={pending}
+            vfxJobs={vfxJobs}
             colorsRef={colorsRef}
             reducedMotion={reducedMotion}
             onTallyFlash={onTallyFlash}

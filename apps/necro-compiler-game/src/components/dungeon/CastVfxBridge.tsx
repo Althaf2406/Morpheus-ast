@@ -1,9 +1,8 @@
 import { useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 import type { DungeonRoom } from "../../adapter.ts";
-import type { PendingSpell } from "../../spells/spellState.ts";
-import { CAST_VFX_DURATION_MS } from "./castVfx.ts";
-import { createCastVfxLayer, type CastVfxSink, type VfxPending } from "./castVfxLayer.ts";
+import { createCastVfxLayer, type CastVfxSink } from "./castVfxLayer.ts";
+import { createCastVfxPlayer, type VfxJob } from "./castVfxPlayer.ts";
 import type { DungeonRig } from "./dungeonRig.ts";
 import type { MonsterBatch } from "./entityMeshes.ts";
 import { locateInstance } from "./monsterPicker.ts";
@@ -15,26 +14,22 @@ interface Props {
   readonly rooms:          readonly DungeonRoom[];
   /** Room origins; a room's floor sits at its origin height. */
   readonly positions:      ReadonlyMap<string, THREE.Vector3>;
-  /** `SpellState.pending`: read only. */
-  readonly pending:        PendingSpell | null;
+  /** Every cast and undo requested so far; each plays once, to the end, however fast the spell resolved. */
+  readonly vfxJobs:        readonly VfxJob[];
   readonly colorsRef:      MutableRefObject<RoomColors | null>;
   readonly reducedMotion:  boolean;
   readonly onTallyFlash:   (active: boolean) => void;
   readonly onTickUpdate:   (tick: ((t: number) => void) | null) => void;
 }
-const MS_PER_SECOND = 1000;
 
-/** Mounts the Cast_VFX layer and feeds it from `pending`. A finished spell keeps playing for its full duration. Renders nothing. */
+/** Mounts the Cast_VFX layer and plays its jobs on the shared clock. The effect owns its monster until it ends. Renders nothing. */
 export function CastVfxBridge({
-  rig, batches, rooms, positions, pending, colorsRef, reducedMotion, onTallyFlash, onTickUpdate,
+  rig, batches, rooms, positions, vfxJobs, colorsRef, reducedMotion, onTallyFlash, onTickUpdate,
 }: Props) {
-  const wantRef = useRef(pending);
-  wantRef.current = pending;
+  const playerRef = useRef(createCastVfxPlayer());
+  playerRef.current.sync(vfxJobs);
   const flashRef = useRef(onTallyFlash);
   flashRef.current = onTallyFlash;
-  // Survive a rebuild of the layer (the layout refreshes right after an undo).
-  const shownRef = useRef<VfxPending | null>(null);
-  const startRef = useRef(0);
   useEffect(() => {
     const roomOf = (id: string): string | null =>
       rooms.find((r) => r.entities.some((e) => e.entityId === id))?.id ?? null;
@@ -80,7 +75,7 @@ export function CastVfxBridge({
       setRoomTintFade(entityId, value) {
         const room = entityId === null ? null : roomOf(entityId);
         // The fade always runs from the old tint to the new one: reversed for an undo.
-        const weight = shownRef.current?.kind === "UNDO" ? 1 - value : value;
+        const weight = playerRef.current.current()?.kind === "UNDO" ? 1 - value : value;
         colorsRef.current?.setFade(room, weight);
       },
       setTallyFlash: (active) => flashRef.current(active),
@@ -92,20 +87,9 @@ export function CastVfxBridge({
       shake: (dx, dy) => { rig.dom.style.transform = dx === 0 && dy === 0 ? "" : `translate(${dx}px, ${dy}px)`; },
     });
     // A rebuild (the layout refreshes right after an undo) continues the effect where it was.
-    if (shownRef.current !== null) layer.setPending(shownRef.current, startRef.current);
-    onTickUpdate((t) => {
-      const want = wantRef.current;
-      if (want !== null && want !== shownRef.current) {
-        shownRef.current = want;
-        startRef.current = t;
-        layer.setPending(want);
-      } else if (want === null && shownRef.current !== null
-        && (t - startRef.current) * MS_PER_SECOND >= CAST_VFX_DURATION_MS) {
-        shownRef.current = null;
-        layer.setPending(null);
-      }
-      layer.tick(t);
-    });
+    const player = playerRef.current;
+    player.rebind(layer);
+    onTickUpdate((t) => player.tick(t, layer, (id) => locateInstance(batches, id) !== null));
     return () => {
       onTickUpdate(null);
       layer.dispose();
