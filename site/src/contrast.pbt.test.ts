@@ -39,7 +39,14 @@ function pairsFor(world: "serious" | "gothic"): Pair[] {
   return pairs;
 }
 
-const declaredPairs: Pair[] = [...pairsFor("serious"), ...pairsFor("gothic")];
+const specimenPairs: Pair[] = [
+  { fg: "--ember", bg: "--serious-bg", min: BODY },
+  { fg: "--ember", bg: "--serious-panel", min: BODY },
+  { fg: "--gothic-bg", bg: "--ember", min: BODY },
+  { fg: "--tag-yellow", bg: "--tag-black", min: BODY },
+  { fg: "--tag-yellow", bg: "--serious-bg", min: BODY },
+];
+const declaredPairs: Pair[] = [...pairsFor("serious"), ...pairsFor("gothic"), ...specimenPairs];
 
 describe("contrastRatio helper", () => {
   it("is symmetric and within 1..21 for any colors", () => {

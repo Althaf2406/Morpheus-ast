@@ -2,27 +2,20 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: var(--s8) var(--s2) var(--s6);
-  text-align: center;
+  text-align: left;
 }
 .hero-title {
   margin: 0 0 var(--s3);
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Fraunces", serif;
   font-size: var(--fs-56);
-  line-height: 1.05;
+  font-weight: 600;
+  line-height: 1.02;
 }
-.hero-brand {
-  display: block;
-  margin-bottom: var(--s2);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: var(--fs-14);
-  font-weight: 400;
-  letter-spacing: 0.24em;
-  color: var(--serious-muted);
-}
+.hero-brand { color: var(--serious-text); }
 .hero-bone { color: var(--serious-text); }
 .hero-split { color: var(--gothic-accent); }
 .hero-subtitle {
-  margin: 0 auto var(--s6);
+  margin: 0 0 var(--s6);
   max-width: 48ch;
   font-size: var(--fs-18);
   color: var(--serious-muted);
@@ -59,10 +52,12 @@
     left: 50%;
     display: block;
     transform: translate(-50%, -50%);
+    transition: left var(--dur-expand) ease;
     pointer-events: none;
   }
-  .hero-halves[data-expanded="serious"] .hero-hairline { left: 58.33%; }
-  .hero-halves[data-expanded="gothic"] .hero-hairline { left: 41.67%; }
+  /* Centre of the column gap: first column share of the free width, plus half the gap. */
+  .hero-halves[data-expanded="serious"] .hero-hairline { left: calc((100% - var(--s3)) * 0.5833 + var(--s3) / 2); }
+  .hero-halves[data-expanded="gothic"] .hero-hairline { left: calc((100% - var(--s3)) * 0.4167 + var(--s3) / 2); }
 }
 @media (max-width: 720px) {
   .hero { padding: var(--s6) var(--s2) var(--s4); }

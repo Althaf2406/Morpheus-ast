@@ -1,0 +1,56 @@
+/* NECRO-COMPILER: ember plaque */
+.plaque-plate { fill: var(--ember); }
+.plaque-inset {
+  fill: none;
+  stroke: var(--gothic-bg);
+  stroke-width: 1;
+}
+.plaque-rivet { fill: var(--gothic-bg); }
+.plaque-label {
+  fill: var(--gothic-bg);
+  font-family: "Cinzel", serif;
+  font-size: var(--fs-24);
+  font-weight: 600;
+}
+.plaque-path,
+.tag-path,
+.chip-path {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: var(--fs-12);
+}
+.plaque-path { fill: var(--gothic-bg); }
+/* InfraShield 3D: yellow-on-black ID tag */
+.tag-card {
+  fill: var(--tag-black);
+  stroke: var(--tag-yellow);
+  stroke-width: 2;
+}
+.tag-band { fill: var(--tag-yellow); }
+.tag-slot { fill: var(--tag-black); }
+.tag-label {
+  fill: var(--tag-yellow);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: var(--fs-24);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.tag-path { fill: var(--tag-yellow); }
+/* morpheus CLI: mono terminal chip */
+.chip-window {
+  fill: var(--serious-panel);
+  stroke: var(--serious-edge);
+  stroke-width: 1;
+}
+.chip-bar {
+  stroke: var(--serious-edge);
+  stroke-width: 1;
+}
+.chip-dot { fill: var(--serious-edge); }
+.chip-label {
+  fill: var(--serious-text);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: var(--fs-18);
+}
+.chip-prompt { fill: var(--serious-accent); }
+.chip-path { fill: var(--serious-muted); }

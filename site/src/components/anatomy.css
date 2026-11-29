@@ -1,42 +1,57 @@
 .anatomy-diagram {
   display: block;
   width: 100%;
-  max-width: 480px;
   height: auto;
   margin-top: var(--s3);
   overflow: hidden;
 }
-
-.anatomy-edge {
-  stroke: var(--serious-edge);
-  stroke-width: 1;
+.anatomy-diagram[data-layout="horizontal"] { max-width: 940px; }
+.anatomy-diagram[data-layout="vertical"] { max-width: 480px; }
+.anatomy-spine,
+.anatomy-branch {
+  fill: none;
+  stroke-width: 2;
 }
-
-.anatomy-node rect {
-  fill: var(--serious-panel);
-  stroke-width: 1;
-}
-
-.anatomy-node text {
-  fill: var(--serious-text);
+.anatomy-spine { stroke: var(--serious-text); }
+.anatomy-branch--necro { stroke: var(--ember); }
+.anatomy-branch--infra { stroke: var(--tag-yellow); }
+.anatomy-branch--cli { stroke: var(--serious-edge); }
+.anatomy-path {
+  fill: var(--serious-muted);
   font-family: "IBM Plex Mono", monospace;
   font-size: var(--fs-12);
 }
-
-.anatomy-node--engine rect {
-  stroke: var(--focus);
-  stroke-width: 2;
+.anatomy-callout {
+  fill: var(--serious-bg);
+  stroke: var(--serious-text);
+  stroke-width: 1.5;
 }
-
-.anatomy-node--infrashield rect {
-  stroke: var(--serious-accent);
+.anatomy-callout-num {
+  fill: var(--serious-text);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: var(--fs-14);
+  text-anchor: middle;
+  dominant-baseline: central;
 }
-
-.anatomy-node--necro rect {
-  fill: var(--gothic-panel);
-  stroke: var(--gothic-accent);
+.anatomy-stage-name {
+  fill: var(--serious-text);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: var(--fs-24);
+  font-weight: 700;
 }
-
-.anatomy-node--necro text {
-  fill: var(--gothic-text);
+.anatomy-stage-line {
+  fill: var(--serious-muted);
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: var(--fs-14);
+}
+.anatomy-note {
+  max-width: 68ch;
+  margin: var(--s3) 0 0;
+  color: var(--serious-muted);
+  font-size: var(--fs-14);
+}
+.anatomy-note code {
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--serious-text);
+  overflow-wrap: anywhere;
 }

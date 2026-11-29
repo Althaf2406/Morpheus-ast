@@ -17,6 +17,10 @@
   --gothic-accent: #ff6a2b;
   /* Shared */
   --focus: #ffd54a;
+  /* Specimen diagram bodies */
+  --ember: #e8601c;
+  --tag-yellow: #ffd400;
+  --tag-black: #000000;
   /* Type scale */
   --fs-12: 12px;
   --fs-14: 14px;
@@ -132,6 +136,10 @@ main {
   *::after {
     transition-duration: 0s !important;
     animation-duration: 0s !important;
+  }
+  .hairline-edges path,
+  .hairline-nodes circle {
+    animation: none !important;
   }
   .try-code-button:hover {
     transform: none !important;

@@ -50,9 +50,10 @@ export function Hero(): ReactElement {
 
   return (
     <header className="hero">
-      <p className="eyebrow">Kiroween 2026 · Skeleton Crew</p>
+      <p className="eyebrow">
+        <span className="hero-brand">morpheus-ast</span> · Kiroween 2026 · Skeleton Crew
+      </p>
       <h1 className="hero-title">
-        <span className="hero-brand">MORPHEUS-AST:</span>{" "}
         <span className="hero-bone">One skeleton.</span>{" "}
         <span className="hero-split">Two worlds.</span>
       </h1>

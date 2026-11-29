@@ -1,16 +1,30 @@
 .hairline {
   display: block;
-  color: var(--serious-edge);
+  color: var(--serious-text);
   pointer-events: none;
 }
 .hairline-edges path {
   stroke: currentColor;
-  stroke-width: 1px;
+  stroke-width: 1.5px;
   vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: hairline-draw var(--dur-expand) ease-out both;
+  animation-delay: calc(var(--i) * var(--dur-fast));
 }
 .hairline-nodes circle {
-  fill: var(--serious-bg);
+  fill: var(--serious-panel);
   stroke: currentColor;
-  stroke-width: 1px;
+  stroke-width: 1.5px;
   vector-effect: non-scaling-stroke;
+  animation: hairline-node var(--dur-expand) ease-out both;
+  animation-delay: calc(var(--i) * var(--dur-fast));
+}
+@keyframes hairline-draw {
+  from { transform: scaleY(0); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+@keyframes hairline-node {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import "./hairline.css";
 
 interface HairlineNode {
@@ -18,10 +19,10 @@ const NODES: readonly HairlineNode[] = [
   { id: "branch", cx: 20, cy: 110, r: 4 },
   { id: "left", cx: 8, cy: 190, r: 3 },
   { id: "right", cx: 32, cy: 190, r: 3 },
-  { id: "left-leaf-a", cx: 4, cy: 270, r: 2.5 },
-  { id: "left-leaf-b", cx: 14, cy: 270, r: 2.5 },
-  { id: "right-leaf-a", cx: 26, cy: 270, r: 2.5 },
-  { id: "right-leaf-b", cx: 36, cy: 270, r: 2.5 },
+  { id: "left-leaf-a", cx: 4, cy: 270, r: 3 },
+  { id: "left-leaf-b", cx: 14, cy: 270, r: 3 },
+  { id: "right-leaf-a", cx: 26, cy: 270, r: 3 },
+  { id: "right-leaf-b", cx: 36, cy: 270, r: 3 },
 ];
 
 const EDGES: readonly HairlineEdge[] = [
@@ -34,6 +35,10 @@ const EDGES: readonly HairlineEdge[] = [
   { id: "right-b", d: "M32 193 L36 267" },
 ];
 
+/** Stagger index for the one-time draw-in; hairline.css turns it into an animation delay. */
+function order(index: number): CSSProperties {
+  return { "--i": index } as CSSProperties;
+}
 export function Hairline() {
   return (
     <svg
@@ -46,13 +51,13 @@ export function Hairline() {
       preserveAspectRatio="xMidYMid meet"
     >
       <g className="hairline-edges" fill="none">
-        {EDGES.map((edge) => (
-          <path key={edge.id} d={edge.d} />
+        {EDGES.map((edge, i) => (
+          <path key={edge.id} d={edge.d} style={order(i)} />
         ))}
       </g>
       <g className="hairline-nodes">
-        {NODES.map((node) => (
-          <circle key={node.id} cx={node.cx} cy={node.cy} r={node.r} />
+        {NODES.map((node, i) => (
+          <circle key={node.id} cx={node.cx} cy={node.cy} r={node.r} style={order(i)} />
         ))}
       </g>
     </svg>

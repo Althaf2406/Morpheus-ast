@@ -13,6 +13,13 @@ describe("ScanSnippet", () => {
     expect(firstLine).toBe(`$ ${SCAN_COMMAND}`);
   });
 
+  it("shows at most 14 lines including the command, and a caption", () => {
+    const { container } = render(<ScanSnippet />);
+    const lines = (container.querySelector("code")?.textContent ?? "").split("\n");
+    expect(lines.length).toBeLessThanOrEqual(14);
+    expect(lines.some((l) => l.trim() === "")).toBe(false);
+    expect(screen.getByText("Real output, trimmed.")).toBeTruthy();
+  });
   it("container is a focusable, labeled region", () => {
     render(<ScanSnippet />);
     const region = screen.getByRole("region", { name: /scan output/i });

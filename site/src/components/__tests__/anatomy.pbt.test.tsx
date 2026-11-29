@@ -13,7 +13,7 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../../.."
 function renderedLabels(): string[] {
   const { container, unmount } = render(<Anatomy />);
   try {
-    const texts = Array.from(container.querySelectorAll("svg text"));
+    const texts = Array.from(container.querySelectorAll("svg text[data-path]"));
     return texts.map((node) => (node.textContent ?? "").trim());
   } finally {
     unmount();
@@ -25,7 +25,7 @@ describe("Anatomy diagram labels", () => {
   // **Validates: Requirements 4.3**
   it("Feature: landing-two-worlds, Property 4: Anatomy diagram labels always name real repository paths", () => {
     const labels = renderedLabels();
-    expect(labels.length).toBeGreaterThan(0);
+    expect(labels).toHaveLength(4);
 
     fc.assert(
       fc.property(fc.constantFrom(...labels), (label) => {

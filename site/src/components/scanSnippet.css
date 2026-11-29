@@ -1,16 +1,37 @@
 .scan-snippet {
   color: var(--serious-text);
+  min-width: 0;
+  max-width: 100%;
 }
-.scan-snippet-scroll {
-  overflow-x: auto;
+.scan-term {
+  margin: 0;
+  min-width: 0;
   max-width: 100%;
   border: 1px solid var(--serious-edge);
   border-radius: var(--s1);
   background: var(--serious-panel);
+  overflow: hidden;
+}
+.scan-term-bar {
+  display: flex;
+  gap: var(--s1);
+  padding: var(--s1) var(--s2);
+  border-bottom: 1px solid var(--serious-edge);
+}
+.scan-term-dot {
+  width: var(--s1);
+  height: var(--s1);
+  border-radius: 50%;
+  background: var(--serious-edge);
+}
+.scan-snippet-scroll {
+  overflow-x: auto;
+  min-width: 0;
+  max-width: 100%;
 }
 .scan-snippet-scroll:focus-visible {
   outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 .scan-snippet-pre {
   margin: 0;
@@ -23,7 +44,10 @@
   color: var(--serious-text);
 }
 .scan-snippet-note {
-  margin: var(--s2) 0 0;
+  margin: 0;
+  padding: var(--s1) var(--s2);
+  border-top: 1px solid var(--serious-edge);
+  font-family: "IBM Plex Mono", monospace;
   font-size: var(--fs-14);
   color: var(--serious-muted);
 }

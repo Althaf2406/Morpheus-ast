@@ -1,0 +1,64 @@
+.built-with-kiro-list {
+  display: block;
+  margin: 0 0 var(--s4);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--serious-edge);
+}
+.built-with-kiro-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s1) var(--s3);
+  min-width: 0;
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--serious-edge);
+}
+.built-with-kiro-name {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: var(--fs-14);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--serious-muted);
+}
+.built-with-kiro-fact {
+  margin: 0;
+  min-width: 0;
+  text-align: right;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: var(--fs-16);
+  color: var(--serious-text);
+  overflow-wrap: anywhere;
+}
+.built-with-kiro-note {
+  margin: calc(-1 * var(--s2)) 0 var(--s3);
+  font-size: var(--fs-14);
+  color: var(--serious-muted);
+}
+.built-with-kiro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: 0;
+}
+.kiro-btn {
+  padding: var(--s1) var(--s3);
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--serious-text);
+  border: 1px solid var(--serious-edge);
+  border-radius: var(--s1);
+}
+.kiro-btn:hover { border-color: var(--serious-text); background: var(--serious-panel); }
+.kiro-btn--primary {
+  color: var(--serious-bg);
+  background: var(--serious-text);
+  border-color: var(--serious-text);
+}
+.kiro-btn--primary:hover { background: var(--serious-accent); }
+@media (max-width: 480px) {
+  .built-with-kiro-item { flex-direction: column; align-items: flex-start; }
+  .built-with-kiro-fact { text-align: left; }
+}

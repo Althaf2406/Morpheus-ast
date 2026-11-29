@@ -34,8 +34,40 @@ describe("Anatomy", () => {
     expect(svg.querySelectorAll('[data-node="engine"]')).toHaveLength(1);
   });
 
-  it("renders two consumer nodes", () => {
+  it("renders three consumer bodies", () => {
     const svg = renderSvg();
-    expect(svg.querySelectorAll('[data-node="consumer"]')).toHaveLength(2);
+    expect(svg.querySelectorAll('[data-node="consumer"]')).toHaveLength(3);
+  });
+  it("draws four numbered stages on the spine in order", () => {
+    const svg = renderSvg();
+    const stages = Array.from(svg.querySelectorAll(".anatomy-stage"));
+    expect(stages.map((g) => g.querySelector(".anatomy-callout-num")?.textContent)).toEqual(["1", "2", "3", "4"]);
+    expect(stages.map((g) => g.querySelector(".anatomy-stage-name")?.textContent)).toEqual([
+      "Parse",
+      "Analyze",
+      "Mutate",
+      "Verify (SHA-256)",
+    ]);
+  });
+  it("uses a single h2 titled for the skeleton and states the boundary rule", () => {
+    const { container } = render(<Anatomy />);
+    const headings = container.querySelectorAll("h1, h2, h3, h4");
+    expect(Array.from(headings).map((h) => `${h.tagName}:${h.textContent}`)).toEqual([
+      "H2:Anatomy of the skeleton",
+    ]);
+    expect(container.querySelector(".anatomy-note")?.textContent).toContain("lint:boundaries");
+  });
+  it("switches to the vertical layout below 900px", () => {
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) =>
+      ({ matches: false, media: query, addEventListener: () => undefined, removeEventListener: () => undefined }) as unknown as MediaQueryList) as typeof window.matchMedia;
+    try {
+      const svg = renderSvg();
+      expect(svg.getAttribute("data-layout")).toBe("vertical");
+      expect(svg.querySelectorAll('[data-node="engine"]')).toHaveLength(1);
+      expect(svg.querySelectorAll('[data-node="consumer"]')).toHaveLength(3);
+    } finally {
+      window.matchMedia = original;
+    }
   });
 });

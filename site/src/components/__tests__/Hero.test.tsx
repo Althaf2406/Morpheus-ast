@@ -23,6 +23,13 @@ describe("Hero", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 
+  it("sets the h1 text and puts the product name in a label above it", () => {
+    const { container } = renderHero();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("One skeleton. Two worlds.");
+    const brand = container.querySelector(".hero-brand");
+    expect(brand?.textContent).toBe("morpheus-ast");
+    expect(brand?.closest("h1")).toBeNull();
+  });
   it("renders two halves, serious first and gothic second", () => {
     const { halves } = renderHero();
     expect(halves).toHaveLength(2);
@@ -37,6 +44,11 @@ describe("Hero", () => {
     expect(svg?.getAttribute("aria-hidden")).toBe("true");
     expect(svg?.querySelectorAll("circle").length).toBeGreaterThan(0);
     expect(svg?.querySelectorAll("path").length).toBeGreaterThan(0);
+    for (const circle of Array.from(svg?.querySelectorAll("circle") ?? [])) {
+      const r = Number(circle.getAttribute("r"));
+      expect(r).toBeGreaterThanOrEqual(3);
+      expect(r).toBeLessThanOrEqual(4);
+    }
   });
 
   it("starts with equal size and no half expanded", () => {

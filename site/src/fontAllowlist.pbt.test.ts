@@ -51,7 +51,7 @@ const genericArb = fc.constantFrom(...GENERICS);
 
 describe("font allowlist", () => {
   it("steering file lists the four expected typefaces", () => {
-    expect(allowlist).toEqual(["Barlow Condensed", "Cinzel", "IBM Plex Sans", "IBM Plex Mono"]);
+    expect(allowlist).toEqual(["Barlow Condensed", "Cinzel", "Fraunces", "IBM Plex Sans", "IBM Plex Mono"]);
   });
 
   it("finds at least one font-family declaration in the site CSS", () => {
