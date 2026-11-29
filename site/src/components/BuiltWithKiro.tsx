@@ -7,10 +7,10 @@ interface Feature {
 }
 
 const FEATURES: readonly Feature[] = [
-  { name: "Specs", fact: "9 feature specs + 7 bugfix specs" },
+  { name: "Specs", fact: "14 feature specs + 7 bugfix specs" },
   { name: "Steering", fact: "4 steering files" },
   { name: "Hooks", fact: "4 hooks run on save and on stop" },
-  { name: "Property-based tests", fact: "fast-check properties in core and both apps" },
+  { name: "Property-based tests", fact: "135 of 219 test files use fast-check" },
 ];
 
 export function BuiltWithKiro() {

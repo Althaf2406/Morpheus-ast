@@ -14,5 +14,5 @@ pnpm run build:site
 
 ## Behaviour
 
-- A first-run tour introduces the two demos.
-- "Switch world" links move between NECRO-COMPILER and InfraShield 3D.
+- A "Try it on your own code" box takes `owner/repo` or a github.com URL and opens it in either app with `?repo=`.
+- Cards link to NECRO-COMPILER and InfraShield 3D. The first-run tours and the "Switch world" links live in the apps.

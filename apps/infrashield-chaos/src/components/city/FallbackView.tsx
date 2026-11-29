@@ -5,7 +5,9 @@ import { SwitchWorldLink } from "../../tour/SwitchWorldLink.tsx";
 import { LoadControls } from "../load/LoadControls.tsx";
 import * as S from "./fallbackStyles.ts";
 import { NO_FINDINGS_TEXT, groupBySeverity, renderFindingRows } from "./findingRows.ts";
-export const CLI_COMMAND = "npx morpheus scan owner/repo";
+export const CLI_COMMAND = "pnpm morpheus scan owner/repo — see README";
+/** Full copy-paste sequence: the CLI is not published to npm, so it is built from the repository. */
+export const CLI_FULL_COMMAND = "git clone https://github.com/Althaf2406/Morpheus-ast && cd Morpheus-ast && pnpm install && pnpm run build:cli && pnpm morpheus scan owner/repo";
 interface Props {
   readonly findings: readonly SecurityScanResult[];
   readonly unrestorable: boolean;
@@ -21,7 +23,7 @@ export function FallbackView(props: Props) {
   const { findings, unrestorable, isLoaded, onReload, onOpenLoad, onBackToSample, onSceneReady } = props;
   useEffect(() => { onSceneReady(); }, [onSceneReady]);
   const groups = groupBySeverity(renderFindingRows(findings));
-  const copy = (): void => { void navigator.clipboard.writeText(CLI_COMMAND); };
+  const copy = (): void => { void navigator.clipboard.writeText(CLI_FULL_COMMAND); };
   return (
     <main aria-label="2D findings view" style={S.ROOT}>
       <section style={S.CARD}>

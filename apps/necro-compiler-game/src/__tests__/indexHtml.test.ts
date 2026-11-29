@@ -15,6 +15,6 @@ describe("necro-compiler-game index.html", () => {
   it("has a noscript message with the CLI command", () => {
     const noscript = /<noscript>([\s\S]*?)<\/noscript>/.exec(html)?.[1] ?? "";
     expect(noscript).toContain("JavaScript is required");
-    expect(noscript).toContain("pnpm run morpheus -- scan .");
+    expect(noscript).toContain("pnpm morpheus scan owner/repo — see README");
   });
 });

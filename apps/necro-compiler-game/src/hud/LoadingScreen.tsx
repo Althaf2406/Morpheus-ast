@@ -2,7 +2,7 @@ import { paletteStyle } from "./palette.ts";
 import { MILESTONE_ORDER, type TrackerState } from "./milestoneTracker.ts";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-const CLI_COMMAND = "pnpm run morpheus -- scan .";
+const CLI_COMMAND = "pnpm morpheus scan owner/repo — see README";
 const STAGE_TEXT: Readonly<Record<string, string>> = {
   "script-loaded": "Loading application script",
   "engine-ready": "Starting analysis engine",

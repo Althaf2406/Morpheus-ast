@@ -32,7 +32,7 @@ const BUTTON: CSSProperties = {
 // --- Animation ---
 const PULSE_KEYFRAMES =
   "@keyframes infrashield-loading-pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }";
-const CLI_COMMAND = "pnpm run morpheus -- scan .";
+const CLI_COMMAND = "pnpm morpheus scan owner/repo — see README";
 const STAGE_TEXT: Readonly<Record<string, string>> = {
   "script-loaded": "Loading application script",
   "engine-ready": "Starting analysis engine",

@@ -4,7 +4,7 @@ Everything below points to files committed in this repository. The whole `.kiro/
 
 ```
 .kiro/
-├── specs/       7 feature specs + bugfixes/ (7 bugfix specs)
+├── specs/       14 feature specs + bugfixes/ (7 bugfix specs)
 ├── steering/    4 steering files
 ├── hooks/       3 files, 4 hooks
 └── settings/    mcp.json
@@ -24,6 +24,12 @@ Each feature spec follows the same flow: **requirements.md** (EARS style, `WHEN 
 | [`infrashield-real-engine-integration`](../.kiro/specs/infrashield-real-engine-integration/) | Moved InfraShield from mock files to the real engine: in-memory virtual copy of the sample repo, deterministic patch, apply and rollback, force-directed city layout, lazy loader, fault selector, dashboard wiring. Nine numbered correctness properties. |
 | [`necro-visual-polish`](../.kiro/specs/necro-visual-polish/) | Scale function for monsters and pillars, boss rooms, torches under a four-light budget, ember field, stone floor shader, bloom and fog, room-focus camera, HUD counters, and CPU performance budgets for up to 300 rooms. 25 numbered properties. |
 | [`more-spells`](../.kiro/specs/more-spells/) | Three more detectors with deterministic remediations in core, listed in the table below. Also adds a sample-repo example for each, three NECRO monsters, InfraShield labels and CLI `--rule` abbreviations. Property tests (Properties 1 to 18) cover counting, loop adjacency, `const`/`let` choice, the skip rules, determinism, and the Fix and Preservation properties. |
+| [`bring-your-own-code`](../.kiro/specs/bring-your-own-code/) | A domain-agnostic code loader in core, a GitHub fetch helper, a "Load your code" dialog with Paste, Upload and GitHub tabs in both apps, and the `?repo=owner/name` URL parameter. 16 numbered properties. |
+| [`landing-hub-and-onboarding`](../.kiro/specs/landing-hub-and-onboarding/) | The static hub in `site/` (one entry URL for judges) and a first-run tour in each app, plus "Switch world" and hub links. The spec states that the hub is not a third Skeleton Crew app. |
+| [`sound-design`](../.kiro/specs/sound-design/) | A synthesized sound layer on the Web Audio API in each app's `src/audio/`: no audio files, no audio libraries, one mute toggle per app. |
+| [`morpheus-cli`](../.kiro/specs/morpheus-cli/) | `packages/morpheus-cli` with `scan`, `fix` and `bugfix`, `--json` and `--fail-on`, no runtime dependencies. 23 numbered properties. |
+| [`first-impression-resilience`](../.kiro/specs/first-impression-resilience/) | Loading screens driven by real milestones, measured chunk sizes (`bundle-sizes.md`), a WebGL fallback that lists real findings in 2D, a bottom sheet on small screens, error boundaries, and a noscript message. |
+| [`split-large-files`](../.kiro/specs/split-large-files/) | A behavior-preserving refactor that split 16 files over 150 lines and added `lint:length` (see "More Kiro moments" below). `line-count-report.md` records before and after counts. |
 
 The three rules added by `more-spells`:
 
@@ -37,11 +43,34 @@ The three rules added by `more-spells`:
 
 In NECRO, the Grimoire lists each cast with the monster's lore name from `hud/loreNames.ts`, so the three new monsters appear there under the names above.
 
-Four specs (`deterministic-remediation`, `infrashield-real-engine-integration`, `necro-real-engine-integration`, `necro-visual-polish`) contain a `.config.kiro` file with the spec workflow type (`fast-task`). Six specs contain a `tasks.meta.json` that Kiro wrote to record which chat sessions executed which tasks.
+Eleven specs contain a `.config.kiro` file with the spec workflow type (`fast-task`). Thirteen specs contain a `tasks.meta.json` that Kiro wrote to record which chat sessions executed which tasks. Only `core-engine` has neither.
+
+### Spec timeline
+
+Specs in the order they were built (from `git log`). "Checklist items" counts every `- [ ]` and `- [x]` line in the spec's `tasks.md`, sub-tasks included, measured with `grep`.
+
+| Spec | What it delivered | Checklist items (done / total) |
+|---|---|---|
+| `core-engine` | Headless engine: parser, topology, blast radius, security ingestion, mutator, bugfix generator | 22 / 32 (10 open, listed in Wave 5) |
+| `necro-compiler-game` | NECRO-COMPILER plan and first game build | 9 / 15 (6 open) |
+| `infrashield-chaos` | InfraShield plan and first city build | 12 / 16 (4 open) |
+| `necro-real-engine-integration` | NECRO on the real engine instead of mock data | 27 / 27 |
+| `deterministic-remediation` | `planRemediation` for unused variable and uncaught exception | 28 / 28 |
+| `infrashield-real-engine-integration` | InfraShield on the real engine, apply and rollback | 34 / 34 |
+| `necro-visual-polish` | Scale, torches, bloom, camera, HUD, performance budgets | 55 / 55 |
+| `bring-your-own-code` | Paste, upload, GitHub and `?repo=` loading | 42 / 42 |
+| `landing-hub-and-onboarding` | Hub site, first-run tours, switch-world links | 42 / 42 |
+| `sound-design` | Synthesized sound and mute toggle | 31 / 31 |
+| `morpheus-cli` | `scan`, `fix`, `bugfix` terminal client | 45 / 45 |
+| `more-spells` | Loose equality, empty catch and `var` detectors and fixes | 50 / 50 |
+| `split-large-files` | 16 files split, `lint:length` added | 64 / 64 |
+| `first-impression-resilience` | Loading screens, WebGL fallback, bottom sheet, error boundaries | 31 / 31 |
+
+Across the 14 specs that is 512 checklist items: 492 done and 20 open. All 20 open items are in the three oldest specs (`core-engine`, `necro-compiler-game`, `infrashield-chaos`).
 
 ### Bugfix specs
 
-[`.kiro/specs/bugfixes/`](../.kiro/specs/bugfixes/) holds seven specs in Kiro's bugfix format: **Current Behavior (Defect)**, **Expected Behavior (Correct)**, **Unchanged Behavior / Preservation**. The product also generates this format itself (the "Generate Bugfix Spec" button in InfraShield, `bugfix-generator.ts` in core).
+[`.kiro/specs/bugfixes/`](../.kiro/specs/bugfixes/) holds seven specs (`bugfix-001` to `bugfix-007`) in Kiro's bugfix format: **Current Behavior (Defect)**, **Expected Behavior (Correct)**, **Unchanged Behavior / Preservation**. The product also generates this format itself (the "Generate Bugfix Spec" button in InfraShield, `bugfix-generator.ts` in core).
 
 | Spec | Defect | How it was found |
 |---|---|---|
@@ -66,7 +95,7 @@ In [`.kiro/steering/`](../.kiro/steering/):
 
 `fileMatch` steering means app-specific rules are only loaded while working on that app, so the core's domain-free rules are not diluted by lore.
 
-The boundary rules in `00-skeleton-isolation.md` are not only advice. `scripts/check-boundaries.mjs` implements them as rules R1 to R5 and fails with exit code 1 on a violation. The `core-engine` tasks note that R5 was tested against a bad file and "caught a stray word in a test".
+The boundary rules in `00-skeleton-isolation.md` are not only advice. `scripts/check-boundaries.mjs` implements them as rules R1 to R8 (R6 to R8 cover the CLI) and fails with exit code 1 on a violation. `scripts/check-file-length.mjs` (`pnpm run lint:length`) adds the 150-line limit that `chaos-engineering-sre.md` states for components, for every source file in `packages/`, `apps/` and `site/`. The `core-engine` tasks note that R5 was tested against a bad file and "caught a stray word in a test".
 
 ## 3. Hooks
 
@@ -74,7 +103,7 @@ All in [`.kiro/hooks/`](../.kiro/hooks/).
 
 | Hook | File | Trigger | What it does |
 |---|---|---|---|
-| `ast-roundtrip-and-isolation-guard` | `ast-roundtrip-guard.json` | `PostFileSave` on `packages/morpheus-ast-core/src/**/*.ts` | Runs `pnpm run lint:boundaries && pnpm --filter morpheus-ast-core run test:pbt`. Every save in core re-checks isolation and the property tests. 60 s timeout. |
+| `ast-roundtrip-and-isolation-guard` | `ast-roundtrip-guard.json` | `PostFileSave` on `packages/morpheus-ast-core/src/**/*.ts` | Runs `pnpm run lint:boundaries && pnpm run lint:length && pnpm --filter morpheus-ast-core run test:pbt`. Every save in core re-checks the import boundaries (R1 to R8), the 150-line limit and the core property tests. 60 s timeout. |
 | `dual-app-contract-sync-agent` | `dual-app-contract-sync.json` | `PostFileSave` on `packages/morpheus-ast-core/src/contracts.ts` | Starts a Kiro **agent** with a prompt: check that both `adapter.ts` files still implement `MorpheusASTEngine`, that adapters import only `contracts.ts` from core (see the note below), and fix only the adapters. Reports `ADAPTERS IN SYNC` if nothing changed. 90 s timeout. |
 | `security-precommit-scanner` | `security-precommit-scanner.json` | `Stop` (end of a session) | Runs `node scripts/scan-secrets.mjs` over staged, modified and untracked files for keys, tokens, passwords, private keys and credential URLs. Prints file and line, never the secret. |
 | `security-precommit-scanner-agent` | `security-precommit-scanner.json` | `Stop` | A second, semantic pass by a Kiro agent for obfuscated credentials and high-entropy strings under `packages/` and `apps/`. Answers `SECURITY SCAN CLEAN` when nothing is found. |
@@ -85,7 +114,7 @@ The secret scanner is also listed as done in `core-engine/tasks.md` ("tested wit
 
 ## 4. Property-based testing with fast-check
 
-`fast-check` 3.19.0 is a dependency of the core and of both apps. The requirement files say how each requirement is verified, and the design files list numbered properties that the tests then implement.
+`fast-check` 3.19.0 is a dependency of the core, the CLI and both apps (the site's tests import it too). 135 of the 219 test files in the repo import it: core 40 of 49, CLI 15 of 24, NECRO 48 of 83, InfraShield 30 of 57, site 2 of 6. The file-by-file lists below cover the core and the two apps. The requirement files say how each requirement is verified, and the design files list numbered properties that the tests then implement.
 
 ### Core: `packages/morpheus-ast-core/tests/pbt/` (Jest)
 
@@ -142,9 +171,9 @@ What the repo shows:
 
 - **Requirements said how they are verified.** `core-engine/requirements.md` marks each requirement as verified (and by which test) or "Not yet verified". Honest gaps stayed visible in `tasks.md` Wave 5 instead of hiding in chat history.
 - **Properties came before code.** `design.md` files list numbered properties (25 in `necro-visual-polish`, 9 in `infrashield-real-engine-integration`), and `tasks.md` files tie each property test to those numbers. Test file headers repeat the number ("Property 16: Selecting a monster glides the camera to its room").
-- **Two apps stayed on one contract.** The steering rules plus the boundary lint made it cheap to keep both apps on `contracts.ts`. A free-form conversation has no place to keep a rule like "no domain words in core" across seven features.
+- **Two apps stayed on one contract.** The steering rules plus the boundary lint made it cheap to keep both apps on `contracts.ts`. A free-form conversation has no place to keep a rule like "no domain words in core" across fourteen feature specs.
 - **Bugs became specs.** Defects found by property tests were written up as bugfix specs with a counterexample, the fix and the preserved behavior, so each fix has a regression guard.
-- **Cost.** The specs are long (about 4,500 lines of markdown under `.kiro/specs` and `steering`). For the visual work, many tests are properties of math (scale, camera, allocation), not of how the scene looks. Looks were still judged by eye.
+- **Cost.** The specs are long (about 10,000 lines of markdown under `.kiro/specs` and `.kiro/steering` (10,013 by `wc -l`)). For the visual work, many tests are properties of math (scale, camera, allocation), not of how the scene looks. Looks were still judged by eye.
 
 ## Most impressive Kiro moment
 
@@ -157,3 +186,11 @@ This was a violation of the project's core invariant, `rollback(mutate(x)) === x
 **Runner-up: deterministic finding IDs make undo stable.** `engine-facade.test.ts` F9 and F10 assert that analysing the same source gives the same finding IDs, and that apply followed by rollback gives the same ID set as before. In NECRO, that is why a monster keeps its identity after you cast a spell and undo it (`entityIdStability.pbt.test.ts`).
 
 The repo contains no record of a property test catching a layout bug, so none is claimed here. The layout properties (no overlap, bounded total footprint, deterministic positions) exist as guards.
+
+## More Kiro moments
+
+**A fix that conflicted with another fix led to iterative fixing in the CLI.** The maintainers found it while trying the fixes in a browser (the repo records the fix and its test, not the browser session). The regression test's input is a function whose `catch (e) {}` has an unused binding and an empty body. Fixes planned from one scan could remove the binding while another fix inserted a `throw` that uses it. `morpheus fix` now plans one fix per file per round, re-parses and re-scans, and plans the next fix against text that already contains the earlier ones (`packages/morpheus-cli/src/fix/iterate.ts`, capped at 50 rounds). `tests/fixSequential.test.ts` keeps this guarded: the binding the throw references stays in the output, the fixed function throws an `Error` carrying the original `SyntaxError` and never a `ReferenceError`, and the iteration cap stops the loop. It shipped in commit `71df534` ("... with iterative fix in CLI").
+
+**The `var` safety rules are acceptance criteria, not code comments.** Turning `var` into `const` or `let` changes behavior when code relies on hoisting. `more-spells/requirements.md` therefore says when the detector must stay silent: a name used before its declaration (criterion 5), a name referenced outside the block that declares it, as in `if (a) { var x = 1 } return x;` (criterion 8), and a name declared with `var` more than once in the function (criterion 9). Criteria 6 and 10 add that the other safe `var` statements in the same function are still reported. Each skip rule has its own property in `tasks.md` (Property 8, 17 and 18) with a generator that mixes the unsafe declaration with safe ones, plus example tests in `var-declaration-skips.unit.test.ts`. The spec and the first implementation arrived in the same commit, so git history cannot show which came first.
+
+**A refactor of 16 oversized files touched no existing test.** `split-large-files` split every source file over 150 lines (16 of them, listed with before and after counts in `line-count-report.md`; the largest, `contracts.ts`, went from 689 lines to an 18-line barrel over 14 files). Its requirements said existing tests stay unchanged except for import-path edits, and the design kept old import paths working with forwarding re-exports. The refactor commit (`298e2f0`) added 85 files and modified 23, and none of the 23 modified files is a test file. Six test files were added: a contracts-barrel test, the three splice and ID property tests that guard behavior, a layout test for the split dungeon data, and a test for the new length checker. After the split, `lint:length` reports that no source file is over 150 lines.

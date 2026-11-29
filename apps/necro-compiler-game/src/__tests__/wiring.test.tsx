@@ -58,7 +58,7 @@ describe("App wiring", () => {
     ctl.create.mockImplementation(() => { throw new Error("wasm missing"); });
     await mount();
     expect(document.body.textContent).toContain("wasm missing");
-    expect(document.body.textContent).toContain("npx morpheus scan owner/repo");
+    expect(document.body.textContent).toContain("pnpm morpheus scan owner/repo — see README");
   });
 
   it("mounts the fallback view when the scene throws", async () => {

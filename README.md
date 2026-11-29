@@ -1,20 +1,83 @@
 # MORPHEUS-AST
 
-**One headless, domain-agnostic code-analysis engine (the skeleton) powering two completely different apps: a cloud-resilience chaos auditor and a 3D gothic dungeon game where you refactor real code.**
+**One headless code-analysis engine (the skeleton) with three bodies: a 3D gothic dungeon where you refactor real code, a cloud-resilience "Cyber City" auditor, and a terminal CLI.**
 
 Kiroween 2026 entry, **Skeleton Crew** category.
 
-## Live demos
+## Try it
+
+Start at the hub: **https://morpheus-ast.vercel.app**
 
 | App | What it is | URL |
 |---|---|---|
 | **NECRO-COMPILER** | 3D gothic dungeon crawler. Monsters are code smells, spells are real code edits. | https://necro-compiler.vercel.app |
 | **InfraShield 3D** | "Cyber City" resilience auditor. Inject a fault, see the blast radius, apply a patch. | https://infrashield-3d.vercel.app |
-| **Landing site** | Static hub page that links to both demos. Not a third app. | https://morpheus-ast.vercel.app |
 
-Both demos are public, need no login, and run the engine in the browser on a pre-loaded three-file sample repository.
+Both demos are public and need no login. They start on a pre-loaded three-file sample repository and run the engine in the browser.
 
-## How it works
+**Try it on your own code.** Paste or upload files in the app's Load dialog, or add `?repo=owner/name` to either app URL:
+
+- https://necro-compiler.vercel.app/?repo=sindresorhus/p-limit
+- https://infrashield-3d.vercel.app/?repo=expressjs/cors
+
+The hub page has a box that does the same thing and opens the repository in either world.
+
+## What's inside
+
+- **Bring your own code.** Paste, upload, load a public GitHub repository, or use `?repo=`.
+- **5 deterministic remediations.** Unused variable, uncaught exception, loose equality, empty catch, `var`. No AI service involved.
+- **Byte-exact rollback with SHA-256.** Every mutation stores a rollback record. The Inspector shows the diff and fingerprints.
+- **Blast radius for 4 fault types.** `LATENCY`, `NETWORK_FAILURE`, `EXTREME_PAYLOAD`, `UNCAUGHT_EXCEPTION`.
+- **Kiro-style bugfix specs.** Current, Expected and Unchanged Behavior, generated for any finding.
+- **Synthesized sound.** Generated with the Web Audio API. The repository contains no audio files, and each app has a mute toggle.
+- **First-run tours** in both apps, with a replay button, and "Switch world" links between them.
+- **Mobile layout.** Panels become a bottom sheet on small screens in both apps.
+- **WebGL fallback.** Without WebGL, each app shows a 2D list of the real findings instead of the 3D scene.
+- **The `morpheus` CLI** with `--json` and `--fail-on` for CI (see below).
+
+## One skeleton, three bodies
+
+`packages/morpheus-ast-core` is the headless engine. Three consumers sit on top of it through the typed API in `packages/morpheus-ast-core/src/contracts.ts`:
+
+| Body | Folder | Role |
+|---|---|---|
+| NECRO-COMPILER | `apps/necro-compiler-game` | Skeleton Crew app 1: 3D dungeon game |
+| InfraShield 3D | `apps/infrashield-chaos` | Skeleton Crew app 2: resilience auditor |
+| `morpheus` CLI | `packages/morpheus-cli` | Headless terminal client. A consumer of the core, not a third Skeleton Crew app |
+
+`site/` is a static hub page. It imports neither the core nor the apps.
+
+`pnpm run lint:boundaries` enforces these rules and fails with exit code 1 on a violation:
+
+- **R1** core never imports from `apps/`.
+- **R2** core `package.json` has no UI framework dependency.
+- **R3** apps import core only through `src/contracts`. The one exception is `apps/<app>/src/adapter.ts`, the composition root, which may also import `src/index` to call `createEngine()`.
+- **R4** no TypeScript `any` in core.
+- **R5** no application vocabulary in core source or tests.
+- **R6** the CLI imports core only through the bare entry, `src/index` or `src/contracts`.
+- **R7** core never imports from `packages/morpheus-cli`.
+- **R8** no TypeScript `any` in the CLI.
+
+`pnpm run lint:length` enforces a second rule: every non-test `.ts` and `.tsx` source file under `packages/`, `apps/` and `site/` is at most 150 lines. The script has no allowlist and no ignore comment. Test files are not scanned.
+
+## Test numbers
+
+Measured by running each package's test command:
+
+| Package | Test files | Tests |
+|---|---:|---:|
+| `packages/morpheus-ast-core` (Jest) | 49 | 332 |
+| `packages/morpheus-cli` (Vitest) | 24 | 151 |
+| `apps/necro-compiler-game` (Vitest) | 83 | 279 |
+| `apps/infrashield-chaos` (Vitest) | 57 | 225 |
+| `site` (Vitest) | 6 | 53 |
+| **Total** | **219** | **1040** |
+
+135 of the 219 test files are property-based: they import `fast-check`. Per package: core 40, CLI 15, NECRO 48, InfraShield 30, site 2.
+
+The root `pnpm test` runs core, CLI and site only (536 tests). The two apps have their own test commands, listed under "Tests and checks".
+
+## How the engine works
 
 ```mermaid
 flowchart LR
@@ -42,7 +105,7 @@ The core exposes one factory, `createEngine()`, typed by `packages/morpheus-ast-
 - **Topology and blast radius.** Builds a cross-file call graph with complexity, cycle detection, unused variables and uncaught-exception paths. The fault injector computes cascade, taint paths and centrality for four fault types: `LATENCY`, `NETWORK_FAILURE`, `EXTREME_PAYLOAD`, `UNCAUGHT_EXCEPTION`.
 - **Security ingestion.** Normalises SonarQube, Snyk, AWS and Aikido reports into one finding shape with deterministic finding IDs (same input gives the same IDs; exact duplicates get distinct but stable IDs).
 - **Deterministic remediation.** `planRemediation` turns an unused-variable, uncaught-exception, loose-equality, empty-catch or var-declaration finding into surgical splices without any AI service.
-- **Three more rules.** Each has a detector, a remediation, a CLI abbreviation for `--rule`, a NECRO monster and an InfraShield label:
+- **Rule details.** Unused variable and uncaught exception are the original two. The other three each have a detector, a remediation, a CLI abbreviation for `--rule`, a NECRO monster and an InfraShield label:
 
   | Rule | Severity | Detects | Remediation | CLI | NECRO monster | InfraShield label |
   |---|---|---|---|---|---|---|
@@ -81,61 +144,52 @@ You are an SRE looking at a "Cyber City". Functions are buildings (height is com
 6. **Generate Bugfix Spec**, then **Download bugfix.md**.
 7. Press **I** for the **Inspector** with the diff and SHA-256 rollback verification.
 
-## Landing site (`site/`)
+## The morpheus CLI
 
-`site/` is a static marketing and hub page. It does not import the core or either app, and it is **not** a third Skeleton Crew app. The Skeleton Crew apps remain `apps/infrashield-chaos` and `apps/necro-compiler-game`.
-
-Build it with `pnpm run build:site`. First-time visitors get a short tour, and each app offers "Switch world" links to jump to the other one.
-
-## Headless: the morpheus CLI
-
-The skeleton also runs headless. `packages/morpheus-cli` is a terminal client over the same `createEngine()` API: no UI, no runtime dependencies, and no analysis logic of its own. It is a consumer of the core, **not a third Skeleton Crew app**. The two apps above remain the entry's Skeleton Crew bodies.
+`packages/morpheus-cli` is a terminal client over the same `createEngine()` API: no UI, no runtime dependencies, and no analysis logic of its own. It is not published to npm, so build it from this repository:
 
 ```bash
-pnpm run build:cli
-pnpm run morpheus -- --help
+git clone https://github.com/Althaf2406/Morpheus-ast && cd Morpheus-ast && pnpm install && pnpm run build:cli && pnpm morpheus scan owner/repo
 ```
 
-The output below was captured from the built CLI (`NO_COLOR=1`) against the core's sample repository, written to a temporary directory. Long listings are trimmed with `...`.
+`pnpm morpheus --help` lists every option. The output below was captured from the built CLI (`NO_COLOR=1`, `COLUMNS=150`) against the core's sample repository, written to a temporary directory. Long listings are trimmed with `...`.
 
-**`scan`** loads files with the core's loader and prints findings, worst first. Add `--json` for one stable JSON document, or `--fail-on high` to exit with code 1 when a finding is at or above that severity (for CI, see [docs/ci-example.yml](docs/ci-example.yml)).
+**`scan`** loads files with the core's loader and prints findings, worst first. Add `--json` for one stable JSON document, or `--fail-on high` to exit with code 1 when a finding is at or above that severity (for CI, see [docs/ci-example.yml](docs/ci-example.yml)). Targets are a local path, `owner/repo` or a `github.com` URL.
 
 ```console
-$ morpheus scan .
-morpheus-ast-core 0.1.0 (127 ms)
-Files analyzed: 3, skipped: 0, functions: 20, call edges: 29, circular dependencies: 1. Findings: 0 CRITICAL, 15 HIGH, 4 MEDIUM, 3 LOW, 0 INFO.
+$ pnpm morpheus scan .
+morpheus-ast-core 0.1.0 (74 ms)
+Files analyzed: 3, skipped: 0, functions: 21, call edges: 30, circular dependencies: 1. Findings: 0 CRITICAL, 15 HIGH, 5 MEDIUM, 5 LOW, 0 INFO.
 Findings:
-finding-0885d2e28257fa  HIGH  UNCAUGHT_EXCEPTION  routeRequest  sample/api-gateway.ts:7  Uncaught exception path in: routeRequest [fix available]
-finding-1fe29195e44802  HIGH  UNCAUGHT_EXCEPTION  handleGetUsers  sample/api-gateway.ts:38  Uncaught exception path in: handleGetUsers [fix available]
+0885d2e282  HIGH  routeRequest  uncaught  sample/api-gateway.ts:7  calls handleGetUsers which… [fix]
+1fe29195e4  HIGH  handleGetUsers  uncaught  sample/api-gateway.ts:38  awaits without try/catch [fix]
 ...
-finding-0bb7ac81ff36ca  MEDIUM  VULNERABILITY  routeRequest  sample/api-gateway.ts:7  High complexity function: routeRequest (CC=16)
+09a15bfff5  MEDIUM  warmUpConne…  EMPTY_CATCH  sample/api-gateway.ts:55  Empty catch clause i… [fix]
 ...
-finding-151e5939dcea7a  LOW  UNUSED_VARIABLE  routeRequest  sample/api-gateway.ts:7  Unused variable: unusedTimeout [fix available]
-...
+00bd7db555  LOW  query  VAR_DECLARATION  sample/database-client.ts:9  var declaration in: que… [fix]
+1681f46942  LOW  login  LOOSE_EQUALITY  sample/user-service.ts:12  Loose equality in: login (… [fix]
 Top 5 riskiest functions:
-  1. routeRequest  sample/api-gateway.ts  score 0.75
-  2. handleCreateUser  sample/api-gateway.ts  score 0.25
-  3. handleUpdateUser  sample/api-gateway.ts  score 0.25
-  4. create  sample/user-service.ts  score 0.2
-  5. update  sample/user-service.ts  score 0.2
+  1. routeRequest      sample/api-gateway.ts:7    71.4%
+  2. handleCreateUser  sample/api-gateway.ts:65   23.8%
+  ...
+25 findings (15 high, 5 medium, 5 low) · 21 auto-fixable · run `morpheus fix` to preview
 
-$ morpheus scan . --fail-on high > /dev/null; echo $?
+$ pnpm morpheus scan . --fail-on high > /dev/null; echo $?
 1
 ```
 
-**`fix`** prints a dry-run diff built from the core's deterministic remediation plans. Nothing is written until you pass `--write`; if any file fails, every file already written is restored byte for byte.
+**`fix`** prints a dry-run diff built from the core's deterministic remediation plans. It plans one fix at a time and re-scans between rounds, so later fixes see the text left by earlier ones. Nothing is written until you pass `--write`; if any file fails, every file already written is restored byte for byte. `fix` needs a local path.
 
 ```console
-$ morpheus fix sample/database-client.ts
+$ pnpm morpheus fix sample/database-client.ts
 --- a/database-client.ts
 +++ b/database-client.ts
-@@ -7,6 +7,10 @@
+@@ -7,7 +7,11 @@
    async query(sql: string, params?: unknown[]): Promise<unknown> {
+-    var attempts = 0;
 +    try {
--    if (!this.connected) { await this.connect(); }
-+      if (!this.connected) { await this.connect(); }
--    return [];
-+      return [];
++      const attempts = 0;
+  ↳ re-indented 2 lines
 +    } catch (error) {
 +      throw new Error(`query failed: ${String(error)}`);
 +    }
@@ -146,34 +200,26 @@ $ morpheus fix sample/database-client.ts
 **`bugfix`** writes a bugfix spec (Current, Expected and Unchanged Behavior) for one finding id from the scan. The default file is `bugfix.md`; `-o` picks another.
 
 ```console
-$ morpheus bugfix finding-0e37d5eecc77f6 . -o bugfix.md
+$ pnpm morpheus bugfix 0e37d5eecc . -o bugfix.md
 Wrote bugfix.md
-$ head -3 bugfix.md
-# Bugfix Spec: [UNCAUGHT_EXCEPTION] query — cascades to 1 nodes (blast: 5.0%)
-**Spec ID**: `bugfix-fn:sample/database-client.ts:1:query-1795907542445`
-**Date**: 2026-11-28
+$ head -1 bugfix.md
+# Bugfix Spec: [UNCAUGHT_EXCEPTION] query — cascades to 1 nodes (blast: 4.8%)
 ```
 
-Exit codes: 0 success, 1 findings at or above `--fail-on`, 2 usage or load error. `GITHUB_TOKEN` is used for remote scans (`owner/repo` or a `github.com` URL) and is redacted from all output. `fix` needs a local path.
+Exit codes: 0 success, 1 findings at or above `--fail-on`, 2 usage or load error. `GITHUB_TOKEN` is used for remote scans and is redacted from all output.
 
 ## Why this is a Skeleton Crew entry
 
-- **One skeleton, two bodies.** `packages/morpheus-ast-core` is shared by `apps/infrashield-chaos` and `apps/necro-compiler-game`. Neither app contains analysis or mutation logic.
-- **Zero domain vocabulary in core.** The core never says monster, dungeon, spell, lambda, chaos, serverless or SRE. `scripts/check-boundaries.mjs` enforces this.
-- **Boundary rules checked by `pnpm run lint:boundaries`:**
-  - R1: core never imports from `apps/`.
-  - R2: core `package.json` has no UI framework dependency.
-  - R3: apps import core only through `src/contracts`. The single exception is `apps/<app>/src/adapter.ts`, which may also import `src/index` to call `createEngine()`.
-  - R4: no TypeScript `any` in core.
-  - R5: no application vocabulary in core source or tests.
+- **One skeleton, two app bodies.** `packages/morpheus-ast-core` is shared by `apps/infrashield-chaos` and `apps/necro-compiler-game`. Neither app contains analysis or mutation logic. The CLI is a third consumer of the same API.
+- **Zero domain vocabulary in core.** The core never says monster, dungeon, spell, lambda, chaos, serverless or SRE. R5 enforces this.
 - **Two opposite domains.** One app is a serious SRE tool, the other is a horror game, over the same engine and the same sample repository.
 
 ## Tech stack
 
 - TypeScript 5.4 (strict), pnpm workspaces
 - Core: TypeScript Compiler API, `web-tree-sitter` (optional parser), `@aws-sdk/client-bedrock-runtime` (optional advisor), Jest, fast-check
-- Apps: React 18, Three.js 0.168, Vite 5, Vitest 2, fast-check
-- NECRO also uses custom GLSL shaders and `@fontsource/cinzel`
+- CLI: Node >= 20, no runtime dependencies, Vitest
+- Apps and site: React 18, Vite 5, Vitest 2, fast-check. Apps also use Three.js 0.168; NECRO also uses custom GLSL shaders and `@fontsource/cinzel`
 
 ## Local setup
 
@@ -184,6 +230,10 @@ pnpm install
 
 pnpm --filter necro-compiler-game dev   # NECRO-COMPILER
 pnpm --filter infrashield-chaos dev     # InfraShield 3D
+pnpm --filter ./site dev                # hub page
+
+pnpm run build:cli                      # build the CLI, then: pnpm morpheus --help
+pnpm run build                          # build every package, app and the site
 ```
 
 The apps import the core from source, so no core build step is needed to run them.
@@ -191,9 +241,9 @@ The apps import the core from source, so no core build step is needed to run the
 ## Tests and checks
 
 ```bash
-pnpm run lint:boundaries                  # import boundaries, no `any`, no domain words in core
+pnpm run lint                             # lint:boundaries (R1-R8) + lint:length (<=150 lines)
 pnpm run typecheck                        # all packages
-pnpm test                                 # core: all Jest tests
+pnpm test                                 # core (Jest), CLI and site (Vitest)
 pnpm run test:pbt                         # core: fast-check property tests (tests/pbt)
 FC_RUNS=2000 pnpm run test:pbt            # heavier property run
 
@@ -205,7 +255,7 @@ pnpm run verify:dist                      # real core build, exports map, deep-i
 node scripts/scan-secrets.mjs             # secret scan
 ```
 
-Property tests live in `packages/morpheus-ast-core/tests/pbt/` and in `__tests__` folders of both apps. See [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md) for what each one checks.
+Property tests live in `packages/morpheus-ast-core/tests/pbt/` and in the test folders of the CLI, both apps and the site. See [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md) for what each one checks.
 
 ## Project structure
 
@@ -214,42 +264,50 @@ Property tests live in `packages/morpheus-ast-core/tests/pbt/` and in `__tests__
 ├── .kiro/
 │   ├── hooks/                 3 hook files (4 hooks)
 │   ├── settings/mcp.json      MCP server configuration
-│   ├── specs/                 7 feature specs + bugfixes/
+│   ├── specs/                 14 feature specs + bugfixes/ (7 bugfix specs)
 │   └── steering/              4 steering files
 ├── apps/
 │   ├── infrashield-chaos/     InfraShield 3D
 │   │   └── src/
-│   │       ├── adapter.ts     composition root
-│   │       ├── components/    city scene, panels (dashboard, inspector, bugfix)
+│   │       ├── adapter.ts     composition root (class + factory)
+│   │       ├── adapter/       adapter helpers: session, patching, mutation, queries, load flow, ...
+│   │       ├── components/    city scene, panels (dashboard, inspector, bugfix), load dialog
 │   │       ├── layout/        deterministic force layout, camera framing
-│   │       └── engine/        lazy adapter loader
+│   │       ├── engine/        lazy adapter loader, WebGL probe, scene mode
+│   │       ├── audio/         synthesized sound and mute toggle
+│   │       ├── tour/          first-run tour, hub and switch-world links
+│   │       └── hud/           loading screen, error panel and boundary
 │   └── necro-compiler-game/   NECRO-COMPILER
 │       └── src/
-│           ├── adapter.ts     composition root
-│           ├── components/    dungeon scene, atmosphere, camera
+│           ├── adapter.ts     composition root (class + factory)
+│           ├── adapter/       adapter helpers: session, spell casting and planning, layout, load flow, ...
+│           ├── components/    dungeon scene, atmosphere, camera, panels
 │           ├── entities/      monster scale, placement, config
 │           ├── spells/        cast / undo state and keys
 │           ├── shaders/       GLSL
-│           ├── hud/           HUD, inspector
-│           └── perf/          performance tests
+│           ├── hud/           HUD, inspector, loading screen, error panel
+│           ├── audio/, tour/, engine/, layout/, mock/, perf/
 ├── packages/
 │   ├── morpheus-ast-core/
-│       ├── src/
-│       │   ├── contracts.ts   the only public typed API
-│       │   ├── index.ts       createEngine()
-│       │   ├── parser/        TypeScript API + Tree-sitter
-│       │   ├── topology/      call graph, complexity
-│       │   ├── blast-radius/  fault injector
-│       │   ├── security/      scanner ingestion
-│       │   ├── remediation/   deterministic fixes
-│       │   ├── mutator/       splice, rollback, diff, fingerprint, bugfix spec
-│       │   ├── bedrock-advisor/
-│       │   └── sample-repo/
-│       └── tests/pbt/         property and unit tests
+│   │   ├── src/
+│   │   │   ├── contracts.ts   the only public typed API (barrel over contracts/*.ts)
+│   │   │   ├── index.ts       createEngine()
+│   │   │   ├── parser/        TypeScript API + Tree-sitter
+│   │   │   ├── topology/      call graph, complexity, rule detectors
+│   │   │   ├── blast-radius/  fault injector
+│   │   │   ├── security/      scanner ingestion
+│   │   │   ├── remediation/   deterministic fixes
+│   │   │   ├── mutator/       splice, rollback, diff, fingerprint, bugfix spec
+│   │   │   ├── loader/        local, pasted and GitHub code loading
+│   │   │   ├── bedrock-advisor/
+│   │   │   └── sample-repo/
+│   │   └── tests/pbt/         property and unit tests
 │   └── morpheus-cli/          headless terminal client (scan, fix, bugfix); not a Skeleton Crew app
-├── site/                      static landing page (not a Skeleton Crew app)
-├── scripts/                   check-boundaries, scan-secrets, verify-adapters, verify-dist
-├── docs/KIRO_USAGE.md
+│       ├── src/               cli, commands, scan, fix, bugfix, loading, target, style
+│       └── tests/
+├── site/                      static hub page (not a Skeleton Crew app)
+├── scripts/                   check-boundaries, check-file-length, scan-secrets, verify-adapters, verify-dist
+├── docs/                      KIRO_USAGE.md, ci-example.yml
 └── LICENSE
 ```
 
@@ -257,7 +315,7 @@ Property tests live in `packages/morpheus-ast-core/tests/pbt/` and in `__tests__
 
 An Amazon Bedrock advisor exists in the core (`src/bedrock-advisor/`). It validates model output strictly and is tested with an injected stub client. It has **not** been exercised against a real Bedrock call (open item in `.kiro/specs/core-engine/tasks.md`).
 
-The public demos use the **deterministic, rule-based remediation** (`planRemediation`), so **no AWS credentials are needed** to run or try anything. Patches in the demo are labelled as deterministic.
+The public demos and the CLI use the **deterministic, rule-based remediation** (`planRemediation`), so **no AWS credentials are needed** to run or try anything. Patches in the demo are labelled as deterministic.
 
 ## Team
 
