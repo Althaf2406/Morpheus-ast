@@ -1,0 +1,23 @@
+{
+  "name": "morpheus-cli",
+  "version": "0.1.0",
+  "description": "Headless terminal client for the MORPHEUS-AST engine",
+  "type": "module",
+  "bin": { "morpheus": "dist/index.js" },
+  "files": ["dist"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "rimraf dist && tsc --project tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rimraf dist"
+  },
+  "devDependencies": {
+    "@types/node": "20.12.12",
+    "fast-check": "3.19.0",
+    "morpheus-ast-core": "workspace:*",
+    "rimraf": "5.0.7",
+    "typescript": "5.4.5",
+    "vitest": "^2.0.5"
+  }
+}

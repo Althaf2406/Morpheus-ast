@@ -78,6 +78,75 @@ You are an SRE looking at a "Cyber City". Functions are buildings (height is com
 
 Build it with `pnpm run build:site`. First-time visitors get a short tour, and each app offers "Switch world" links to jump to the other one.
 
+## Headless: the morpheus CLI
+
+The skeleton also runs headless. `packages/morpheus-cli` is a terminal client over the same `createEngine()` API: no UI, no runtime dependencies, and no analysis logic of its own. It is a consumer of the core, **not a third Skeleton Crew app**. The two apps above remain the entry's Skeleton Crew bodies.
+
+```bash
+pnpm run build:cli
+pnpm run morpheus -- --help
+```
+
+The output below was captured from the built CLI (`NO_COLOR=1`) against the core's sample repository, written to a temporary directory. Long listings are trimmed with `...`.
+
+**`scan`** loads files with the core's loader and prints findings, worst first. Add `--json` for one stable JSON document, or `--fail-on high` to exit with code 1 when a finding is at or above that severity (for CI, see [docs/ci-example.yml](docs/ci-example.yml)).
+
+```console
+$ morpheus scan .
+morpheus-ast-core 0.1.0 (127 ms)
+Files analyzed: 3, skipped: 0, functions: 20, call edges: 29, circular dependencies: 1. Findings: 0 CRITICAL, 15 HIGH, 4 MEDIUM, 3 LOW, 0 INFO.
+Findings:
+finding-0885d2e28257fa  HIGH  UNCAUGHT_EXCEPTION  routeRequest  sample/api-gateway.ts:7  Uncaught exception path in: routeRequest [fix available]
+finding-1fe29195e44802  HIGH  UNCAUGHT_EXCEPTION  handleGetUsers  sample/api-gateway.ts:38  Uncaught exception path in: handleGetUsers [fix available]
+...
+finding-0bb7ac81ff36ca  MEDIUM  VULNERABILITY  routeRequest  sample/api-gateway.ts:7  High complexity function: routeRequest (CC=16)
+...
+finding-151e5939dcea7a  LOW  UNUSED_VARIABLE  routeRequest  sample/api-gateway.ts:7  Unused variable: unusedTimeout [fix available]
+...
+Top 5 riskiest functions:
+  1. routeRequest  sample/api-gateway.ts  score 0.75
+  2. handleCreateUser  sample/api-gateway.ts  score 0.25
+  3. handleUpdateUser  sample/api-gateway.ts  score 0.25
+  4. create  sample/user-service.ts  score 0.2
+  5. update  sample/user-service.ts  score 0.2
+
+$ morpheus scan . --fail-on high > /dev/null; echo $?
+1
+```
+
+**`fix`** prints a dry-run diff built from the core's deterministic remediation plans. Nothing is written until you pass `--write`; if any file fails, every file already written is restored byte for byte.
+
+```console
+$ morpheus fix sample/database-client.ts
+--- a/database-client.ts
++++ b/database-client.ts
+@@ -7,6 +7,10 @@
+   async query(sql: string, params?: unknown[]): Promise<unknown> {
++    try {
+-    if (!this.connected) { await this.connect(); }
++      if (!this.connected) { await this.connect(); }
+-    return [];
++      return [];
++    } catch (error) {
++      throw new Error(`query failed: ${String(error)}`);
++    }
+   }
+1 fix(es) would be applied with --write.
+```
+
+**`bugfix`** writes a bugfix spec (Current, Expected and Unchanged Behavior) for one finding id from the scan. The default file is `bugfix.md`; `-o` picks another.
+
+```console
+$ morpheus bugfix finding-0e37d5eecc77f6 . -o bugfix.md
+Wrote bugfix.md
+$ head -3 bugfix.md
+# Bugfix Spec: [UNCAUGHT_EXCEPTION] query — cascades to 1 nodes (blast: 5.0%)
+**Spec ID**: `bugfix-fn:sample/database-client.ts:1:query-1795907542445`
+**Date**: 2026-11-28
+```
+
+Exit codes: 0 success, 1 findings at or above `--fail-on`, 2 usage or load error. `GITHUB_TOKEN` is used for remote scans (`owner/repo` or a `github.com` URL) and is redacted from all output. `fix` needs a local path.
+
 ## Why this is a Skeleton Crew entry
 
 - **One skeleton, two bodies.** `packages/morpheus-ast-core` is shared by `apps/infrashield-chaos` and `apps/necro-compiler-game`. Neither app contains analysis or mutation logic.
@@ -155,7 +224,7 @@ Property tests live in `packages/morpheus-ast-core/tests/pbt/` and in `__tests__
 │           ├── hud/           HUD, inspector
 │           └── perf/          performance tests
 ├── packages/
-│   └── morpheus-ast-core/
+│   ├── morpheus-ast-core/
 │       ├── src/
 │       │   ├── contracts.ts   the only public typed API
 │       │   ├── index.ts       createEngine()
@@ -168,6 +237,7 @@ Property tests live in `packages/morpheus-ast-core/tests/pbt/` and in `__tests__
 │       │   ├── bedrock-advisor/
 │       │   └── sample-repo/
 │       └── tests/pbt/         property and unit tests
+│   └── morpheus-cli/          headless terminal client (scan, fix, bugfix); not a Skeleton Crew app
 ├── site/                      static landing page (not a Skeleton Crew app)
 ├── scripts/                   check-boundaries, scan-secrets, verify-adapters, verify-dist
 ├── docs/KIRO_USAGE.md

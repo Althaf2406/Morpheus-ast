@@ -39,12 +39,12 @@ const TEST_FOLDERS: readonly string[] = [
   "benchmark",
   "benchmarks",
 ];
-const TEST_STEMS: readonly string[] = ["test", "tests", "spec"];
+const TEST_STEMS: readonly string[] = ["test", "tests", "spec", "benchmark", "benchmarks", "bench"];
 const TEST_STEM_SUFFIXES: readonly string[] = [".test", ".spec", ".test-d", ".e2e", ".bench"];
 
 /**
  * True for a file inside a test-like folder (test, tests, __tests__, spec, specs, __mocks__, e2e,
- * fixtures), a file whose stem is test, tests or spec, or a stem ending in .test, .spec, .test-d,
+ * fixtures), a file whose stem is test, tests, spec, benchmark, benchmarks or bench, or a stem ending in .test, .spec, .test-d,
  * .e2e or .bench. Comparison is case-insensitive.
  */
 export function isTestFile(path: string): boolean {

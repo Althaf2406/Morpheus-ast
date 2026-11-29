@@ -1,0 +1,41 @@
+# Example CI workflow: gate builds on morpheus findings.
+#
+# This file lives under docs/ on purpose. To use it, copy it to
+# .github/workflows/morpheus.yml in your repository.
+name: morpheus-scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Builds morpheus-ast-core first, then morpheus-cli.
+      - name: Build the CLI
+        run: pnpm run build:cli
+
+      # Exits 1 when any finding is HIGH or CRITICAL, 2 on usage or load errors.
+      - name: Scan
+        run: pnpm run morpheus scan . --fail-on high
+        env:
+          NO_COLOR: "1"

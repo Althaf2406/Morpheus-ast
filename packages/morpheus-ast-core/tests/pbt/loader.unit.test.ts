@@ -85,6 +85,10 @@ describe("loader: test files (Req 1.4a)", () => {
     "src/__fixtures__/a.js",
     "benchmark/a.js",
     "benchmarks/deep/a.ts",
+    "benchmark.js",
+    "src/bench.ts",
+    "src/benchmarks.mjs",
+    "src/Benchmark.js",
   ])("skips %s as test file", (path) => {
     const result = loadCode([file(path)]);
     expect(result.files).toEqual([]);
@@ -101,7 +105,9 @@ describe("loader: names that only look like tests", () => {
     "src/specification.ts",
     "src/e2e-helpers.ts",
     "src/fixture.ts",
-    "src/benchmark.ts",
+    "src/benchmarking.ts",
+    "src/benchmark-utils.ts",
+    "src/benches.ts",
     "src/test-utils.ts",
   ])("keeps %s", (path) => {
     const result = loadCode([file(path)]);

@@ -10,17 +10,25 @@
  *       createEngine(). UI files import only from ./adapter.
  *   R4. packages/morpheus-ast-core must not contain the TypeScript `any` type.
  *   R5. packages/morpheus-ast-core (src and tests) must not use application vocabulary.
+ *   R6. packages/morpheus-cli (src and tests) may import morpheus-ast-core only via the bare entry,
+ *       src/index, src/contracts or morpheus-ast-core/contracts.
+ *   R7. packages/morpheus-ast-core must never import from packages/morpheus-cli.
+ *   R8. packages/morpheus-cli (src and tests) must not contain the TypeScript `any` type.
  *
  * Plain Node, no dependencies. Exit code 1 on any violation.
  */
 
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
-import { join, relative, resolve, dirname } from "node:path";
+import { join, relative, resolve, dirname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+// BOUNDARY_ROOT lets tests point the checker at a fixture tree.
+const root = process.env.BOUNDARY_ROOT
+  ? resolve(process.env.BOUNDARY_ROOT)
+  : resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const coreDir = join(root, "packages", "morpheus-ast-core");
 const appsDir = join(root, "apps");
+const cliDir = join(root, "packages", "morpheus-cli");
 
 const UI_PACKAGES = ["react", "react-dom", "three", "@react-three/fiber", "@react-three/drei", "vue", "svelte"];
 const SKIP_DIRS = new Set(["node_modules", "dist", ".git"]);
@@ -63,6 +71,7 @@ function stripNonCode(source) {
 
 const violations = [];
 const rel = (f) => relative(root, f).replaceAll("\\", "/");
+const ANY_RE = /(:\s*any\b|<any>|\bas\s+any\b|\bany\[\]|Array<any>)/;
 
 // R1 + R4: core sources
 for (const file of walk(join(coreDir, "src")).concat(walk(join(coreDir, "tests")))) {
@@ -71,6 +80,11 @@ for (const file of walk(join(coreDir, "src")).concat(walk(join(coreDir, "tests")
     const resolved = spec.startsWith(".") ? resolve(dirname(file), spec) : null;
     const hitsApps = /(^|[\\/])apps([\\/]|$)/.test(spec) || (resolved !== null && resolved.startsWith(appsDir));
     if (hitsApps) violations.push(`R1 ${rel(file)}:${line} core imports from apps/ ("${spec}")`);
+    const hitsCli =
+      /(^|[\\/])packages[\\/]morpheus-cli([\\/]|$)/.test(spec) ||
+      /^morpheus-cli([\\/]|$)/.test(spec) ||
+      (resolved !== null && (resolved === cliDir || resolved.startsWith(cliDir + sep)));
+    if (hitsCli) violations.push(`R7 ${rel(file)}:${line} core imports from morpheus-cli ("${spec}")`);
   }
   src.split(/\r?\n/).forEach((line, i) => {
     const hit = DOMAIN_WORDS.exec(line);
@@ -78,7 +92,7 @@ for (const file of walk(join(coreDir, "src")).concat(walk(join(coreDir, "tests")
   });
   if (!rel(file).includes("/sample-repo/")) {
     stripNonCode(src).split(/\r?\n/).forEach((line, i) => {
-      if (/(:\s*any\b|<any>|\bas\s+any\b|\bany\[\]|Array<any>)/.test(line)) {
+      if (ANY_RE.test(line)) {
         violations.push(`R4 ${rel(file)}:${i + 1} uses the \`any\` type`);
       }
     });
@@ -106,6 +120,21 @@ for (const file of walk(appsDir)) {
     violations.push(`R3 ${rel(file)}:${line} app imports a non-contract core path ("${spec}")`);
   }
 }
+
+// R6 + R8: CLI imports core only via the bare entry, src/index or contracts; no `any`
+const CLI_ENTRY_RE = /^morpheus-ast-core$|\/src\/index(\.js|\.ts)?$/;
+for (const file of walk(join(cliDir, "src")).concat(walk(join(cliDir, "tests")))) {
+  const src = readFileSync(file, "utf8");
+  for (const { spec, line } of specifiers(src)) {
+    if (!/morpheus-ast-core/.test(spec)) continue;
+    if (CONTRACTS_RE.test(spec) || CLI_ENTRY_RE.test(spec)) continue;
+    violations.push(`R6 ${rel(file)}:${line} cli imports a non-public core path ("${spec}")`);
+  }
+  stripNonCode(src).split(/\r?\n/).forEach((line, i) => {
+    if (ANY_RE.test(line)) violations.push(`R8 ${rel(file)}:${i + 1} uses the \`any\` type`);
+  });
+}
+
 if (violations.length > 0) {
   console.error(`lint:boundaries FAILED (${violations.length} violation${violations.length === 1 ? "" : "s"}):`);
   for (const v of violations) console.error("  " + v);

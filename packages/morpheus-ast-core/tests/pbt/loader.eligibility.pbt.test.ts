@@ -24,7 +24,7 @@ const IGNORED = ["node_modules", "dist", "build", ".git"] as const;
 const TEST_MARKERS = [".test", ".spec", ".test-d", ".e2e", ".bench"] as const;
 const TEST_FOLDERS = ["test", "tests", "__tests__", "spec", "specs", "__mocks__", "e2e", "fixtures",
   "__fixtures__", "test-d", "type-tests", "types-test", "benchmark", "benchmarks"] as const;
-const TEST_STEMS = ["test", "tests", "spec"] as const;
+const TEST_STEMS = ["test", "tests", "spec", "benchmark", "benchmarks", "bench"] as const;
 
 const smallContent = fc.stringMatching(/^[a-z0-9 ;=]{1,40}$/).filter((s) => s.trim() !== "");
 const pick = <T>(values: readonly T[]): fc.Arbitrary<T> => fc.constantFrom(...values);
