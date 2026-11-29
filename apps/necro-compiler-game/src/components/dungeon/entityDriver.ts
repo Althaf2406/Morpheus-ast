@@ -4,8 +4,13 @@ import {
   transitionProgress,
   type EntityVisualState,
   type PhaseTrack,
+  type VisualProgress,
 } from "../../entities/entityTransition.ts";
+import type { VfxDirection } from "./castVfx.ts";
 import type { MonsterBatch } from "./entityMeshes.ts";
+/** Which Cast_VFX job, if any, owns an entity's look. */
+export type VfxOwner = (entityId: string) => VfxDirection | null;
+const NO_OWNER: VfxOwner = () => null;
 
 export interface EntityDriver {
   /** Per-frame tick: advances shader time, then syncs state. */
@@ -14,14 +19,19 @@ export interface EntityDriver {
   readonly sync: (now: number) => void;
 }
 
+const ALIVE_POSE: VisualProgress = { dissolve: 0, purify: 0 };
+const GONE_POSE: VisualProgress = { dissolve: 1, purify: 1 };
 /**
  * Drives the per-instance aState attribute from the entityStates map.
- * Entities already in a non-ALIVE phase at creation start at their end pose.
+ * Entities already in a non-ALIVE phase at creation start at their end pose. An entity owned by
+ * a Cast_VFX job holds its pre-effect pose (the effect draws over it) and gets the end pose of its
+ * state once the job hands it back.
  */
 export function createEntityDriver(
   batches: readonly MonsterBatch[],
   readStates: () => ReadonlyMap<string, EntityVisualState>,
-  reducedMotion: boolean
+  reducedMotion: boolean,
+  ownerOf: VfxOwner = NO_OWNER
 ): EntityDriver {
   const tracks = new Map<string, PhaseTrack>();
   /** Entities whose ALIVE phase follows an undo, and so fade back in. */
@@ -40,16 +50,24 @@ export function createEntityDriver(
       let changed = false;
       batch.ids.forEach((id, i) => {
         const previous = tracks.get(id);
-        const track = advanceTrack(previous, states.get(id) ?? "ALIVE", now);
-        tracks.set(id, track);
-        if (track !== previous) {
-          if (previous !== undefined && previous.phase !== "ALIVE" && track.phase === "ALIVE") reviving.add(id);
-          else reviving.delete(id);
+        const owner = ownerOf(id);
+        let progress: VisualProgress;
+        if (owner !== null) {
+          tracks.set(id, { phase: states.get(id) ?? "ALIVE", since: -Infinity });
+          reviving.delete(id);
+          progress = owner === "CAST" ? ALIVE_POSE : GONE_POSE;
+        } else {
+          const track = advanceTrack(previous, states.get(id) ?? "ALIVE", now);
+          tracks.set(id, track);
+          if (track !== previous) {
+            if (previous !== undefined && previous.phase !== "ALIVE" && track.phase === "ALIVE") reviving.add(id);
+            else reviving.delete(id);
+          }
+          const elapsed = now - track.since;
+          progress = reviving.has(id)
+            ? reviveProgress(elapsed, reducedMotion)
+            : transitionProgress(track.phase, elapsed, reducedMotion);
         }
-        const elapsed = now - track.since;
-        const progress = reviving.has(id)
-          ? reviveProgress(elapsed, reducedMotion)
-          : transitionProgress(track.phase, elapsed, reducedMotion);
         const dissolve = Math.fround(progress.dissolve);
         const purify = Math.fround(progress.purify);
         if (values[i * 2] !== dissolve || values[i * 2 + 1] !== purify) {

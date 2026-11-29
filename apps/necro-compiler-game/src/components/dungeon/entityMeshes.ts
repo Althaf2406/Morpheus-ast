@@ -13,6 +13,8 @@ export interface MonsterBatch {
   /** Per-instance (dissolve, purify) pairs, rewritten as entities change state. */
   readonly stateAttr: THREE.InstancedBufferAttribute;
   readonly material: THREE.ShaderMaterial;
+  /** Alive transform of each instance, by instance index: position, scale and rotation from layout data. */
+  readonly baseMatrices: readonly THREE.Matrix4[];
   dispose(): void;
 }
 
@@ -58,6 +60,7 @@ function createBatch(type: EntityType, entities: readonly PlacedEntity[], reduce
   const intensities = new Float32Array(entities.length);
   const matrix = new THREE.Matrix4();
   const rotation = new THREE.Quaternion();
+  const baseMatrices: THREE.Matrix4[] = [];
   entities.forEach((entity, i) => {
     const size = entity.radius * fill;
     rotation.setFromAxisAngle(UP, entity.seed * Math.PI * 2);
@@ -67,6 +70,7 @@ function createBatch(type: EntityType, entities: readonly PlacedEntity[], reduce
       new THREE.Vector3(size, size * config.stretchY, size)
     );
     mesh.setMatrixAt(i, matrix);
+    baseMatrices.push(matrix.clone());
     seeds[i] = entity.seed;
     intensities[i] = entity.intensity;
   });
@@ -83,6 +87,7 @@ function createBatch(type: EntityType, entities: readonly PlacedEntity[], reduce
     ids: entities.map((entity) => entity.entityId),
     stateAttr,
     material,
+    baseMatrices,
     dispose() {
       mesh.dispose();
       geometry.dispose();

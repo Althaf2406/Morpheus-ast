@@ -19,6 +19,11 @@ export interface CastVfxPlayer {
   rebind(layer: PlayedLayer): void;
   /** The job on screen, if any. */
   current(): VfxJob | null;
+  /**
+   * Direction of the running or queued job for an entity: while it is set the effect owns the
+   * monster and the entity driver holds its pre-effect pose (CAST: alive, UNDO: gone).
+   */
+  ownerOf(entityId: string): VfxDirection | null;
 }
 const pendingOf = (job: VfxJob): VfxPending => ({ kind: job.kind, entityId: job.entityId });
 /**
@@ -60,6 +65,10 @@ export function createCastVfxPlayer(durationMs = CAST_VFX_DURATION_MS): CastVfxP
       }
     },
     current: () => active?.job ?? null,
+    ownerOf(entityId) {
+      if (active?.job.entityId === entityId) return active.job.kind;
+      return queue.find((job) => job.entityId === entityId)?.kind ?? null;
+    },
     rebind(layer) {
       if (active !== null) layer.setPending(pendingOf(active.job), active.start);
     },

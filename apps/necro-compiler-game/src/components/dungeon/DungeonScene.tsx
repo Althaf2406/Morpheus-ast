@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { VfxJob } from "./castVfxPlayer.ts";
+import { createCastVfxPlayer, type VfxJob } from "./castVfxPlayer.ts";
 import { CastVfxBridge } from "./CastVfxBridge.tsx";
 import type { RoomColors } from "./roomColors.ts";
 import type { DungeonLayout } from "../../adapter.ts";
@@ -15,7 +15,6 @@ import type { PickHit } from "./monsterPicker.ts";
 import { roomReach } from "./roomFocus.ts";
 import { useStableRoomPositions } from "../../layout/useStableRoomPositions.ts";
 import { useTickRegistry } from "./useTickRegistry.ts";
-
 interface Props {
   readonly layout: DungeonLayout;
   readonly entityStates?: ReadonlyMap<string, EntityVisualState>;
@@ -28,10 +27,8 @@ interface Props {
   readonly onTallyFlash?: (active: boolean) => void;
 }
 const NO_FLASH = (): void => undefined;
-
 const NO_ENTITY_STATES: ReadonlyMap<string, EntityVisualState> = new Map();
 const NO_BATCHES: readonly MonsterBatch[] = [];
-
 export function DungeonScene({
   layout, entityStates = NO_ENTITY_STATES, selectedEntityId, onSelectEntity, onHoverEntity, onReady,
   vfxJobs, onTallyFlash = NO_FLASH,
@@ -46,14 +43,17 @@ export function DungeonScene({
     setHoveredId(hit === null ? null : hit.entityId);
     onHoverEntity(hit);
   }, [onHoverEntity]);
-
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // One player per scene: its jobs and ownership outlive every rebuild of the monster batches.
+  const [player] = useState(createCastVfxPlayer);
+  player.sync(vfxJobs);
+  // No ticks run under Reduced_Motion, so no effect owns a monster there.
+  const vfxOwner = useCallback((id: string) => (reducedMotion ? null : player.ownerOf(id)), [player, reducedMotion]);
   const {
     handleRoomTick, handleEntityTick, handleOverlayTick, handleAtmosphereTick, handleVfxTick, runTicks,
   } = useTickRegistry();
   const colorsRef = useRef<RoomColors | null>(null);
   const handleColors = useCallback((colors: RoomColors | null) => { colorsRef.current = colors; }, []);
-
   // --- Renderer + scene setup (runs once) ---
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -75,7 +75,6 @@ export function DungeonScene({
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
   useEffect(() => { if (rig != null) onReady?.(); }, [rig, onReady]);
   return (
     <div ref={containerRef} data-tour="monster-target" style={{ width: "100%", height: "100%", position: "relative" }}>
@@ -117,6 +116,7 @@ export function DungeonScene({
             hoveredEntityId={hoveredId}
             selectedEntityId={selectedEntityId}
             reducedMotion={reducedMotion}
+            vfxOwner={vfxOwner}
             onBatches={setBatches}
             onTickUpdate={handleEntityTick}
           />
@@ -137,7 +137,7 @@ export function DungeonScene({
             batches={batches}
             rooms={layout.rooms}
             positions={positions}
-            vfxJobs={vfxJobs}
+            player={player}
             colorsRef={colorsRef}
             reducedMotion={reducedMotion}
             onTallyFlash={onTallyFlash}

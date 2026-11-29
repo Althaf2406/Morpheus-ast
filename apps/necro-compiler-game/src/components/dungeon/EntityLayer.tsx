@@ -5,7 +5,7 @@ import { placeRoomEntities } from "../../entities/entityPlacement.ts";
 import type { EntityVisualState } from "../../entities/entityTransition.ts";
 import { ROOM_SCALE } from "./DungeonRooms.tsx";
 import type { DungeonRig } from "./dungeonRig.ts";
-import { createEntityDriver, type EntityDriver } from "./entityDriver.ts";
+import { createEntityDriver, type EntityDriver, type VfxOwner } from "./entityDriver.ts";
 import { buildMonsterBatches, type MonsterBatch } from "./entityMeshes.ts";
 import { createNameLabelLayer, type NameLabelLayer } from "./nameLabelLayer.ts";
 import { createShadowDiscs, type ShadowSpot } from "./shadowDiscs.ts";
@@ -23,6 +23,8 @@ interface Props {
   /** Visual state per entityId; missing ids are ALIVE. TASK-NC-07 only updates this map. */
   readonly entityStates:  ReadonlyMap<string, EntityVisualState>;
   readonly reducedMotion: boolean;
+  /** The Cast_VFX job owning a monster, if any; the driver then holds its pre-effect pose. */
+  readonly vfxOwner:      VfxOwner;
   /** Receives the monster batches (for picking) once built, and an empty list on teardown. */
   readonly onBatches:     (batches: readonly MonsterBatch[]) => void;
   readonly onTickUpdate:  (tick: ((t: number) => void) | null) => void;
@@ -30,10 +32,12 @@ interface Props {
 
 export function EntityLayer({
   rooms, positions, scene, rig, entityStates, hoveredEntityId, selectedEntityId,
-  reducedMotion, onBatches, onTickUpdate,
+  reducedMotion, vfxOwner, onBatches, onTickUpdate,
 }: Props) {
   const statesRef = useRef(entityStates);
   statesRef.current = entityStates;
+  const ownerRef = useRef(vfxOwner);
+  ownerRef.current = vfxOwner;
   const driverRef = useRef<EntityDriver | null>(null);
   const labelsRef = useRef<NameLabelLayer | null>(null);
   const hoverRef = useRef(hoveredEntityId);
@@ -61,7 +65,7 @@ export function EntityLayer({
     const batches = buildMonsterBatches(placed, reducedMotion);
     const shadows = createShadowDiscs(shadowSpots);
     scene.add(shadows.mesh);
-    const driver = createEntityDriver(batches, () => statesRef.current, reducedMotion);
+    const driver = createEntityDriver(batches, () => statesRef.current, reducedMotion, (id) => ownerRef.current(id));
     batches.forEach((batch) => scene.add(batch.mesh));
     driver.sync(0);
     driverRef.current = driver;
