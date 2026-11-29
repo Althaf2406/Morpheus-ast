@@ -1,4 +1,5 @@
 import type { CyberCityLayout } from "../../adapter.ts";
+import { findingLabel } from "./findingLabels.ts";
 // --- Finding shape (real engine result) ---
 export type Finding = CyberCityLayout["securityFindings"][number];
 // --- Types ---
@@ -83,6 +84,7 @@ export function SecurityFindingsCard({ findings }: Props) {
 
       {visible.map((f) => {
         const color = severityColor(f.severity);
+        const label = findingLabel(f.category);
         const badge: React.CSSProperties = {
           ...BADGE_BASE,
           color,
@@ -91,6 +93,7 @@ export function SecurityFindingsCard({ findings }: Props) {
         return (
           <div key={f.findingId} style={ROW}>
             <span style={badge}>{f.severity}</span>
+            {label !== null && <span style={{ color: "#8b949e", flexShrink: 0 }}>{label}</span>}
             <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
               {f.title}
             </span>

@@ -66,6 +66,9 @@ const functionNodeArb = (id: string): fc.Arbitrary<FunctionNode> =>
     unusedVariables: fc.array(fc.string({ minLength: 1, maxLength: 10 }), { maxLength: 5 }),
     hasUncaughtException: fc.boolean(),
     parameterCount: fc.nat({ max: 10 }),
+    looseEqualityCount: fc.constant(0),
+    emptyCatchClauses: fc.constant([]),
+    varDeclarations: fc.constant([]),
   });
 
 /** Generates a TopologyGraph with n functions and random edges. */
@@ -252,6 +255,9 @@ describe("blast-radius PBT", () => {
             unusedVariables: [],
             hasUncaughtException: false,
             parameterCount: 1,
+            looseEqualityCount: 0,
+            emptyCatchClauses: [],
+            varDeclarations: [],
           }],
           edges: [],
           totalComplexity: 3,

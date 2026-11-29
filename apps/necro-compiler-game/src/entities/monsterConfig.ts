@@ -41,6 +41,18 @@ export const MONSTER_CONFIG: Record<EntityType, MonsterVisualConfig> = {
     color: "#7a6cff", intensity: 1.0, displace: 0.1, bobAmp: 0.18, bobSpeed: 0.7,
     flicker: 3.0, detail: 3, stretchY: 1.35, sizeScale: 0.85, transparent: true,
   },
+  MIMIC: {
+    color: "#d9a441", intensity: 0.95, displace: 0.2, bobAmp: 0.08, bobSpeed: 1.2,
+    flicker: 1.8, detail: 2, stretchY: 0.95, sizeScale: 0.95, transparent: false,
+  },
+  SILENT_WRAITH: {
+    color: "#3fd6c8", intensity: 0.9, displace: 0.1, bobAmp: 0.16, bobSpeed: 0.6,
+    flicker: 2.4, detail: 3, stretchY: 1.3, sizeScale: 0.9, transparent: true,
+  },
+  HOISTED_REVENANT: {
+    color: "#c2c7d0", intensity: 0.9, displace: 0.14, bobAmp: 0.12, bobSpeed: 0.8,
+    flicker: 1.6, detail: 3, stretchY: 1.15, sizeScale: 0.95, transparent: false,
+  },
 };
 
 // --- Severity scaling ---

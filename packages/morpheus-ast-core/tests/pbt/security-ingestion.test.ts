@@ -37,6 +37,9 @@ const fn = (name: string, filePath: string, startLine: number, endLine: number):
   unusedVariables: [],
   hasUncaughtException: false,
   parameterCount: 0,
+  looseEqualityCount: 0,
+  emptyCatchClauses: [],
+  varDeclarations: [],
 });
 
 const outer = fn("outer", "src/api/handler.ts", 1, 20);

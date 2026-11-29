@@ -252,6 +252,9 @@ const makeFn = (id: string, flags: { uncaught: boolean; params: number }): Funct
   unusedVariables: [],
   hasUncaughtException: flags.uncaught,
   parameterCount: flags.params,
+  looseEqualityCount: 0,
+  emptyCatchClauses: [],
+  varDeclarations: [],
 });
 
 interface GraphCase {

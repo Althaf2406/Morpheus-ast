@@ -57,7 +57,10 @@ export type EntityType =
   | "POLTERGEIST_DEMON_BOSS"
   | "POLTERGEIST_DEMON"
   | "ZOMBIE_VARIABLE"
-  | "SHADOW_LINT_GHOST";
+  | "SHADOW_LINT_GHOST"
+  | "MIMIC"
+  | "SILENT_WRAITH"
+  | "HOISTED_REVENANT";
 
 /** A dungeon room representing a function node. */
 export interface DungeonRoom {
@@ -518,6 +521,9 @@ export class NecroCompilerAdapter {
     category: FindingCategory
   ): EntityType {
     if (category === "UNUSED_VARIABLE") return "ZOMBIE_VARIABLE";
+    if (category === "LOOSE_EQUALITY") return "MIMIC";
+    if (category === "EMPTY_CATCH") return "SILENT_WRAITH";
+    if (category === "VAR_DECLARATION") return "HOISTED_REVENANT";
     if (severity === "CRITICAL") return "POLTERGEIST_DEMON_BOSS";
     if (severity === "HIGH" || category === "UNCAUGHT_EXCEPTION") return "POLTERGEIST_DEMON";
     if (severity === "MEDIUM") return "ZOMBIE_VARIABLE";

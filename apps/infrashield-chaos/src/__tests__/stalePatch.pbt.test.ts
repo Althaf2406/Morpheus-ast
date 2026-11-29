@@ -57,6 +57,9 @@ function functionNode(index: number): FunctionNode {
     unusedVariables: [],
     hasUncaughtException: true,
     parameterCount: 0,
+    looseEqualityCount: 0,
+    emptyCatchClauses: [],
+    varDeclarations: [],
   };
 }
 

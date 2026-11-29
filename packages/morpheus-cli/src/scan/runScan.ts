@@ -1,4 +1,5 @@
 import type {
+  FindingCategory,
   FindingSeverity,
   LoadSummary,
   MorpheusASTEngine,
@@ -36,6 +37,7 @@ export interface ScanRun {
 export interface RunScanOptions {
   readonly maxFiles: number;
   readonly githubToken: string | undefined;
+  readonly rule?: FindingCategory | null;
 }
 
 /** Loads the target, analyses it with the engine, and collects everything the reports need. */
@@ -51,7 +53,9 @@ export async function runScan(
       : await loadRemoteTarget(target.ref, options.githubToken, engine);
   const parsed = await engine.parseSourceFiles({ filePaths: [], virtualFiles: loaded.files, includeSourceText: true });
   const graph = await engine.buildTopologyGraph(parsed.files);
-  const findings = await engine.runSecurityScan(parsed.files);
+  const allFindings = await engine.runSecurityScan(parsed.files);
+  const rule = options.rule ?? null;
+  const findings = rule === null ? allFindings : allFindings.filter((f) => f.category === rule);
   const identity = readEngineIdentity();
   return {
     engineName: identity.name,

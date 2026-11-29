@@ -25,6 +25,9 @@ const TYPES: Record<EntityType, true> = {
   POLTERGEIST_DEMON: true,
   ZOMBIE_VARIABLE: true,
   SHADOW_LINT_GHOST: true,
+  MIMIC: true,
+  SILENT_WRAITH: true,
+  HOISTED_REVENANT: true,
 };
 const RANK: Record<Severity, number> = { INFO: 0, LOW: 1, MEDIUM: 2, HIGH: 3, CRITICAL: 4 };
 
@@ -47,7 +50,7 @@ describe("monster config", () => {
     );
   });
 
-  it("the boss is bigger and fiercer than the demon; only the ghost is transparent", () => {
+  it("the boss is bigger and fiercer than the demon; only the ghost and the wraith are transparent", () => {
     const boss = MONSTER_CONFIG.POLTERGEIST_DEMON_BOSS;
     const demon = MONSTER_CONFIG.POLTERGEIST_DEMON;
     expect(boss.sizeScale).toBeGreaterThan(demon.sizeScale);
@@ -55,7 +58,7 @@ describe("monster config", () => {
     expect(boss.displace).toBeGreaterThan(demon.displace);
     expect(boss.flicker).toBeGreaterThan(demon.flicker);
     const transparent = (Object.keys(TYPES) as EntityType[]).filter((t) => MONSTER_CONFIG[t].transparent);
-    expect(transparent).toEqual(["SHADOW_LINT_GHOST"]);
+    expect(transparent).toEqual(["SHADOW_LINT_GHOST", "SILENT_WRAITH"]);
   });
 
   it("P2: radius and intensity never decrease as severity rises", () => {

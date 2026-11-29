@@ -21,6 +21,9 @@ import type {
   SourceRange,
 } from "../contracts.js";
 import { computeFunctionNames, isFunctionLike, legacyFunctionName } from "./naming.js";
+import { collectLooseEqualityFacts } from "./looseEquality.js";
+import { collectEmptyCatchFacts, isLoopAdjacent } from "./emptyCatch.js";
+import { collectVarDeclarationFacts } from "./varDeclaration.js";
 import {
   buildFileContext,
   collectExceptionFacts,
@@ -161,6 +164,9 @@ export class TopologyCompiler {
           unusedVariables: unusedVars,
           hasUncaughtException: false, // set once every file is analysed
           parameterCount: node.parameters.length,
+          looseEqualityCount: collectLooseEqualityFacts(node),
+          emptyCatchClauses: collectEmptyCatchFacts(node, sourceFile),
+          varDeclarations: collectVarDeclarationFacts(node, sourceFile),
         });
       }
       ts.forEachChild(node, visit);
@@ -337,6 +343,12 @@ export class TopologyCompiler {
     const visit = (node: ts.Node): void => {
       if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) {
         const name = node.name.text;
+        // The empty-catch finding owns an empty catch clause and its binding.
+        const owner = node.parent;
+        if (ts.isCatchClause(owner) && owner.block.statements.length === 0 && !isLoopAdjacent(owner)) {
+          ts.forEachChild(node, visit);
+          return;
+        }
         declared.set(name, (declared.get(name) ?? 0) + 1);
       }
       if (ts.isIdentifier(node)) {

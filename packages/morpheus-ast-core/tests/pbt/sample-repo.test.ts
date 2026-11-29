@@ -74,6 +74,10 @@ describe("pre-loaded sample repository", () => {
     const categories = new Set(findings.map((f) => f.category));
     expect(categories.has("UNCAUGHT_EXCEPTION")).toBe(true);
     expect(categories.has("UNUSED_VARIABLE")).toBe(true);
+    const countOf = (category: string): number => findings.filter((f) => f.category === category).length;
+    expect(countOf("LOOSE_EQUALITY")).toBeGreaterThanOrEqual(SAMPLE_REPO_EXPECTED.minLooseEquality);
+    expect(countOf("EMPTY_CATCH")).toBeGreaterThanOrEqual(SAMPLE_REPO_EXPECTED.minEmptyCatch);
+    expect(countOf("VAR_DECLARATION")).toBeGreaterThanOrEqual(SAMPLE_REPO_EXPECTED.minVarDeclaration);
   });
 
   it("injects a fault into the sample and generates a bugfix spec", async () => {

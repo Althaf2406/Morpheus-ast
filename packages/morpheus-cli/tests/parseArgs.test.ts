@@ -38,7 +38,7 @@ describe("parseScanArgs", () => {
   it("applies defaults", () => {
     expect(parseScanArgs([])).toEqual({
       json: false, noColor: false, help: false, version: false,
-      target: ".", failOn: null, maxFiles: 60,
+      target: ".", failOn: null, maxFiles: 60, rule: null,
     });
   });
 

@@ -1,6 +1,7 @@
 import type { EntityVisualState } from "../entities/entityTransition.ts";
 import type { EntityTarget } from "../spells/entityIndex.ts";
 import { LORE_NAME, SEVERITY_LABEL } from "./loreNames.ts";
+import { SPELL_NAME } from "./spellNames.ts";
 
 interface Props {
   readonly target: EntityTarget | null;
@@ -32,6 +33,9 @@ export function MonsterCard({ target, visual }: Props) {
       </header>
       <p className="hud-card__title">{entity.title}</p>
       <p className="hud-card__text">{entity.description}</p>
+      {entity.suggestedSpell !== null && (
+        <p className="hud-card__spell">Spell: {SPELL_NAME[entity.type]}</p>
+      )}
       {entity.suggestedSpell === null && (
         <p className="hud-hint">{IMMUNE_LORE}</p>
       )}

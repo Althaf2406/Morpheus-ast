@@ -23,6 +23,7 @@ export function runScanCommand(ctx: CommandContext): Promise<number> {
     const run = await runScan(target, ctx.engine, {
       maxFiles: options.maxFiles,
       githubToken: ctx.env["GITHUB_TOKEN"],
+      rule: options.rule,
     });
     if (options.json) {
       ctx.out(renderJsonReport(run));

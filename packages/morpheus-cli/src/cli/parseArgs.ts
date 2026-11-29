@@ -1,12 +1,15 @@
 import { parseArgs } from "node:util";
 import type { Threshold } from "../scan/gating.js";
+import type { FindingCategory } from "morpheus-ast-core";
 import { CliUsageError } from "./errors.js";
+import { parseMaxFiles, parseRule, parseThreshold } from "./optionValues.js";
+
+export { parseMaxFiles, parseRule, parseThreshold };
 
 export type CommandName = "scan" | "fix" | "bugfix";
 export const COMMANDS: readonly CommandName[] = ["scan", "fix", "bugfix"];
 export const DEFAULT_MAX_FILES = 60;
 export const DEFAULT_BUGFIX_OUTPUT = "bugfix.md";
-const THRESHOLDS: readonly Threshold[] = ["low", "medium", "high", "critical"];
 
 export interface GlobalOptions {
   readonly json: boolean;
@@ -18,36 +21,18 @@ export interface ScanOptions extends GlobalOptions {
   readonly target: string;
   readonly failOn: Threshold | null;
   readonly maxFiles: number;
+  readonly rule: FindingCategory | null;
 }
 export interface FixOptions extends GlobalOptions {
   readonly target: string;
   readonly write: boolean;
   readonly showWhitespace: boolean;
+  readonly rule: FindingCategory | null;
 }
 export interface BugfixOptions extends GlobalOptions {
   readonly findingId: string;
   readonly target: string;
   readonly outputFile: string;
-}
-
-/** Accepts exactly low, medium, high and critical. */
-export function parseThreshold(value: string): Threshold {
-  const found = THRESHOLDS.find((t) => t === value);
-  if (found === undefined) {
-    throw new CliUsageError(
-      `Invalid --fail-on value "${value}". Accepted values: ${THRESHOLDS.join(", ")}.`
-    );
-  }
-  return found;
-}
-
-/** Accepts exactly the integers 1 to 500, written as plain digits. */
-export function parseMaxFiles(value: string): number {
-  const n = /^\d+$/.test(value) ? Number(value) : Number.NaN;
-  if (!Number.isInteger(n) || n < 1 || n > 500) {
-    throw new CliUsageError(`Invalid --max-files value "${value}". Accepted range: integer from 1 to 500.`);
-  }
-  return n;
 }
 
 /** Splits argv into a known command and its remaining arguments. */
@@ -108,6 +93,7 @@ export function parseScanArgs(argv: readonly string[]): ScanOptions {
   const { values, positionals } = parseWith(argv, {
     "fail-on": { type: "string" },
     "max-files": { type: "string" },
+    rule: { type: "string" },
   });
   const g = globals(values);
   const failOn = values["fail-on"];
@@ -118,6 +104,7 @@ export function parseScanArgs(argv: readonly string[]): ScanOptions {
     target: positionals[0] ?? ".",
     failOn: !g.help && !g.version && failOn !== undefined ? parseThreshold(failOn) : null,
     maxFiles: !g.help && !g.version && maxFiles !== undefined ? parseMaxFiles(maxFiles) : DEFAULT_MAX_FILES,
+    rule: !g.help && !g.version ? parseRule(values["rule"]) : null,
   };
 }
 
@@ -125,6 +112,7 @@ export function parseFixArgs(argv: readonly string[]): FixOptions {
   const { values, positionals } = parseWith(argv, {
     write: { type: "boolean" },
     "show-whitespace": { type: "boolean" },
+    rule: { type: "string" },
   });
   const g = globals(values);
   if (!g.help && !g.version) requirePositionals(positionals, [], 1);
@@ -133,6 +121,7 @@ export function parseFixArgs(argv: readonly string[]): FixOptions {
     target: positionals[0] ?? ".",
     write: values["write"] === true,
     showWhitespace: values["show-whitespace"] === true,
+    rule: !g.help && !g.version ? parseRule(values["rule"]) : null,
   };
 }
 

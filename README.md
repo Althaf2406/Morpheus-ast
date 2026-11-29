@@ -41,7 +41,16 @@ The core exposes one factory, `createEngine()`, typed by `packages/morpheus-ast-
 - **Parser.** Parses disk or in-memory files with the TypeScript Compiler API (default, no `.wasm` asset needed in the browser). An optional Tree-sitter WASM parser exists and releases every tree with `tree.delete()`.
 - **Topology and blast radius.** Builds a cross-file call graph with complexity, cycle detection, unused variables and uncaught-exception paths. The fault injector computes cascade, taint paths and centrality for four fault types: `LATENCY`, `NETWORK_FAILURE`, `EXTREME_PAYLOAD`, `UNCAUGHT_EXCEPTION`.
 - **Security ingestion.** Normalises SonarQube, Snyk, AWS and Aikido reports into one finding shape with deterministic finding IDs (same input gives the same IDs; exact duplicates get distinct but stable IDs).
-- **Deterministic remediation.** `planRemediation` turns an unused-variable or uncaught-exception finding into surgical splices without any AI service.
+- **Deterministic remediation.** `planRemediation` turns an unused-variable, uncaught-exception, loose-equality, empty-catch or var-declaration finding into surgical splices without any AI service.
+- **Three more rules.** Each has a detector, a remediation, a CLI abbreviation for `--rule`, a NECRO monster and an InfraShield label:
+
+  | Rule | Severity | Detects | Remediation | CLI | NECRO monster | InfraShield label |
+  |---|---|---|---|---|---|---|
+  | `LOOSE_EQUALITY` | LOW | `==` / `!=` comparisons in a function (one finding with the count). Comparisons against `null` are excluded. | `==` to `===`, `!=` to `!==`, operator token only. `== null` is left untouched. | `loose-eq` | Mimic | Loose equality |
+  | `EMPTY_CATCH` | MEDIUM | A `catch` block with no statements, comments only included. Not reported directly inside a loop body. | Inserts `throw new Error("<function> failed", { cause: <binding> })`, adding an `error` binding if missing. | `empty-catch` | Silent Wraith | Empty catch |
+  | `VAR_DECLARATION` | LOW | A `var` statement that is safe to convert. | Replaces the `var` keyword with `const`, or `let` if a declared name is reassigned or updated. | `var` | Hoisted Revenant | var declaration |
+
+  `VAR_DECLARATION` skips a statement silently in three cases: the name is used before its declaration, the name is referenced outside the block that declares it, or the name is declared with `var` more than once in the function. Other safe `var` statements in that function are still reported.
 - **Mutator.** Applies splices by byte range, in descending order, throws `SpliceConflictError` on overlap, and stores a `RollbackRecord`. A SHA-256 fingerprint (`fingerprintText`) proves that rollback restored the original text exactly.
 - **Diff and bugfix spec generator.** Produces a line diff of a mutation and a `bugfix.md` document (Current Behavior, Expected Behavior, Unchanged Behavior).
 

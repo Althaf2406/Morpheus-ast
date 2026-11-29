@@ -28,7 +28,7 @@ function collectBindingNames(name: ts.BindingName, into: Set<string>): void {
 }
 
 /** Collects every name declared anywhere in the function: parameters, locals, nested functions, classes. */
-function collectDeclaredNames(functionNode: FunctionLikeNode): Set<string> {
+export function collectDeclaredNames(functionNode: FunctionLikeNode): Set<string> {
   const names = new Set<string>();
   for (const parameter of functionNode.parameters) {
     collectBindingNames(parameter.name, names);
@@ -62,7 +62,7 @@ function collectDeclaredNames(functionNode: FunctionLikeNode): Set<string> {
   return names;
 }
 
-function chooseIdentifier(taken: ReadonlySet<string>): string {
+export function chooseIdentifier(taken: ReadonlySet<string>): string {
   if (!taken.has("error")) return "error";
   let counter = 2;
   while (taken.has(`error${counter}`)) {
@@ -74,7 +74,7 @@ function chooseIdentifier(taken: ReadonlySet<string>): string {
 const LEADING_WHITESPACE = /^[ \t]*/;
 const MULTI_LINE_FALLBACK_UNIT = "  ";
 
-function lineStartOf(text: string, position: number): number {
+export function lineStartOf(text: string, position: number): number {
   return text.lastIndexOf("\n", position - 1) + 1;
 }
 
@@ -84,12 +84,12 @@ function lineEndOf(text: string, position: number): number {
   return end > position && text[end - 1] === "\r" ? end - 1 : end;
 }
 
-function leadingWhitespaceOf(text: string, lineStart: number): string {
+export function leadingWhitespaceOf(text: string, lineStart: number): string {
   return LEADING_WHITESPACE.exec(text.slice(lineStart, lineEndOf(text, lineStart)))?.[0] ?? "";
 }
 
 /** One indentation level: a tab, or 2 or 4 spaces, inferred from the source. */
-function detectIndentUnit(text: string, bodyIndent: string, headerIndent: string): string {
+export function detectIndentUnit(text: string, bodyIndent: string, headerIndent: string): string {
   if (bodyIndent.includes("\t")) return "\t";
   const difference = bodyIndent.length - headerIndent.length;
   if (difference === 2 || difference === 4) return " ".repeat(difference);

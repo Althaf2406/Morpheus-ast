@@ -13,9 +13,20 @@ import type {
   RemediationOptions,
   SecurityScanResult,
 } from "../contracts.js";
+import { planEmptyCatchFix } from "./emptyCatch.js";
+import { planLooseEqualityFix } from "./looseEquality.js";
 import { planUncaughtExceptionFix } from "./uncaughtException.js";
 import { planUnusedVariableFix } from "./unusedVariable.js";
 import type { FunctionLikeNode } from "./unusedVariable.js";
+import { planVarDeclarationFix } from "./varDeclaration.js";
+
+const SUPPORTED_CATEGORIES: ReadonlySet<string> = new Set([
+  "UNUSED_VARIABLE",
+  "UNCAUGHT_EXCEPTION",
+  "LOOSE_EQUALITY",
+  "EMPTY_CATCH",
+  "VAR_DECLARATION",
+]);
 
 function isFunctionLike(node: ts.Node): node is FunctionLikeNode {
   return (
@@ -76,9 +87,7 @@ export function planRemediation(
 ): MutationRequest | null {
   const errorCause = options?.errorCause ?? false;
 
-  if (finding.category !== "UNUSED_VARIABLE" && finding.category !== "UNCAUGHT_EXCEPTION") {
-    return null;
-  }
+  if (!SUPPORTED_CATEGORIES.has(finding.category)) return null;
 
   // The SourceFile is local to this call and holds no native handle, so nothing needs
   // releasing. No reference to it escapes this function.
@@ -93,8 +102,18 @@ export function planRemediation(
   const functionNode = findEnclosingFunction(sourceFile, finding);
   if (functionNode === null) return null;
 
-  if (finding.category === "UNUSED_VARIABLE") {
-    return planUnusedVariableFix(sourceFile, functionNode, finding);
+  switch (finding.category) {
+    case "UNUSED_VARIABLE":
+      return planUnusedVariableFix(sourceFile, functionNode, finding);
+    case "UNCAUGHT_EXCEPTION":
+      return planUncaughtExceptionFix(sourceFile, functionNode, finding, errorCause);
+    case "LOOSE_EQUALITY":
+      return planLooseEqualityFix(sourceFile, functionNode, finding);
+    case "EMPTY_CATCH":
+      return planEmptyCatchFix(sourceFile, functionNode, finding, errorCause);
+    case "VAR_DECLARATION":
+      return planVarDeclarationFix(sourceFile, functionNode, finding);
+    default:
+      return null;
   }
-  return planUncaughtExceptionFix(sourceFile, functionNode, finding, errorCause);
 }

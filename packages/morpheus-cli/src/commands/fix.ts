@@ -5,7 +5,7 @@ import { CliUsageError } from "../cli/errors.js";
 import { commandHelp } from "../cli/help.js";
 import { parseFixArgs } from "../cli/parseArgs.js";
 import { NO_FIXES_MESSAGE, renderDryRun } from "../fix/dryRun.js";
-import { planAllFixes } from "../fix/planAll.js";
+import { planFixesIteratively } from "../fix/iterate.js";
 import { writeFixes } from "../fix/writeFix.js";
 import type { WriteOutcome } from "../fix/writeFix.js";
 import { loadLocalTarget } from "../loading/localLoader.js";
@@ -44,14 +44,8 @@ export function runFixCommand(ctx: CommandContext): Promise<number> {
     }
     const { engine } = ctx;
     const loaded = await loadLocalTarget(target.path, engine);
-    const parsed = await engine.parseSourceFiles({
-      filePaths: [],
-      virtualFiles: loaded.files,
-      includeSourceText: true,
-    });
-    const findings = await engine.runSecurityScan(parsed.files);
     const sources = new Map(loaded.files.map((f) => [f.filePath, f.sourceText]));
-    const fixes = planAllFixes(findings, sources, engine);
+    const fixes = await planFixesIteratively(sources, engine, { rule: options.rule });
     if (fixes.length === 0) {
       ctx.out(NO_FIXES_MESSAGE);
       return 0;

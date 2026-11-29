@@ -23,6 +23,19 @@ Each feature spec follows the same flow: **requirements.md** (EARS style, `WHEN 
 | [`deterministic-remediation`](../.kiro/specs/deterministic-remediation/) | `planRemediation` in core: surgical splice plans for `UNUSED_VARIABLE` and `UNCAUGHT_EXCEPTION`, with no AI service. Gave NECRO monsters real spells instead of `suggestedSpell: null`. Property tests check that the fix removes the finding on re-analysis and that rollback is byte-exact. |
 | [`infrashield-real-engine-integration`](../.kiro/specs/infrashield-real-engine-integration/) | Moved InfraShield from mock files to the real engine: in-memory virtual copy of the sample repo, deterministic patch, apply and rollback, force-directed city layout, lazy loader, fault selector, dashboard wiring. Nine numbered correctness properties. |
 | [`necro-visual-polish`](../.kiro/specs/necro-visual-polish/) | Scale function for monsters and pillars, boss rooms, torches under a four-light budget, ember field, stone floor shader, bloom and fog, room-focus camera, HUD counters, and CPU performance budgets for up to 300 rooms. 25 numbered properties. |
+| [`more-spells`](../.kiro/specs/more-spells/) | Three more detectors with deterministic remediations in core, listed in the table below. Also adds a sample-repo example for each, three NECRO monsters, InfraShield labels and CLI `--rule` abbreviations. Property tests (Properties 1 to 18) cover counting, loop adjacency, `const`/`let` choice, the skip rules, determinism, and the Fix and Preservation properties. |
+
+The three rules added by `more-spells`:
+
+| Rule (severity) | Detects | Remediation (one surgical splice batch) | CLI `--rule` | NECRO monster | InfraShield label |
+|---|---|---|---|---|---|
+| `LOOSE_EQUALITY` (LOW) | A function with `==` or `!=` comparisons. One finding per function, with the count. Comparisons against the literal `null` are not counted. | One splice per counted operator: `==` to `===`, `!=` to `!==`. `== null` and `!= null` stay byte-identical. | `loose-eq` | Mimic | Loose equality |
+| `EMPTY_CATCH` (MEDIUM) | A `catch` block with no statements (comment-only counts as empty). No finding when the clause sits directly in a loop body. A function boundary found first hides any loop beyond it. | Inserts `throw new Error("<function> failed", { cause: <binding> })` (or the plain form when `errorCause` is off), indented like the surrounding code. Adds the binding `error` when the clause has none. | `empty-catch` | Silent Wraith | Empty catch |
+| `VAR_DECLARATION` (LOW) | A `var` statement that is safe to convert. | Replaces only the `var` keyword: `const` if no declared name is reassigned or updated in the function, otherwise `let`. | `var` | Hoisted Revenant | var declaration |
+
+`VAR_DECLARATION` skips a statement silently (no finding, no error) in three cases, and still reports the other safe `var` statements in the same function: a name is used before its declaration; a name is referenced outside the block that declares it (`if (a) { var x = 1 } return x;`); a name is declared with `var` more than once in the same function.
+
+In NECRO, the Grimoire lists each cast with the monster's lore name from `hud/loreNames.ts`, so the three new monsters appear there under the names above.
 
 Four specs (`deterministic-remediation`, `infrashield-real-engine-integration`, `necro-real-engine-integration`, `necro-visual-polish`) contain a `.config.kiro` file with the spec workflow type (`fast-task`). Six specs contain a `tasks.meta.json` that Kiro wrote to record which chat sessions executed which tasks.
 

@@ -56,6 +56,9 @@ const targetFn: FunctionNode = {
   unusedVariables: [],
   hasUncaughtException: true,
   parameterCount: 1,
+  looseEqualityCount: 0,
+  emptyCatchClauses: [],
+  varDeclarations: [],
 };
 
 const graph: TopologyGraph = {

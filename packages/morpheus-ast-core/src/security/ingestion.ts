@@ -283,13 +283,14 @@ export class SecurityIngestionAdapter {
     const add = (
       fnIndex: number,
       discriminator: string,
-      draft: Omit<Draft, "filePath" | "range" | "sourceScanner" | "cweId" | "cvssScore"> & { cweId?: string }
+      draft: Omit<Draft, "filePath" | "range" | "sourceScanner" | "cweId" | "cvssScore"> & { cweId?: string; range?: SourceRange }
     ): void => {
       const fn = graph.functions[fnIndex]!;
+      const { range, ...rest } = draft;
       results.push(
         make(
           ids,
-          { ...draft, filePath: fn.filePath, range: fn.range, sourceScanner: "INTERNAL", cweId: draft.cweId ?? null, cvssScore: null },
+          { ...rest, filePath: fn.filePath, range: range ?? fn.range, sourceScanner: "INTERNAL", cweId: draft.cweId ?? null, cvssScore: null },
           fn.id,
           discriminator
         )
@@ -321,6 +322,32 @@ export class SecurityIngestionAdapter {
           title: `Circular call involving: ${fn.name}`,
           description: `Function "${fn.name}" is part of a circular call chain, which risks unbounded recursion and initialisation-order bugs.`,
           cweId: "CWE-1120",
+        });
+      }
+      if (fn.looseEqualityCount > 0) {
+        add(i, "loose-equality", {
+          severity: "LOW",
+          category: "LOOSE_EQUALITY",
+          title: `Loose equality in: ${fn.name} (${fn.looseEqualityCount})`,
+          description: `Function "${fn.name}" uses loose equality (== or !=) ${fn.looseEqualityCount} time(s); use === or !== to avoid implicit type coercion.`,
+        });
+      }
+      for (const clause of fn.emptyCatchClauses) {
+        add(i, `empty-catch:${clause.startIndex}`, {
+          severity: "MEDIUM",
+          category: "EMPTY_CATCH",
+          title: `Empty catch clause in: ${fn.name}`,
+          description: `Function "${fn.name}" has a catch clause with no statements, which silently swallows errors.`,
+          range: clause,
+        });
+      }
+      for (const decl of fn.varDeclarations) {
+        add(i, `var-declaration:${decl.range.startIndex}`, {
+          severity: "LOW",
+          category: "VAR_DECLARATION",
+          title: `var declaration in: ${fn.name} (${decl.names.join(", ")})`,
+          description: `Function "${fn.name}" declares ${decl.names.join(", ")} with var; use ${decl.isReassigned ? "let" : "const"} for block scoping.`,
+          range: decl.range,
         });
       }
       if (fn.cyclomaticComplexity >= 15) {

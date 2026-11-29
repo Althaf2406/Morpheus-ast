@@ -93,6 +93,21 @@ export interface FunctionNode {
   readonly uncaughtReasons?: readonly string[];
   /** Number of parameters. */
   readonly parameterCount: number;
+  /** Count of `==`/`!=` comparisons, excluding any compared against the literal `null`. */
+  readonly looseEqualityCount: number;
+  /** One entry per empty `catch` clause eligible for a finding (excludes loop-adjacent ones). */
+  readonly emptyCatchClauses: readonly SourceRange[];
+  /** One entry per `var` declaration that is safe to convert. */
+  readonly varDeclarations: readonly VarDeclarationFact[];
+}
+
+/** One safely-convertible `var` declaration found inside a function. */
+export interface VarDeclarationFact {
+  readonly range: SourceRange;
+  /** Names declared by this statement, e.g. ["a", "b"] for `var a = 1, b = 2;`. */
+  readonly names: readonly string[];
+  /** True when any declared name is reassigned or updated in the function scope. */
+  readonly isReassigned: boolean;
 }
 
 /** Represents a module (file) cluster in the 3D spatial graph. */
@@ -312,7 +327,10 @@ export type FindingCategory =
   | "UNUSED_VARIABLE"
   | "PROTOTYPE_POLLUTION"
   | "INJECTION"
-  | "AUTH_BYPASS";
+  | "AUTH_BYPASS"
+  | "LOOSE_EQUALITY"
+  | "EMPTY_CATCH"
+  | "VAR_DECLARATION";
 
 /** A single finding from a security or static analysis tool. */
 export interface SecurityScanResult {

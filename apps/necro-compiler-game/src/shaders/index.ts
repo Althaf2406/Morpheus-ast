@@ -22,6 +22,9 @@ export const FRAGMENT_SOURCE: Record<EntityType, string> = {
   POLTERGEIST_DEMON_BOSS: `${fragmentShared}\n${demonMain}`,
   ZOMBIE_VARIABLE: `${fragmentShared}\n${zombieMain}`,
   SHADOW_LINT_GHOST: `${fragmentShared}\n${ghostMain}`,
+  MIMIC: `${fragmentShared}\n${zombieMain}`,
+  SILENT_WRAITH: `${fragmentShared}\n${ghostMain}`,
+  HOISTED_REVENANT: `${fragmentShared}\n${zombieMain}`,
 };
 // --- Stone floor: procedural flagstone, shares the common and noise chunks ---
 export const STONE_FLOOR_VERTEX: string = `${vertexShared}\n${stoneVertexMain}`;
