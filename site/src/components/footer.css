@@ -1,0 +1,12 @@
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s1) var(--s3);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--s3) var(--s3);
+}
+.site-footer-links a {
+  color: var(--serious-accent);
+}

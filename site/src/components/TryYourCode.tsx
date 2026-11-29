@@ -38,6 +38,7 @@ export function TryYourCode() {
           GitHub repository
         </label>
         <div className="try-code-row">
+        <span className="try-code-prompt" aria-hidden="true">$</span>
         <input
           id="try-code-input"
           className="try-code-input"
@@ -62,7 +63,7 @@ export function TryYourCode() {
         </div>
         </div>
         <div className="try-code-message-slot">
-          <p id="try-code-message" className="try-code-message" role={showError ? "alert" : undefined}>
+          <p id="try-code-message" className="try-code-message" aria-live="polite" role={showError ? "alert" : undefined}>
             {showError ? REPO_FORMAT_HINT : ""}
           </p>
         </div>

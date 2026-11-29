@@ -1,0 +1,16 @@
+.hairline {
+  display: block;
+  color: var(--serious-edge);
+  pointer-events: none;
+}
+.hairline-edges path {
+  stroke: currentColor;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.hairline-nodes circle {
+  fill: var(--serious-bg);
+  stroke: currentColor;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}

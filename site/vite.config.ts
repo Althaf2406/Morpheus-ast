@@ -6,5 +6,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
+    // Vitest blanks CSS modules by default; let raw CSS reads (static-analysis tests) through.
+    css: { include: [/\.css\?raw/] },
   },
 });
