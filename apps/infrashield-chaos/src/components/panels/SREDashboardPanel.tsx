@@ -19,6 +19,8 @@ interface Props {
   readonly isPatchApplied: boolean;
   readonly onApplyPatch:   () => void;
   readonly onRollback:     () => void;
+  /** Inside the Bottom_Sheet: flow in the sheet instead of docking to the right edge. */
+  readonly embedded?:      boolean;
 }
 // --- Styles ---
 
@@ -37,6 +39,7 @@ const PANEL: React.CSSProperties = {
   zIndex:          10,
 };
 
+const EMBEDDED: React.CSSProperties = { display: "flex", flexDirection: "column" };
 const HEADER: React.CSSProperties = {
   fontFamily:    "monospace",
   fontSize:      "0.75rem",
@@ -56,7 +59,7 @@ const DIVIDER: React.CSSProperties = {
 
 // --- Component ---
 export function SREDashboardPanel({
-  adapter, layout, patch, isPatchApplied, onApplyPatch, onRollback,
+  adapter, layout, patch, isPatchApplied, onApplyPatch, onRollback, embedded = false,
 }: Props) {
   // --- Engine snapshot (recomputed when the layout or patch changes) ---
   const dashboard = useMemo(() => adapter.getSREDashboard(), [adapter, layout, patch]);
@@ -64,7 +67,7 @@ export function SREDashboardPanel({
   const isFaultInjected = fault !== null;
   if (!isFaultInjected && !isPatchApplied) return null;
   return (
-    <div data-tour="sre-panel" style={PANEL}>
+    <div data-tour="sre-panel" style={embedded ? EMBEDDED : PANEL}>
       <div style={HEADER}>⬡ SRE Dashboard</div>
       <TopologyMetricsCard
         totalFunctions={dashboard.totalFunctions}

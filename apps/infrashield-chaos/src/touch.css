@@ -1,0 +1,43 @@
+/* --- Small-screen layout contract (checked by __tests__/smallScreenLayout.test.ts) --- */
+:root {
+  --sheet-peek: 45px; /* 44px tab + 1px border: the collapsed Bottom_Sheet */
+  --sheet-h: var(--sheet-peek); /* BottomSheet overrides this while expanded */
+  --chrome-top: 8px;
+  --chrome-right: 8px;
+  --chrome-size: 44px;
+  --chrome-gap: 8px;
+  --toolbar-top: 60px; /* below the chrome row */
+  --load-gap: 8px;
+}
+/* --- Touch targets: at least 44px on touch and small screens --- */
+@media (pointer: coarse), (max-width: 767px) {
+  button, select, [role="tab"], nav a, .tour-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+@media (max-width: 767px) {
+  /* Replay, mute, switch world and hub: one compact icon row, top right */
+  .chrome-compact {
+    position: fixed; top: var(--chrome-top); right: var(--chrome-right); z-index: 30;
+    display: flex; gap: var(--chrome-gap);
+  }
+  .chrome-compact > * {
+    width: var(--chrome-size) !important; height: var(--chrome-size) !important; box-sizing: border-box;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0 !important;
+    font-size: 1rem !important;
+  }
+  .chrome-compact .chrome-link { font-size: 0 !important; }
+  .chrome-compact .chrome-switch::before { content: "\21C4"; font-size: 1.1rem; }
+  .chrome-compact .chrome-hub::before { content: "\2302"; font-size: 1.1rem; }
+  /* Everything else floats clear of the chrome row and above the sheet */
+  .fault-toolbar { top: var(--toolbar-top) !important; left: 8px !important; right: 8px; flex-wrap: wrap; }
+  .load-controls {
+    bottom: calc(var(--sheet-h) + var(--load-gap)) !important; left: 8px; right: 8px !important;
+    flex-wrap: wrap; justify-content: flex-end;
+  }
+  .city-notices, .action-error {
+    top: auto !important; left: 8px !important; right: 8px !important; max-width: none !important;
+    bottom: calc(var(--sheet-h) + var(--load-gap) + 52px) !important;
+  }
+}

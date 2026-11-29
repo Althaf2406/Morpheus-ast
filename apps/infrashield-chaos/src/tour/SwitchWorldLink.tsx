@@ -21,5 +21,5 @@ function withRepo(base: string): string {
 // --- Component ---
 /** Link to the Necro world, preserving the loaded repository reference. */
 export function SwitchWorldLink() {
-  return <a href={withRepo(NECRO_URL)} style={LINK}>Switch world</a>;
+  return <a href={withRepo(NECRO_URL)} className="chrome-link chrome-switch" style={LINK}>Switch world</a>;
 }

@@ -4,7 +4,8 @@ import { rollbackBadgeText, shortHash, spellStatus } from "./inspectorFormat.ts"
 
 interface Props {
   readonly telemetry: DungeonTelemetry;
-  readonly onClose: () => void;
+  /** Omitted inside the Bottom_Sheet, where the tab button collapses the panel. */
+  readonly onClose?: () => void;
 }
 
 /** Live Engine Inspector: what the last spell changed, engine telemetry and the rollback proof. */
@@ -27,9 +28,11 @@ export function InspectorPanel({ telemetry, onClose }: Props) {
     <section id="hud-inspector" className="hud-panel hud-inspector" role="region" aria-label="Live Engine Inspector">
       <header className="hud-inspector__head">
         <h2 className="hud-title">Live Engine Inspector</h2>
-        <button type="button" className="hud-close" aria-label="Close inspector (I)" onClick={onClose}>
-          ×
-        </button>
+        {onClose !== undefined && (
+          <button type="button" className="hud-close" aria-label="Close inspector (I)" onClick={onClose}>
+            ×
+          </button>
+        )}
       </header>
       <dl className="hud-inspector__facts">
         {facts.map(([name, value]) => (

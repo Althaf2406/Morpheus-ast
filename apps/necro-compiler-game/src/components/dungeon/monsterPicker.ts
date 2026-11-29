@@ -27,6 +27,8 @@ export interface PickerOptions {
 // --- Constants ---
 /** Pointer travel (px) above which a press counts as a camera drag, not a click. */
 const DRAG_THRESHOLD = 5;
+/** Fingers move more than a mouse during a tap. */
+const TAP_THRESHOLD = 12;
 
 // --- Instance lookup ---
 const scratchMatrix = new THREE.Matrix4();
@@ -86,7 +88,8 @@ export function createMonsterPicker(options: PickerOptions): { dispose(): void }
   };
   const onUp = (event: PointerEvent) => {
     if (event.button !== 0) return;
-    if (Math.hypot(event.clientX - pressX, event.clientY - pressY) > DRAG_THRESHOLD) return;
+    const limit = event.pointerType === "mouse" ? DRAG_THRESHOLD : TAP_THRESHOLD;
+    if (Math.hypot(event.clientX - pressX, event.clientY - pressY) > limit) return;
     onSelect(pick(event));
   };
 

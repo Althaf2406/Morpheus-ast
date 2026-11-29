@@ -12,6 +12,8 @@ import type { CityNode, CyberCityLayout, SREDashboardData } from "../adapter.ts"
 // --- React act environment ---
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
+// --- WebGL probe stub (jsdom has no WebGL) ---
+vi.mock("../engine/webglProbe.ts", () => ({ probeWebGL: () => ({ ok: true }) }));
 // --- Scene stub (WebGL is not available in jsdom) ---
 vi.mock("../components/city/CyberCityScene.tsx", async () => {
   const { createElement } = await import("react");

@@ -19,13 +19,15 @@ interface Props {
   readonly selectedEntityId: string | null;
   readonly onSelectEntity: (entityId: string | null) => void;
   readonly onHoverEntity: (hit: PickHit | null) => void;
+  /** Called once the renderer exists and the first frame can draw. */
+  readonly onReady?: () => void;
 }
 
 const NO_ENTITY_STATES: ReadonlyMap<string, EntityVisualState> = new Map();
 const NO_BATCHES: readonly MonsterBatch[] = [];
 
 export function DungeonScene({
-  layout, entityStates = NO_ENTITY_STATES, selectedEntityId, onSelectEntity, onHoverEntity,
+  layout, entityStates = NO_ENTITY_STATES, selectedEntityId, onSelectEntity, onHoverEntity, onReady,
 }: Props) {
   const canvasRef    = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -60,6 +62,7 @@ export function DungeonScene({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => { if (rig != null) onReady?.(); }, [rig, onReady]);
   return (
     <div ref={containerRef} data-tour="monster-target" style={{ width: "100%", height: "100%", position: "relative" }}>
       <canvas

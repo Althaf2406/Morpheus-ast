@@ -15,6 +15,7 @@ import type {
   MutationRequest,
   MutationResult,
   RollbackRecord,
+  SecurityScanResult,
 } from "../../../packages/morpheus-ast-core/src/contracts.js";
 import { createEngine } from "../../../packages/morpheus-ast-core/src/index.js";
 import { NecroAdapterError } from "./adapter/errors.js";
@@ -104,6 +105,10 @@ export class NecroCompilerAdapter extends AdapterSession {
     return this.buildDungeonLayout();
   }
 
+  /** Read-only view of the active repository's engine findings (2D fallback list). */
+  getFindings(): readonly SecurityScanResult[] {
+    return this.currentFindings;
+  }
   // ─── Live Engine Inspector telemetry ─────────────────────────────────────
 
   getTelemetry(): DungeonTelemetry {

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { MilestoneSink } from "../hud/useMilestoneTracker.ts";
 import type { CyberCityLayout, InfraShieldAdapter } from "../adapter.ts";
 
 // --- Types ---
@@ -19,10 +20,12 @@ export interface AdapterLoader {
 
 // --- Load sequence ---
 
-async function loadAdapter(): Promise<{ adapter: InfraShieldAdapter; layout: CyberCityLayout }> {
+async function loadAdapter(sink?: MilestoneSink): Promise<{ adapter: InfraShieldAdapter; layout: CyberCityLayout }> {
   const { createInfraShieldAdapter } = await import("../adapter.ts");
   const adapter = createInfraShieldAdapter();
+  sink?.reach("engine-ready");
   const layout = await adapter.loadSampleRepository();
+  sink?.reach("sample-analyzed");
   return { adapter, layout };
 }
 
@@ -32,7 +35,7 @@ function messageOf(error: unknown): string {
 
 // --- Hook ---
 
-export function useAdapterLoader(): AdapterLoader {
+export function useAdapterLoader(sink?: MilestoneSink): AdapterLoader {
   const [state, setState] = useState<AdapterLoadState>({ status: "loading" });
   const [request, setRequest] = useState(0);
   const latestAttempt = useRef(0);
@@ -43,9 +46,10 @@ export function useAdapterLoader(): AdapterLoader {
 
     const run = async (): Promise<void> => {
       try {
-        const { adapter, layout } = await loadAdapter();
+        const { adapter, layout } = await loadAdapter(sink);
         if (attempt === latestAttempt.current) setState({ status: "ready", adapter, layout });
       } catch (error) {
+        sink?.fail(messageOf(error));
         if (attempt === latestAttempt.current) setState({ status: "error", message: messageOf(error) });
       }
     };

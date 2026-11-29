@@ -20,5 +20,5 @@ function hubHref(): string {
 // --- Component ---
 /** Link back to the landing hub. */
 export function HubLink() {
-  return <a href={hubHref()} style={LINK}>Hub</a>;
+  return <a href={hubHref()} className="chrome-link chrome-hub" style={LINK}>Hub</a>;
 }

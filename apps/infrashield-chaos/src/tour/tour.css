@@ -85,3 +85,12 @@
   color: #00e5ff;
   border-color: #00e5ff;
 }
+/* --- Small screens: the card always fits the viewport --- */
+.tour-card { max-height: calc(100vh - 16px); overflow-y: auto; }
+@media (max-width: 767px) {
+  .tour-card, .tour-card-centered {
+    left: 8px !important; right: 8px; top: auto !important;
+    bottom: calc(var(--sheet-h, 0px) + 8px) !important; max-height: calc(100vh - var(--sheet-h, 0px) - 16px);
+    width: auto; transform: none;
+  }
+}

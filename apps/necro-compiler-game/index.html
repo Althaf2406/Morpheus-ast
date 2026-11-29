@@ -12,6 +12,17 @@
   </head>
   <body>
     <div id="root"></div>
+    <div id="boot-loading" role="status" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0d0a08;color:#c8a96e;font-family:Georgia,serif">
+      <div style="font-size:0.9rem;letter-spacing:0.08em">Loading dungeon...</div>
+      <div style="width:220px;height:4px;background:#1b2330"><div style="width:0;height:100%;background:#c8a96e"></div></div>
+      <div style="font-size:0.72rem;opacity:0.8">Loading application script</div>
+    </div>
+    <noscript>
+      <div style="position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:1rem;text-align:center;background:#0d0a08;color:#c8a96e;font-family:Georgia,serif">
+        <p>JavaScript is required to run this app.</p>
+        <p>Run the analysis without a browser: <code>pnpm run morpheus -- scan .</code></p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

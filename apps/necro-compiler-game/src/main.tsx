@@ -8,6 +8,7 @@ import App from "./App.tsx";
 const rootEl = document.getElementById("root");
 if (rootEl == null) throw new Error("Root element not found");
 
+document.getElementById("boot-loading")?.remove();
 createRoot(rootEl).render(
   <StrictMode>
     <App />

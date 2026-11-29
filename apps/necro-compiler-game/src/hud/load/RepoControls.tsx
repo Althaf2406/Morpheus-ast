@@ -3,12 +3,13 @@ interface Props {
   readonly loaded: boolean;
   readonly onOpenLoad: () => void;
   readonly onBackToSample: () => void;
+  /** Flow in the parent instead of floating over the scene (used by the 2D fallback). */
+  readonly inline?: boolean;
 }
-
 /** Top bar next to the title: open the load dialog, and leave a loaded repository. */
-export function RepoControls({ loaded, onOpenLoad, onBackToSample }: Props) {
+export function RepoControls({ loaded, onOpenLoad, onBackToSample, inline = false }: Props) {
   return (
-    <div className="hud-panel hud-repo-controls" data-tour="load-controls">
+    <div className={inline ? "fb-repo" : "hud-panel hud-repo-controls"} data-tour="load-controls">
       <button type="button" className="hud-button hud-button--cast" onClick={onOpenLoad}>
         Load your code
       </button>

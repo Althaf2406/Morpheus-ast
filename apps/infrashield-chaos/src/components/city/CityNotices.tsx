@@ -15,7 +15,7 @@ export function CityNotices({ layout }: { readonly layout: CyberCityLayout }) {
   const noEdges = layout.edges.length === 0;
   if (!healthy && !noEdges) return null;
   return (
-    <div role="status" style={NOTICES}>
+    <div role="status" className="city-notices" style={NOTICES}>
       {healthy && <div style={{ color: "#3fb950" }}>✓ No findings, city is healthy</div>}
       {noEdges && <div style={{ color: "#8b949e" }}>No call edges were found between functions, so there are no roads.</div>}
     </div>

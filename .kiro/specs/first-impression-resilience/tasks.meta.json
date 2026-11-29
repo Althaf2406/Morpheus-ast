@@ -1,0 +1,469 @@
+{
+  "pbtResults": {
+    "2.2 Write property tests and unit tests for the milestone tracker": {
+      "status": "passed",
+      "lastRunTimestamp": 1795940849485
+    },
+    "6.2 Write property test and unit tests for ErrorBoundary": {
+      "status": "passed",
+      "lastRunTimestamp": 1795940850550
+    },
+    "3.2 Write property test and unit tests for the probe and scene mode": {
+      "status": "passed",
+      "lastRunTimestamp": 1795940863245
+    },
+    "4.2 Write property test and unit tests for finding rows and Fallback_View": {
+      "status": "passed",
+      "lastRunTimestamp": 1795940963258
+    }
+  },
+  "executionHistory": {
+    "1. Capture baseline chunk sizes before any change": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940630909
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940636048
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940683715
+      }
+    ],
+    "2.1 Implement milestone tracker, hook and Loading_Screen": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940630940
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940686786
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940788613
+      }
+    ],
+    "2.2 Write property tests and unit tests for the milestone tracker": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940630966
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940795843
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940889560
+      }
+    ],
+    "3.1 Implement probe, scene mode reducer and hook": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940630988
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940687581
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940790474
+      }
+    ],
+    "3.2 Write property test and unit tests for the probe and scene mode": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631009
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940796638
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940889022
+      }
+    ],
+    "4.1 Implement finding rows and Fallback_View": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631030
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940797191
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940888219
+      }
+    ],
+    "4.2 Write property test and unit tests for finding rows and Fallback_View": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631054
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940894518
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795941617814
+      }
+    ],
+    "5.1 Implement sheet state, Bottom_Sheet and PanelLayout": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631078
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940688133
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940789986
+      }
+    ],
+    "5.2 Write property tests and unit tests for the Bottom_Sheet": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631099
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940797989
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940889920
+      }
+    ],
+    "6.1 Implement ErrorBoundary": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631120
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940688975
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940789173
+      }
+    ],
+    "6.2 Write property test and unit tests for ErrorBoundary": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631141
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940798554
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940887662
+      }
+    ],
+    "7.1 Update `App.tsx` in both Apps": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631161
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940894555
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795941618302
+      }
+    ],
+    "7.2 Write wiring tests for both Apps": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631179
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795941621149
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795941814899
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795941817812
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795941875994
+      }
+    ],
+    "8.1 Add `manualChunks` to both `vite.config.ts` files": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631198
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940689307
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940788104
+      }
+    ],
+    "9.1 Update `index.html` files and `main.tsx`": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631217
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795941621694
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795941805831
+      }
+    ],
+    "9.2 Write HTML content tests": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631233
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795941878825
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795941928445
+      }
+    ],
+    "10. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631254
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795941931553
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795942024521
+      }
+    ],
+    "11.1 Run lint and typecheck": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631277
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795942025190
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795942042959
+      }
+    ],
+    "11.2 Run both app builds and verify dist": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631297
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795942043447
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795942081672
+      }
+    ],
+    "11.3 Write built-output modulepreload test": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631322
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795942081698
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795942258798
+      }
+    ],
+    "11.4 Run all tests, including app tests": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631343
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795942259345
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795942372624
+      }
+    ],
+    "11.5 Record after sizes in `bundle-sizes.md`": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940631365
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795942373479
+      },
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795942437711
+      }
+    ],
+    "8. Faster asset loading": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940788135
+      }
+    ],
+    "6. Error boundaries (both Apps)": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940887682
+      }
+    ],
+    "3. WebGL probe and scene mode (both Apps)": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940889047
+      }
+    ],
+    "2. Milestone tracker and Loading_Screen (both Apps)": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940889581
+      }
+    ],
+    "5. Bottom_Sheet (both Apps)": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795940889942
+      }
+    ],
+    "4. Fallback_View (both Apps)": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795941617838
+      }
+    ],
+    "7. Wire everything into each App": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795941876020
+      }
+    ],
+    "9. Static HTML, noscript and Landing_Site basics": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795941928465
+      }
+    ],
+    "11. Final verification and size report": [
+      {
+        "executionId": "8cfbba34-585a-4e6f-8612-9ba65060a2de",
+        "chatSessionId": "sess_d3466304-611f-43e4-b10a-95e30bb6aa35",
+        "timestamp": 1795942437739
+      }
+    ]
+  }
+}

@@ -8,7 +8,8 @@ import {
 // --- Types ---
 interface Props {
   readonly telemetry: InspectorTelemetry;
-  readonly onClose: () => void;
+  /** Omitted inside the Bottom_Sheet, where the tab button collapses the panel. */
+  readonly onClose?: () => void;
 }
 
 // --- Component ---
@@ -32,9 +33,11 @@ export function InspectorPanel({ telemetry, onClose }: Props) {
     <section id="sre-inspector" role="region" aria-label="Live Engine Inspector" style={PANEL}>
       <header style={HEAD}>
         <h2 style={TITLE}>Live Engine Inspector</h2>
-        <button type="button" className="sre-control" aria-label="Close inspector (I)" style={CLOSE} onClick={onClose}>
-          ×
-        </button>
+        {onClose !== undefined && (
+          <button type="button" className="sre-control" aria-label="Close inspector (I)" style={CLOSE} onClick={onClose}>
+            ×
+          </button>
+        )}
       </header>
       <dl style={FACTS}>
         {facts.map(([name, value]) => (

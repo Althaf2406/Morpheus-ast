@@ -4,6 +4,7 @@ import type { CityView, Tick } from "../../hooks/useCityRenderer.ts";
 import { pickNodeId } from "./pickNode.ts";
 // --- Constants ---
 const CLICK_MOVE_PX = 4; // larger pointer travel between down and up counts as an orbit drag
+const TAP_MOVE_PX = 12; // fingers move more than a mouse during a tap
 const TICK_ID = "picking";
 // --- Types ---
 export interface PickHit {
@@ -51,7 +52,8 @@ export function useBuildingPicking({ canvas, view, registerTick, onHover, onSele
       down = null;
       if (start == null) return;
       const end = local(e);
-      if (Math.hypot(end.x - start.x, end.y - start.y) > CLICK_MOVE_PX) return;
+      const limit = e.pointerType === "mouse" ? CLICK_MOVE_PX : TAP_MOVE_PX;
+      if (Math.hypot(end.x - start.x, end.y - start.y) > limit) return;
       const id = pick(end.x, end.y);
       if (id != null) callbacks.current.onSelect(id);
     };

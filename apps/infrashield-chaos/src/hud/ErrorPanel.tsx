@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { CLI_COMMAND } from "../components/city/FallbackView.tsx";
 
 // --- Styles ---
 const SCREEN: CSSProperties = {
@@ -61,6 +62,7 @@ export function ErrorPanel({ message, onRetry }: Props) {
       <div style={PANEL} role="alert">
         <div style={TITLE}>Engine failed to load</div>
         <div style={MESSAGE}>{message}</div>
+        <div style={MESSAGE}>Run without a browser: <code>{CLI_COMMAND}</code></div>
         <button style={RETRY_BTN} onClick={onRetry}>
           Retry
         </button>

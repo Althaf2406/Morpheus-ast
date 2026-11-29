@@ -3,7 +3,7 @@ import "./hero.css";
 export function Hero() {
   return (
     <header className="hero">
-      <svg className="hero-tree" viewBox="0 0 600 400" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMin slice">
+      <svg className="hero-tree" width="600" height="400" viewBox="0 0 600 400" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMin slice">
         <g className="hero-tree-stem" fill="none" strokeWidth="1.5">
           <path d="M300 0 V120" stroke="#b9b6c4" />
           <path d="M300 120 C300 160 200 170 160 230 M160 230 L100 330 M160 230 L220 330" stroke="#e0603a" />

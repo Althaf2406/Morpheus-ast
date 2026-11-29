@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { CyberCityLayout } from "../../adapter.ts";
 import { useCityPositions } from "../../hooks/useCityPositions.ts";
 import { useCityRenderer } from "../../hooks/useCityRenderer.ts";
@@ -16,9 +16,11 @@ interface Props {
   readonly selectedId?: string | null;
   readonly onHover?: (id: string | null) => void;
   readonly onSelect?: (id: string) => void;
+  /** Called once, when the renderer exists and the first frame can draw. */
+  readonly onReady?: () => void;
 }
 
-export function CyberCityScene({ layout, selectedId = null, onHover, onSelect }: Props) {
+export function CyberCityScene({ layout, selectedId = null, onHover, onSelect, onReady }: Props) {
   const positions = useCityPositions(layout.nodes, layout.edges);
   // Positions are recomputed whenever a complexity changes, so they are the only dependency needed.
   const frame     = useMemo(
@@ -27,6 +29,7 @@ export function CyberCityScene({ layout, selectedId = null, onHover, onSelect }:
   );
   const { canvasRef, view, registerTick } = useCityRenderer(frame);
 
+  useEffect(() => { if (view != null) onReady?.(); }, [view, onReady]);
   // --- Reduced motion (read once per mount) ---
   const [reducedMotion] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches

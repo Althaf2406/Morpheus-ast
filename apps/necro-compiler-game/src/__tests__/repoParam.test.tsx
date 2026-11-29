@@ -8,6 +8,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { DungeonLayout, LoadOutcome } from "../adapter.ts";
 
+// --- WebGL probe stub (jsdom has no WebGL) ---
+vi.mock("../engine/webglProbe.ts", () => ({ probeWebGL: () => ({ ok: true }) }));
 // --- Scene stub (WebGL is not available in jsdom) ---
 vi.mock("../components/dungeon/DungeonScene.tsx", () => ({
   DungeonScene: ({ layout }: { readonly layout: DungeonLayout }) => (
@@ -81,11 +83,16 @@ afterEach(() => {
 describe("Repo_Param", () => {
   it("a valid ?repo opens the GitHub tab pre-filled, loads it and writes the address bar", async () => {
     const fake = createFake(success);
+    // Hold the link-triggered load so the pre-filled GitHub tab still shows once the lazy scene mounts.
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    fake.loadFromGitHub.mockImplementationOnce(async () => { await gate; return success(); });
     await mountApp(fake, "?repo=https://github.com/octocat/hello-world");
 
     expect(screen.getByRole("dialog")).toBeTruthy();
     expect(screen.getByRole("tab", { name: "GitHub repo" }).getAttribute("aria-selected")).toBe("true");
     expect((screen.getByLabelText(/GitHub repository/) as HTMLInputElement).value).toBe("octocat/hello-world");
+    release();
     await waitFor(() => expect(total()).toBe("7"));
     expect(fake.loadFromGitHub).toHaveBeenCalledTimes(1);
     expect(fake.loadFromGitHub).toHaveBeenCalledWith("octocat/hello-world");
