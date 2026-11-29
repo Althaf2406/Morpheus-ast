@@ -11,8 +11,8 @@ export const FEATURES: readonly Feature[] = [
   { name: "Bugfix specs", fact: "7 bugfix specs" },
   { name: "Steering", fact: "7 steering files" },
   { name: "Hooks", fact: "4 hooks in 3 files (2 command, 2 agent)" },
-  { name: "Tests", fact: "297 test files" },
-  { name: "Property-based tests", fact: "185 test files use fast-check" },
+  { name: "Tests", fact: "298 test files" },
+  { name: "Property-based tests", fact: "186 test files use fast-check" },
   { name: "File length", fact: "every source file \u2264150 lines (enforced)" },
 ];
 export function BuiltWithKiro() {
