@@ -4,7 +4,8 @@ import { GitHubTab } from "./GitHubTab.tsx";
 import { LoadSummaryView } from "./LoadSummaryView.tsx";
 import { PasteTab } from "./PasteTab.tsx";
 import { UploadTab } from "./UploadTab.tsx";
-import { BACKDROP, DIALOG, ERROR, TABLIST, TITLE, tabStyle } from "./loadStyles.ts";
+import { Panel, formatIdTag } from "../../design/components/Panel.tsx";
+import { BACKDROP, CONTROL_CLASS, DIALOG, ERROR, STATUS, TABLIST, TITLE, tabStyle } from "./loadStyles.ts";
 import { useLoadDialog } from "./useLoadDialog.ts";
 
 // --- Types ---
@@ -58,6 +59,7 @@ export function LoadDialog({ onLoad, onLoadGitHub, onClose, initialTab = "paste"
   return (
     <div style={BACKDROP}>
       <div role="dialog" aria-modal="true" aria-labelledby="load-dialog-title" style={DIALOG} onKeyDown={onKeyDown}>
+        <Panel idTag={formatIdTag(1, "LOAD REPOSITORY")}>
         <h2 id="load-dialog-title" style={TITLE}>Load code</h2>
         {state.status === "success" ? (
           <LoadSummaryView outcome={state.outcome} onDone={onClose} />
@@ -67,6 +69,7 @@ export function LoadDialog({ onLoad, onLoadGitHub, onClose, initialTab = "paste"
               {TABS.map((t, i) => (
                 <button
                   key={t.id}
+                  className={CONTROL_CLASS}
                   type="button"
                   role="tab"
                   id={`load-tab-${t.id}`}
@@ -91,12 +94,13 @@ export function LoadDialog({ onLoad, onLoadGitHub, onClose, initialTab = "paste"
             <div role="tabpanel" id="load-panel-github" aria-labelledby="load-tab-github" hidden={tab !== "github"}>
               <GitHubTab disabled={busy} initialRepo={initialRepo} onSubmit={loadRepo} />
             </div>
-            <div role="status" aria-live="polite" style={{ fontSize: "0.75rem", color: "#8b949e", marginTop: 8 }}>
+            <div role="status" aria-live="polite" style={STATUS}>
               {busy ? "Loading…" : ""}
             </div>
             {state.status === "error" && <div role="alert" style={ERROR}>{state.message}</div>}
           </>
         )}
+        </Panel>
       </div>
     </div>
   );

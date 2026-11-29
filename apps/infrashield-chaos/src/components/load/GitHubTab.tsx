@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { buttonStyle, FIELD, LABEL, MUTED, ROW } from "./loadStyles.ts";
+import { buttonStyle, CONTROL_CLASS, FIELD, LABEL, MUTED, ROW } from "./loadStyles.ts";
 
 interface Props {
   readonly disabled: boolean;
@@ -21,6 +21,7 @@ export function GitHubTab({ disabled, initialRepo, onSubmit }: Props) {
       <label style={LABEL} htmlFor="load-github-repo">Public GitHub repository</label>
       <input
         id="load-github-repo"
+        className={CONTROL_CLASS}
         style={FIELD}
         value={repo}
         disabled={disabled}
@@ -28,7 +29,7 @@ export function GitHubTab({ disabled, initialRepo, onSubmit }: Props) {
         onChange={(e) => setRepo(e.target.value)}
       />
       <div style={{ ...ROW, ...MUTED }}>No token is used or stored.</div>
-      <button type="submit" style={buttonStyle(disabled || empty)} disabled={disabled || empty}>
+      <button type="submit" className={CONTROL_CLASS} style={buttonStyle(disabled || empty)} disabled={disabled || empty}>
         Load
       </button>
     </form>

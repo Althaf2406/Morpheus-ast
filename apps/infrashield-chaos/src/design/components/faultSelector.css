@@ -1,0 +1,48 @@
+/* Fault_Selector: 4-position segmented control. Colors from --is-* only. */
+.is-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+.is-selector__seg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  cursor: pointer;
+  background: var(--is-night);
+  color: var(--is-muted);
+  border: 1px solid var(--is-rail);
+  border-radius: 0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-align: left;
+}
+.is-selector__seg[aria-checked="true"] {
+  color: var(--is-label);
+  border-color: var(--is-caution);
+}
+.is-selector__seg:focus-visible {
+  outline: 2px solid var(--is-caution);
+  outline-offset: 2px;
+}
+.is-selector__text {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+.is-selector__pip {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--is-rail);
+  background: transparent;
+}
+.is-selector__seg[aria-checked="true"] .is-selector__pip {
+  background: var(--is-caution);
+  border-color: var(--is-caution);
+}

@@ -1,0 +1,67 @@
+/* Guarded red switch. Colors come from --is-* variables only; no glow, blur or shadow. */
+.is-switch {
+  position: relative;
+  display: inline-block;
+  min-width: 132px;
+  min-height: 44px;
+}
+.is-switch__button,
+.is-switch__reset {
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--is-rail);
+  border-radius: 0;
+  background: var(--is-night);
+  font-size: 14px;
+  cursor: pointer;
+}
+.is-switch__button {
+  width: 100%;
+  color: var(--is-label);
+  border-color: var(--is-danger);
+  background: var(--is-danger);
+}
+.is-switch__button[data-state="closed"] {
+  background: var(--is-board);
+  color: var(--is-muted);
+}
+.is-switch__reset {
+  color: var(--is-safe);
+  border-color: var(--is-safe);
+}
+.is-switch__button:focus-visible,
+.is-switch__reset:focus-visible {
+  outline: 2px solid var(--is-caution);
+  outline-offset: 2px;
+}
+/* Hinged safety cover: flips up from the top edge. Decorative, never intercepts input. */
+.is-switch__cover {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--is-caution);
+  opacity: 0.35;
+  border: 1px solid var(--is-caution);
+  transform-origin: top center;
+  transform: perspective(200px) rotateX(0deg);
+  transition: transform 0.2s ease-out;
+}
+.is-switch[data-state="armed"] .is-switch__cover,
+.is-switch[data-state="fired"] .is-switch__cover {
+  transform: perspective(200px) rotateX(-110deg);
+}
+.is-switch--reduced .is-switch__cover {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-switch__cover { transition: none; }
+}
+.is-switch__status {
+  display: block;
+  font-size: 11px;
+  color: var(--is-muted);
+  text-transform: uppercase;
+  min-height: 14px;
+}

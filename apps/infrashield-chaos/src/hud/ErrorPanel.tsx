@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 import { CLI_COMMAND } from "../components/city/FallbackView.tsx";
+import { FONT_LABEL, FONT_MONO } from "../design/fonts.ts";
+import "../design/controls.css";
 
 // --- Styles ---
 const SCREEN: CSSProperties = {
@@ -8,45 +10,52 @@ const SCREEN: CSSProperties = {
   justifyContent: "center",
   width:          "100vw",
   height:         "100vh",
-  background:     "#010409",
-  fontFamily:     "monospace",
+  background:     "var(--is-night)",
+  fontFamily:     FONT_MONO,
 };
 
 const PANEL: CSSProperties = {
   maxWidth:     480,
   padding:      "16px 20px",
-  background:   "#0d1117",
-  border:       "1px solid #ff4444",
-  borderRadius: 6,
-  color:        "#e6edf3",
+  background:   "var(--is-board)",
+  border:       "1px solid var(--is-rail)",
+  borderLeft:   "6px solid var(--is-danger)",
+  borderRadius: 0,
+  color:        "var(--is-label)",
 };
 
 const TITLE: CSSProperties = {
-  fontSize:      "0.75rem",
-  color:         "#ffaa00",
+  fontFamily:    FONT_LABEL,
+  fontWeight:    700,
+  fontSize:      16,
+  color:         "var(--is-caution)",
   textTransform: "uppercase",
   letterSpacing: "0.08em",
   marginBottom:  8,
 };
 
 const MESSAGE: CSSProperties = {
-  fontSize:     "0.8rem",
-  color:        "#ff4444",
+  fontSize:     14,
+  color:        "var(--is-label)",
   lineHeight:   1.5,
   marginBottom: 14,
   wordBreak:    "break-word",
 };
 
 const RETRY_BTN: CSSProperties = {
-  padding:       "7px 16px",
-  fontFamily:    "monospace",
-  fontSize:      "0.75rem",
-  fontWeight:    600,
-  letterSpacing: "0.06em",
-  color:         "#00e5ff",
-  background:    "#0d2340",
-  border:        "1px solid #00e5ff",
-  borderRadius:  4,
+  boxSizing:     "border-box",
+  minWidth:      44,
+  minHeight:     44,
+  padding:       "0 16px",
+  fontFamily:    FONT_LABEL,
+  fontSize:      16,
+  fontWeight:    700,
+  letterSpacing: "0.08em",
+  textTransform: "uppercase",
+  color:         "var(--is-caution)",
+  background:    "var(--is-board)",
+  border:        "1px solid var(--is-caution)",
+  borderRadius:  0,
   cursor:        "pointer",
 };
 
@@ -63,7 +72,7 @@ export function ErrorPanel({ message, onRetry }: Props) {
         <div style={TITLE}>Engine failed to load</div>
         <div style={MESSAGE}>{message}</div>
         <div style={MESSAGE}>Run without a browser: <code>{CLI_COMMAND}</code></div>
-        <button style={RETRY_BTN} onClick={onRetry}>
+        <button className="is-control" style={RETRY_BTN} onClick={onRetry}>
           Retry
         </button>
       </div>

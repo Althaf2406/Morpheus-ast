@@ -8,7 +8,8 @@
  */
 import * as fc from "fast-check";
 import { describe, it, expect } from "vitest";
-import { buildFaultAnimation, CASCADE_STAGGER_S } from "../useFaultAnimation.ts";
+import { buildFaultAnimation } from "../useFaultAnimation.ts";
+import { PHASE_DURATION_MS } from "../phaseReducer.ts";
 import { layoutArb, makeScene } from "./faultLayoutArb.ts";
 // ─── P1 — Cascade order completeness ─────────────────────────────────────────
 
@@ -29,10 +30,9 @@ describe("P1 — Cascade order completeness", () => {
         });
 
         const affectedIds = new Set(nodes.filter((n) => n.isAffected).map((n) => n.id));
-        const N           = affectedIds.size;
 
-        // Drive time past the last stagger step + 0.5s safety margin
-        const tEnd = N * CASCADE_STAGGER_S + 0.5;
+        // Drive time past the fault phase duration (one shared timing source) + 0.5s margin
+        const tEnd = PHASE_DURATION_MS.fault / 1000 + 0.5;
 
         // Simulate ticks from t=0 to tEnd in 50ms steps
         for (let t = 0; t <= tEnd; t += 0.05) {

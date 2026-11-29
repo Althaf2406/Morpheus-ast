@@ -1,10 +1,12 @@
 import type { CSSProperties } from "react";
+import { FONT_LABEL } from "../design/fonts.ts";
+import "../design/controls.css";
 
 // --- Styles ---
 const BUTTON: CSSProperties = {
-  width: 28, height: 28, padding: 0, fontFamily: "monospace", fontSize: "0.85rem",
-  color: "#00e5ff", background: "rgba(13, 17, 23, 0.92)", border: "1px solid #00e5ff",
-  borderRadius: 4, cursor: "pointer",
+  boxSizing: "border-box", width: 44, height: 44, padding: 0, fontFamily: FONT_LABEL, fontWeight: 700,
+  fontSize: 16, color: "var(--is-caution)", background: "var(--is-board)",
+  border: "1px solid var(--is-caution)", borderRadius: 0, cursor: "pointer",
 };
 
 // --- Component ---
@@ -15,6 +17,6 @@ interface Props {
 /** "?" button that restarts the tour from step 1. */
 export function ReplayButton({ onReplay }: Props) {
   return (
-    <button type="button" aria-label="Replay tour" style={BUTTON} onClick={onReplay}>?</button>
+    <button type="button" aria-label="Replay tour" className="is-control" style={BUTTON} onClick={onReplay}>?</button>
   );
 }

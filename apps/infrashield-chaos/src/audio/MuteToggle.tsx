@@ -1,12 +1,14 @@
 import type { CSSProperties } from "react";
+import { FONT_LABEL } from "../design/fonts.ts";
+import "../design/controls.css";
 
 // --- Styles (same shape as the "?" ReplayButton) ---
 const BUTTON: CSSProperties = {
-  width: 28, height: 28, padding: 0, fontFamily: "monospace", fontSize: "0.85rem",
-  color: "#00e5ff", background: "rgba(13, 17, 23, 0.92)", border: "1px solid #00e5ff",
-  borderRadius: 4, cursor: "pointer",
+  boxSizing: "border-box", width: 44, height: 44, padding: 0, fontFamily: FONT_LABEL, fontWeight: 700,
+  fontSize: 16, color: "var(--is-label)", background: "var(--is-board)",
+  border: "1px solid var(--is-rail)", borderRadius: 0, cursor: "pointer",
 };
-const MUTED: CSSProperties = { ...BUTTON, opacity: 0.55, textDecoration: "line-through" };
+const MUTED: CSSProperties = { ...BUTTON, color: "var(--is-muted)", textDecoration: "line-through" };
 
 // --- Component ---
 interface Props {
@@ -21,6 +23,7 @@ export function MuteToggle({ muted, onToggle }: Props) {
       type="button"
       aria-pressed={muted}
       aria-label={muted ? "Unmute sound" : "Mute sound"}
+      className="is-control"
       style={muted ? MUTED : BUTTON}
       onClick={onToggle}
     >

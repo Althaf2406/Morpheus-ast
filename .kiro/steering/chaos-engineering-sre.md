@@ -5,6 +5,8 @@ fileMatchPattern: "apps/infrashield-chaos/**/*"
 
 # InfraShield 3D — UI Steering (Person B)
 
+> **SUPERSEDED (look):** The visual language in this file ("Cyber City", cyan/steel healthy, amber affected) is superseded by `infrashield-design-system.md` ("Grid Control Room"). Follow that file for every color, font, panel, control, and scene look. The data-boundary, rendering, and code-style rules below still apply.
+
 ## Purpose
 Cloud-resilience chaos auditor. The user is an SRE / backend engineer who wants to
 SEE how one failing function cascades through a service. Every visual decision

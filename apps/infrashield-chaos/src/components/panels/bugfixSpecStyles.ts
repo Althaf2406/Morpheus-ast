@@ -1,55 +1,52 @@
 import type React from "react";
-
+import { FONT_LABEL, FONT_MONO } from "../../design/fonts.ts";
 // --- Style constants ---
-
 export const CARD: React.CSSProperties = {
-  padding:    "12px 14px",
-  fontFamily: "monospace",
+  padding:    "4px 0",
+  fontFamily: FONT_MONO,
 };
-
 export const HEADER: React.CSSProperties = {
-  fontSize:      "0.65rem",
-  color:         "#8b949e",
+  fontFamily:    FONT_LABEL,
+  fontWeight:    600,
+  fontSize:      12,
+  color:         "var(--is-muted)",
   textTransform: "uppercase",
   letterSpacing: "0.08em",
-  marginBottom:  8,
+  marginBottom:  4,
 };
-
 const BTN_BASE: React.CSSProperties = {
+  boxSizing:     "border-box",
   width:         "100%",
-  padding:       "7px 10px",
-  fontFamily:    "monospace",
-  fontSize:      "0.75rem",
-  fontWeight:    600,
-  letterSpacing: "0.06em",
-  borderRadius:  4,
-  border:        "1px solid #58a6ff",
+  minHeight:     44,
+  padding:       "0 16px",
+  fontFamily:    FONT_LABEL,
+  fontSize:      16,
+  fontWeight:    700,
+  letterSpacing: "0.08em",
+  textTransform: "uppercase",
+  borderRadius:  0,
+  border:        "2px solid var(--is-caution)",
   cursor:        "pointer",
-  transition:    "opacity 0.15s",
 };
-
 export const BTN_ACTIVE: React.CSSProperties = {
   ...BTN_BASE,
-  background: "#0d2340",
-  color:      "#58a6ff",
+  background: "var(--is-board)",
+  color:      "var(--is-caution)",
 };
-
 export const BTN_DISABLED: React.CSSProperties = {
   ...BTN_BASE,
-  background: "#161b22",
-  color:      "#484f58",
-  border:     "1px solid #30363d",
+  background: "var(--is-board)",
+  color:      "var(--is-muted)",
+  border:     "2px solid var(--is-rail)",
   cursor:     "not-allowed",
-  opacity:    0.5,
 };
-
 export const OUTPUT_BOX: React.CSSProperties = {
-  background:   "#010409",
-  border:       "1px solid #21262d",
-  borderRadius: 4,
+  background:   "var(--is-night)",
+  border:       "1px solid var(--is-rail)",
+  borderRadius: 0,
   padding:      "8px 10px",
-  fontSize:     "0.68rem",
-  color:        "#e6edf3",
+  fontSize:     12,
+  color:        "var(--is-label)",
   whiteSpace:   "pre",
   overflowX:    "auto",
   maxHeight:    220,
@@ -57,24 +54,31 @@ export const OUTPUT_BOX: React.CSSProperties = {
   lineHeight:   1.5,
   marginTop:    8,
 };
-
 export const COPY_BTN: React.CSSProperties = {
-  marginTop:    6,
-  padding:      "3px 10px",
-  fontFamily:   "monospace",
-  fontSize:     "0.68rem",
-  color:        "#8b949e",
-  background:   "transparent",
-  border:       "1px solid #30363d",
-  borderRadius: 3,
-  cursor:       "pointer",
+  boxSizing:     "border-box",
+  minWidth:      44,
+  minHeight:     44,
+  marginTop:     6,
+  padding:       "0 16px",
+  fontFamily:    FONT_LABEL,
+  fontWeight:    600,
+  fontSize:      14,
+  letterSpacing: "0.08em",
+  textTransform: "uppercase",
+  color:         "var(--is-label)",
+  background:    "var(--is-board)",
+  border:        "1px solid var(--is-rail)",
+  borderRadius:  0,
+  cursor:        "pointer",
 };
-
+/** Message plate: label text on steel with a danger rule (danger is never small text). */
 export const ERROR_BOX: React.CSSProperties = {
-  marginTop:  8,
-  fontSize:   "0.72rem",
-  color:      "#ff4444",
-  lineHeight: 1.4,
+  marginTop:       8,
+  padding:         "6px 10px",
+  fontSize:        12,
+  color:           "var(--is-label)",
+  border:          "1px solid var(--is-danger)",
+  borderLeftWidth: 6,
+  lineHeight:      1.4,
 };
-
-export const DIM: React.CSSProperties = { fontSize: "0.72rem", color: "#8b949e" };
+export const DIM: React.CSSProperties = { fontSize: 12, color: "var(--is-muted)" };

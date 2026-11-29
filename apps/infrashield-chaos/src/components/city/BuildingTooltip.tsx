@@ -1,38 +1,35 @@
+import type { CSSProperties } from "react";
 import type { CityNode } from "../../adapter.ts";
+import { buildingTagNameStyle, buildingTagStyle, buildingTagText } from "./buildingTag.ts";
 // --- Constants ---
 const OFFSET_PX = 14;
 interface Props {
   readonly node: CityNode;
-  /** Pointer position in pixels relative to the scene container. */
+  /** Anchor position in pixels relative to the scene container. */
   readonly x: number;
   readonly y: number;
 }
-// --- Styles ---
-const boxStyle = {
-  position: "absolute",
-  pointerEvents: "none",
-  padding: "6px 10px",
-  background: "rgba(10, 14, 20, 0.92)",
-  border: "1px solid #00e5ff",
-  color: "#00e5ff",
-  fontFamily: "monospace",
-  fontSize: 12,
-  lineHeight: 1.5,
-  maxWidth: 320,
-  wordBreak: "break-all",
-} as const;
-/** Function name, file, complexity and centrality of the hovered building. */
+function stateColor(node: CityNode): string {
+  if (node.isFaulted) return "var(--is-danger)";
+  return node.isAffected ? "var(--is-caution)" : "var(--is-sodium)";
+}
+/** Signage-style Building_Tag: function name, file location and complexity, bordered in the state color. */
 export function BuildingTooltip({ node, x, y }: Props) {
-  const stateColor = node.isFaulted ? "#ff2222" : node.isAffected ? "#ffaa00" : "#00e5ff";
+  const { nameText, locationText, complexityText } = buildingTagText(node);
+  const style: CSSProperties = {
+    ...buildingTagStyle,
+    position: "absolute",
+    left: x + OFFSET_PX,
+    top: y + OFFSET_PX,
+    maxWidth: 320,
+    wordBreak: "break-all",
+    borderColor: stateColor(node),
+  };
   return (
-    <div
-      role="tooltip"
-      style={{ ...boxStyle, left: x + OFFSET_PX, top: y + OFFSET_PX, borderColor: stateColor }}
-    >
-      <div style={{ color: stateColor, fontWeight: "bold" }}>{node.name}</div>
-      <div>{node.filePath}</div>
-      <div>complexity: {node.complexity}</div>
-      <div>centrality: {node.centralityScore.toFixed(3)}</div>
+    <div role="tooltip" style={style}>
+      <div style={buildingTagNameStyle}>{nameText}</div>
+      <div>{locationText}</div>
+      <div>complexity: {complexityText}</div>
     </div>
   );
 }

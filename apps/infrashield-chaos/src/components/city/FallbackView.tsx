@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 import type { SecurityScanResult } from "../../../../../packages/morpheus-ast-core/src/contracts.js";
+import "../../design/panel.css";
+import { IdTag, formatIdTag } from "../../design/components/IdTag.tsx";
 import { HubLink } from "../../tour/HubLink.tsx";
 import { SwitchWorldLink } from "../../tour/SwitchWorldLink.tsx";
 import { LoadControls } from "../load/LoadControls.tsx";
@@ -26,7 +28,9 @@ export function FallbackView(props: Props) {
   const copy = (): void => { void navigator.clipboard.writeText(CLI_FULL_COMMAND); };
   return (
     <main aria-label="2D findings view" style={S.ROOT}>
-      <section style={S.CARD}>
+      <section className="is-panel" style={S.CARD}>
+        <IdTag text={formatIdTag(1, "3D view unavailable")} />
+        <div style={S.BODY}>
         <h1 style={S.TITLE}>3D view unavailable</h1>
         {unrestorable && (
           <div role="alert" style={S.BANNER}>The 3D view could not be restored. Reload to try again.</div>
@@ -48,7 +52,7 @@ export function FallbackView(props: Props) {
                 <li key={row.key} style={S.ROW}>
                   <span style={S.badge(row.severity)}>{row.severity}</span>
                   <span>{row.rule}</span>
-                  <span style={{ color: "#8b949e" }}>{row.file}:{row.line}</span>
+                  <span style={{ color: "var(--is-muted)" }}>{row.file}:{row.line}</span>
                 </li>
               ))}
             </ul>
@@ -59,6 +63,7 @@ export function FallbackView(props: Props) {
           <button type="button" style={S.BUTTON} onClick={copy}>Copy</button>
         </p>
         <LoadControls isLoaded={isLoaded} onOpen={onOpenLoad} onBack={onBackToSample} inline />
+        </div>
       </section>
     </main>
   );

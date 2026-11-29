@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { CandidateFile } from "../../adapter.ts";
-import { buttonStyle, FIELD, LABEL } from "./loadStyles.ts";
+import { buttonStyle, CONTROL_CLASS, FIELD, LABEL } from "./loadStyles.ts";
 
 interface Props {
   readonly disabled: boolean;
@@ -24,6 +24,7 @@ export function PasteTab({ disabled, onSubmit }: Props) {
       <label style={LABEL} htmlFor="load-paste-filename">Filename</label>
       <input
         id="load-paste-filename"
+        className={CONTROL_CLASS}
         style={FIELD}
         value={filename}
         disabled={disabled}
@@ -32,13 +33,14 @@ export function PasteTab({ disabled, onSubmit }: Props) {
       <label style={LABEL} htmlFor="load-paste-code">Code</label>
       <textarea
         id="load-paste-code"
+        className={CONTROL_CLASS}
         style={{ ...FIELD, minHeight: 160, resize: "vertical" }}
         value={code}
         disabled={disabled}
         spellCheck={false}
         onChange={(e) => setCode(e.target.value)}
       />
-      <button type="submit" style={buttonStyle(disabled)} disabled={disabled}>
+      <button type="submit" className={CONTROL_CLASS} style={buttonStyle(disabled)} disabled={disabled}>
         Load code
       </button>
     </form>

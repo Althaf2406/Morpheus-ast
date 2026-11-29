@@ -38,6 +38,6 @@ describe("LoadControls", () => {
 describe("empty findings", () => {
   it("says the city is healthy when there are no findings", () => {
     act(() => root.render(<SecurityFindingsCard findings={[]} />));
-    expect(container.textContent).toContain("No findings, city is healthy");
+    expect(container.textContent).toContain("NO ACTIVE FINDINGS");
   });
 });

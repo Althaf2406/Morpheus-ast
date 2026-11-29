@@ -5,8 +5,8 @@ interface Props {
   readonly nodesById: ReadonlyMap<string, CityNode>;
 }
 // --- Styles ---
-const NAME: React.CSSProperties = { color: "#e6edf3", wordBreak: "break-all" };
-const FILE: React.CSSProperties = { color: "#6e7681", fontSize: "0.66rem", wordBreak: "break-all" };
+const NAME: React.CSSProperties = { color: "var(--is-label)", wordBreak: "break-all" };
+const FILE: React.CSSProperties = { color: "var(--is-muted)", fontSize: 11, wordBreak: "break-all" };
 // --- Component ---
 /** Function name with its file in a dimmer colour; falls back to the raw id for an unknown node. */
 export function FunctionRef({ functionId, nodesById }: Props) {

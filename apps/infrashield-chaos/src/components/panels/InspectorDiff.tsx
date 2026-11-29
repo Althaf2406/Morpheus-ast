@@ -56,7 +56,7 @@ export function InspectorDiff({ diff }: Props) {
   const toggleId = useId();
   const hunks = diff?.hunks ?? [];
   return (
-    <div role="region" aria-label="Mutation diff" tabIndex={0} className="sre-control" style={DIFF_BOX}>
+    <div role="region" aria-label="Mutation diff" tabIndex={0} className="is-control" style={DIFF_BOX}>
       {hunks.length === 0 ? (
         <p style={DIFF_EMPTY}>{diff === null ? "No mutation applied yet." : "The last mutation changed no line."}</p>
       ) : (

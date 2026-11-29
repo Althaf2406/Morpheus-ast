@@ -9,15 +9,15 @@ interface Props {
 }
 // --- Styles ---
 const ITEM: React.CSSProperties = { marginTop: 8 };
-const META: React.CSSProperties = { fontSize: "0.68rem", color: "#8b949e", wordBreak: "break-all" };
+const META: React.CSSProperties = { fontSize: "0.68rem", color: "var(--is-muted)", wordBreak: "break-all" };
 const CODE_BOX: React.CSSProperties = {
-  background:   "#010409",
-  border:       "1px solid #21262d",
-  borderRadius: 4,
+  background:   "var(--is-night)",
+  border:       "1px solid var(--is-rail)",
+  borderRadius: 0,
   padding:      "8px 10px",
   marginTop:    4,
   fontSize:     "0.68rem",
-  color:        "#e6edf3",
+  color:        "var(--is-label)",
   whiteSpace:   "pre-wrap",
   overflowWrap: "anywhere",
   maxHeight:    160,
@@ -45,7 +45,7 @@ export function PatchSplices({ splices, revealed }: Props) {
         return (
           <div key={`${splice.filePath}-${splice.startIndex}-${i}`} style={ITEM}>
             <div style={META}>
-              <span style={{ color: "#c9d1d9" }}>{splice.filePath}</span>{" "}
+              <span style={{ color: "var(--is-label)" }}>{splice.filePath}</span>{" "}
               [{splice.startIndex}, {splice.endIndex})
             </div>
             <div style={META}>{splice.description}</div>

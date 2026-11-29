@@ -34,7 +34,7 @@ export function InspectorPanel({ telemetry, onClose }: Props) {
       <header style={HEAD}>
         <h2 style={TITLE}>Live Engine Inspector</h2>
         {onClose !== undefined && (
-          <button type="button" className="sre-control" aria-label="Close inspector (I)" style={CLOSE} onClick={onClose}>
+          <button type="button" className="is-control" aria-label="Close inspector (I)" style={CLOSE} onClick={onClose}>
             ×
           </button>
         )}

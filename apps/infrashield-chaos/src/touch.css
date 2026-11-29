@@ -8,6 +8,17 @@
   --chrome-gap: 8px;
   --toolbar-top: 60px; /* below the chrome row */
   --load-gap: 8px;
+  /* Desktop (>= 768px) layout contract (checked by __tests__/controlOverlap.test.ts) */
+  --console-top: 16px; /* Fault console, top left */
+  --console-h: 166px; /* fixed height of the Fault console plate */
+  --dock-gap: 16px; /* Inspector dock sits this far under the console */
+  --rack-w: 360px; /* Instrument rack, full height at the right edge */
+  --edge: 16px;
+  --links-bottom: 96px; /* world links, above the action-error plate */
+}
+@media (min-width: 768px) {
+  .fault-toolbar { height: var(--console-h); box-sizing: border-box; }
+  .load-controls { right: calc(var(--rack-w) + var(--edge)) !important; }
 }
 /* --- Touch targets: at least 44px on touch and small screens --- */
 @media (pointer: coarse), (max-width: 767px) {
@@ -38,6 +49,6 @@
   }
   .city-notices, .action-error {
     top: auto !important; left: 8px !important; right: 8px !important; max-width: none !important;
-    bottom: calc(var(--sheet-h) + var(--load-gap) + 52px) !important;
+    bottom: calc(var(--sheet-h) + var(--load-gap) + 104px) !important;
   }
 }

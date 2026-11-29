@@ -1,0 +1,52 @@
+/* Annunciator: grid of labeled lamps. Flat, square, no glow (glow belongs to the LED inside). */
+.is-annunciator {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.is-lamp {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  padding: 2px 4px;
+  box-sizing: border-box;
+  background: var(--is-night);
+  border: 1px solid var(--is-rail);
+  border-radius: 0;
+  color: var(--is-muted);
+}
+
+.is-lamp__text {
+  font-size: 11px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.is-lamp--lit {
+  color: var(--is-label);
+}
+
+.is-lamp--lit.is-lamp--target {
+  border-color: var(--is-danger);
+}
+
+.is-lamp--lit.is-lamp--affected {
+  border-color: var(--is-caution);
+}
+
+.is-lamp-more {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--is-muted);
+}
+
+.is-lamp .is-led {
+  flex-shrink: 0;
+}

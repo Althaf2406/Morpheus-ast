@@ -1,5 +1,7 @@
 import { useMemo } from "react";
+import type { CSSProperties } from "react";
 import type { CyberCityLayout, InfraShieldAdapter, SREDashboardData } from "../../adapter.ts";
+import { Panel, formatIdTag } from "../../design/components/Panel.tsx";
 import { BlastRadiusCard }       from "./BlastRadiusCard.tsx";
 import { TopologyMetricsCard }   from "./TopologyMetricsCard.tsx";
 import { SecurityFindingsCard }  from "./SecurityFindingsCard.tsx";
@@ -7,6 +9,8 @@ import { AIPatchCard }           from "./AIPatchCard.tsx";
 import { BugfixSpecButton }      from "./BugfixSpecButton.tsx";
 import { BugfixDownloadButton }  from "./BugfixDownloadButton.tsx";
 import { PatchController }       from "./PatchController.tsx";
+import { RackAnnunciator }       from "./RackAnnunciator.tsx";
+import { CascadeSection }        from "./CascadeSection.tsx";
 // --- Types ---
 export type DashboardAdapter = Pick<
   InfraShieldAdapter,
@@ -22,42 +26,26 @@ interface Props {
   /** Inside the Bottom_Sheet: flow in the sheet instead of docking to the right edge. */
   readonly embedded?:      boolean;
 }
-// --- Styles ---
-
-const PANEL: React.CSSProperties = {
-  position:        "fixed",
-  top:             0,
-  right:           0,
-  height:          "100vh",
-  width:           320,
-  background:      "rgba(13, 17, 23, 0.92)",
-  backdropFilter:  "blur(6px)",
-  borderLeft:      "1px solid #30363d",
-  overflowY:       "auto",
-  display:         "flex",
-  flexDirection:   "column",
-  zIndex:          10,
+// --- Styles (tokens only) ---
+const RACK: CSSProperties = {
+  position:      "fixed",
+  top:           0,
+  right:         0,
+  bottom:        0,
+  width:         360,
+  overflowY:     "auto",
+  display:       "flex",
+  flexDirection: "column",
+  gap:           6,
+  padding:       8,
+  background:    "var(--is-night)",
+  borderLeft:    "1px solid var(--is-rail)",
+  zIndex:        10,
 };
-
-const EMBEDDED: React.CSSProperties = { display: "flex", flexDirection: "column" };
-const HEADER: React.CSSProperties = {
-  fontFamily:    "monospace",
-  fontSize:      "0.75rem",
-  color:         "#58a6ff",
-  letterSpacing: "0.1em",
-  textTransform: "uppercase",
-  padding:       "14px 14px 10px",
-  borderBottom:  "1px solid #30363d",
-  flexShrink:    0,
-};
-
-const DIVIDER: React.CSSProperties = {
-  height:     1,
-  background: "#21262d",
-  flexShrink: 0,
-};
-
+const EMBEDDED: CSSProperties = { display: "flex", flexDirection: "column", gap: 8 };
+const RULE: CSSProperties = { height: 1, background: "var(--is-rail)", flexShrink: 0 };
 // --- Component ---
+/** Instrument Rack: always rendered. Gauge, patch bay, annunciator with cascade and counters, then the alarm log. */
 export function SREDashboardPanel({
   adapter, layout, patch, isPatchApplied, onApplyPatch, onRollback, embedded = false,
 }: Props) {
@@ -65,31 +53,37 @@ export function SREDashboardPanel({
   const dashboard = useMemo(() => adapter.getSREDashboard(), [adapter, layout, patch]);
   const fault = layout.activeFault ?? dashboard.lastFault;
   const isFaultInjected = fault !== null;
-  if (!isFaultInjected && !isPatchApplied) return null;
   return (
-    <div data-tour="sre-panel" style={embedded ? EMBEDDED : PANEL}>
-      <div style={HEADER}>⬡ SRE Dashboard</div>
-      <TopologyMetricsCard
-        totalFunctions={dashboard.totalFunctions}
-        totalEdges={dashboard.totalEdges}
-        totalCircularDeps={dashboard.totalCircularDeps}
-        avgComplexity={dashboard.avgComplexity}
-        maxComplexity={dashboard.maxComplexity}
-      />
-      <div style={DIVIDER} />
-      <BlastRadiusCard blastRadiusScore={fault?.blastRadiusScore ?? 0} lastFault={fault} nodes={layout.nodes} />
-      <div style={DIVIDER} />
-      <SecurityFindingsCard findings={layout.securityFindings} />
-      <div style={DIVIDER} />
-      <AIPatchCard lastPatch={patch} />
-      <PatchController
-        hasPatch={patch !== null}
-        isPatchApplied={isPatchApplied}
-        onApplyPatch={onApplyPatch}
-        onRollback={onRollback}
-      />
-      <BugfixSpecButton adapter={adapter} isEnabled={isFaultInjected} />
-      <BugfixDownloadButton adapter={adapter} isEnabled={isFaultInjected} />
+    <div data-tour="sre-panel" style={embedded ? EMBEDDED : RACK}>
+      <Panel dense idTag={formatIdTag(3, "instrument rack")}>
+        <BlastRadiusCard blastRadiusScore={fault?.blastRadiusScore ?? 0} lastFault={fault} nodes={layout.nodes} />
+      </Panel>
+      <Panel dense idTag={formatIdTag(5, "patch bay")}>
+        <PatchController
+          hasPatch={patch !== null}
+          isPatchApplied={isPatchApplied}
+          onApplyPatch={onApplyPatch}
+          onRollback={onRollback}
+        />
+        <BugfixSpecButton adapter={adapter} isEnabled={isFaultInjected} />
+        <BugfixDownloadButton adapter={adapter} isEnabled={isFaultInjected} />
+        <AIPatchCard lastPatch={patch} />
+      </Panel>
+      <Panel dense idTag={formatIdTag(7, "annunciator")}>
+        <RackAnnunciator fault={fault} nodes={layout.nodes} />
+        {fault !== null && <CascadeSection fault={fault} nodes={layout.nodes} />}
+        <div style={RULE} />
+        <TopologyMetricsCard
+          totalFunctions={dashboard.totalFunctions}
+          totalEdges={dashboard.totalEdges}
+          totalCircularDeps={dashboard.totalCircularDeps}
+          avgComplexity={dashboard.avgComplexity}
+          maxComplexity={dashboard.maxComplexity}
+        />
+      </Panel>
+      <Panel dense idTag={formatIdTag(4, "alarm log")}>
+        <SecurityFindingsCard findings={layout.securityFindings} />
+      </Panel>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CandidateFile } from "../../adapter.ts";
-import { buttonStyle, FIELD, LABEL, MUTED, ROW } from "./loadStyles.ts";
+import { buttonStyle, CONTROL_CLASS, FIELD, LABEL, MUTED, ROW } from "./loadStyles.ts";
 
 interface Props {
   readonly disabled: boolean;
@@ -40,13 +40,13 @@ export function UploadTab({ disabled, onSubmit }: Props) {
   return (
     <form onSubmit={submit}>
       <label style={LABEL} htmlFor="load-upload-files">Choose files</label>
-      <input id="load-upload-files" type="file" multiple style={FIELD} disabled={disabled} onChange={pick} />
+      <input id="load-upload-files" type="file" multiple className={CONTROL_CLASS} style={FIELD} disabled={disabled} onChange={pick} />
       <label style={LABEL} htmlFor="load-upload-folder">Or choose a folder</label>
-      <input id="load-upload-folder" type="file" ref={folderRef} style={FIELD} disabled={disabled} onChange={pick} />
+      <input id="load-upload-folder" type="file" ref={folderRef} className={CONTROL_CLASS} style={FIELD} disabled={disabled} onChange={pick} />
       <div style={{ ...ROW, ...MUTED }} aria-live="polite">
         {files.length === 0 ? "No files selected" : `${files.length} file(s) selected`}
       </div>
-      <button type="submit" style={buttonStyle(disabled || files.length === 0)} disabled={disabled || files.length === 0}>
+      <button type="submit" className={CONTROL_CLASS} style={buttonStyle(disabled || files.length === 0)} disabled={disabled || files.length === 0}>
         Load files
       </button>
     </form>

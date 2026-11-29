@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 import { MILESTONE_ORDER, type TrackerState } from "./milestoneTracker.ts";
+import { FONT_LABEL, FONT_MONO } from "../design/fonts.ts";
+import "../design/controls.css";
 // --- Styles ---
 const SCREEN: CSSProperties = {
   display:        "flex",
@@ -9,25 +11,27 @@ const SCREEN: CSSProperties = {
   gap:            12,
   width:          "100vw",
   height:         "100vh",
-  background:     "#010409",
-  color:          "#00e5ff",
-  fontFamily:     "monospace",
+  background:     "var(--is-night)",
+  color:          "var(--is-label)",
+  fontFamily:     FONT_MONO,
 };
 const MESSAGE: CSSProperties = {
-  fontSize:      "0.9rem",
+  fontSize:      16,
   letterSpacing: "0.08em",
 };
-const HINT: CSSProperties = { fontSize: "0.72rem", color: "#8b949e" };
+const HINT: CSSProperties = { fontSize: 12, color: "var(--is-muted)" };
 const INDICATOR_BASE: CSSProperties = {
   width:        10,
   height:       10,
   borderRadius: "50%",
-  background:   "#ffaa00",
+  background:   "var(--is-sodium)",
 };
-const BAR_TRACK: CSSProperties = { width: 220, height: 4, background: "#1b2330" };
+const BAR_TRACK: CSSProperties = { width: 220, height: 4, background: "var(--is-rail)" };
 const BUTTON: CSSProperties = {
-  background: "transparent", color: "#00e5ff", border: "1px solid #00e5ff",
-  padding: "6px 12px", fontFamily: "monospace", cursor: "pointer",
+  boxSizing: "border-box", minWidth: 44, minHeight: 44, padding: "0 16px", borderRadius: 0,
+  background: "var(--is-board)", color: "var(--is-caution)", border: "1px solid var(--is-caution)",
+  fontFamily: FONT_LABEL, fontWeight: 700, fontSize: 16, letterSpacing: "0.08em",
+  textTransform: "uppercase", cursor: "pointer",
 };
 // --- Animation ---
 const PULSE_KEYFRAMES =
@@ -60,7 +64,7 @@ export function LoadingScreen({ state = INITIAL }: { readonly state?: TrackerSta
       {pending !== null && (
         <>
           <div style={BAR_TRACK} role="progressbar" aria-valuemin={0} aria-valuemax={MILESTONE_ORDER.length} aria-valuenow={reached}>
-            <div style={{ width: `${(reached / MILESTONE_ORDER.length) * 100}%`, height: "100%", background: "#00e5ff" }} />
+            <div style={{ width: `${(reached / MILESTONE_ORDER.length) * 100}%`, height: "100%", background: "var(--is-sodium)" }} />
           </div>
           <div style={HINT}>{STAGE_TEXT[pending]}</div>
         </>
@@ -68,7 +72,7 @@ export function LoadingScreen({ state = INITIAL }: { readonly state?: TrackerSta
       {state.kind === "stalled" && (
         <>
           <div style={HINT}>Stalled at: {STAGE_TEXT[state.stalledOn]}</div>
-          <button type="button" style={BUTTON} onClick={() => window.location.reload()}>Reload</button>
+          <button type="button" className="is-control" style={BUTTON} onClick={() => window.location.reload()}>Reload</button>
         </>
       )}
       {state.kind === "failed" && (

@@ -1,89 +1,69 @@
-/* --- Tour overlay: dark technical look, cyan accent --- */
+/* --- Tour overlay: signage language. Square plates, 1px rules, caution focus ring, no blur. --- */
 .tour-root {
   position: fixed;
   inset: 0;
   z-index: 50;
   pointer-events: none; /* app stays interactive outside the card */
-  font-family: monospace;
+  font-family: var(--is-font-prose);
 }
-
 .tour-spotlight {
   position: fixed;
-  border: 2px solid #00e5ff;
-  border-radius: 6px;
-  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.25), 0 0 0 9999px rgba(1, 4, 9, 0.55);
+  border: 2px solid var(--is-caution);
+  border-radius: 0;
+  /* Hard-edged dimming of everything outside the target; zero blur. */
+  box-shadow: 0 0 0 9999px color-mix(in srgb, var(--is-night) 60%, transparent);
   pointer-events: none;
 }
-
 .tour-card {
   position: fixed;
   box-sizing: border-box;
   width: 320px;
   max-width: calc(100vw - 16px);
-  padding: 12px 14px;
-  color: #c9d1d9;
-  background: rgba(13, 17, 23, 0.96);
-  border: 1px solid #00e5ff;
-  border-radius: 6px;
+  color: var(--is-label);
+  background: var(--is-board);
+  border: 1px solid var(--is-rail);
+  border-radius: 0;
   pointer-events: auto;
 }
-
 .tour-card-centered {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
-
 .tour-indicator {
-  font-size: 0.65rem;
-  color: #8b949e;
+  font-family: var(--is-font-mono);
+  font-size: 12px;
+  color: var(--is-muted);
   letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
 }
-
 .tour-title {
   margin: 6px 0;
-  font-size: 0.8rem;
-  color: #00e5ff;
+  font-family: var(--is-font-label);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--is-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-
 .tour-text {
   margin: 0 0 12px;
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1.5;
 }
-
 .tour-actions {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
 }
-
-.tour-btn {
-  padding: 5px 12px;
-  font-family: monospace;
-  font-size: 0.72rem;
-  color: #58a6ff;
-  background: transparent;
-  border: 1px solid #30363d;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.tour-btn:focus-visible {
-  outline: 2px solid #00e5ff;
-  outline-offset: 2px;
-}
-
+/* Nav buttons reuse .is-control / .is-push (44px, caution focus ring); only role colors live here. */
 .tour-skip {
   margin-right: auto;
-  color: #8b949e;
+  color: var(--is-muted);
 }
-
 .tour-primary {
-  color: #00e5ff;
-  border-color: #00e5ff;
+  color: var(--is-caution);
+  border-color: var(--is-caution);
 }
 /* --- Small screens: the card always fits the viewport --- */
 .tour-card { max-height: calc(100vh - 16px); overflow-y: auto; }
@@ -93,4 +73,9 @@
     bottom: calc(var(--sheet-h, 0px) + 8px) !important; max-height: calc(100vh - var(--sheet-h, 0px) - 16px);
     width: auto; transform: none;
   }
+}
+/* Chrome links: caution focus ring (inline styles cannot express :focus-visible). */
+.chrome-link:focus-visible, nav[aria-label="World navigation"] button:focus-visible {
+  outline: 2px solid var(--is-caution);
+  outline-offset: 2px;
 }

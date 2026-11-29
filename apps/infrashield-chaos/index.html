@@ -6,20 +6,22 @@
     <title>InfraShield 3D — Cyber City</title>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      body { background: #0a0e14; color: #c9d1d9; font-family: 'Courier New', monospace; overflow: hidden; }
-      .sre-control:focus-visible { outline: 2px solid #58a6ff; outline-offset: 2px; }
+      /* Pre-JS boot only: mirrors design/tokens.ts, which overwrites these once the app mounts. */
+      :root { --is-night: #0b0d0c; --is-board: #15181a; --is-rail: #2b3133; --is-label: #e9e4d4; --is-muted: #9a9a8c; --is-sodium: #ffa83a; --is-caution: #ffd21f; }
+      body { background: var(--is-night); color: var(--is-label); font-family: 'IBM Plex Mono', monospace; overflow: hidden; }
+      .is-control:focus-visible { outline: 2px solid var(--is-caution); outline-offset: 2px; }
       #root { width: 100vw; height: 100vh; }
     </style>
   </head>
   <body>
     <div id="root"></div>
-    <div id="boot-loading" role="status" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#010409;color:#00e5ff;font-family:monospace">
+    <div id="boot-loading" role="status" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--is-night);color:var(--is-label);font-family:'IBM Plex Mono',monospace">
       <div style="font-size:0.9rem;letter-spacing:0.08em">Loading topology graph...</div>
-      <div style="width:220px;height:4px;background:#1b2330"><div style="width:0;height:100%;background:#00e5ff"></div></div>
+      <div style="width:220px;height:4px;background:var(--is-rail)"><div style="width:0;height:100%;background:var(--is-sodium)"></div></div>
       <div style="font-size:0.72rem;opacity:0.8">Loading application script</div>
     </div>
     <noscript>
-      <div style="position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:1rem;text-align:center;background:#010409;color:#00e5ff;font-family:monospace">
+      <div style="position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:1rem;text-align:center;background:var(--is-night);color:var(--is-label);font-family:'IBM Plex Mono',monospace">
         <p>JavaScript is required to run this app.</p>
         <p>Run the analysis without a browser: <code>pnpm morpheus scan owner/repo — see README</code></p>
       </div>

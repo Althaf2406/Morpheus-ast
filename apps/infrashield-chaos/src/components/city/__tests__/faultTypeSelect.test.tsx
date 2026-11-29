@@ -30,21 +30,39 @@ afterEach(() => {
 describe("FaultTypeSelect", () => {
   it("lists exactly the four fault types in order", () => {
     act(() => root.render(<FaultTypeSelect value="LATENCY" onChange={() => undefined} />));
-    const options = Array.from(container.querySelectorAll("option")).map((o) => o.value);
-    expect(options).toEqual(["LATENCY", "NETWORK_FAILURE", "EXTREME_PAYLOAD", "UNCAUGHT_EXCEPTION"]);
+    const group = container.querySelector('[role="radiogroup"]');
+    expect(group?.getAttribute("aria-label")).toBe("Fault type");
+    const options = Array.from(container.querySelectorAll('[role="radio"]')).map((o) => o.textContent);
+    expect(options).toEqual(["LATENCY", "NETWORK", "PAYLOAD", "EXCEPTION"]);
+    const radios = Array.from(container.querySelectorAll('[role="radio"]'));
+    const names = radios.map((o) => o.getAttribute("aria-label"));
+    expect(names).toEqual(["LATENCY", "NETWORK_FAILURE", "EXTREME_PAYLOAD", "UNCAUGHT_EXCEPTION"]);
+    expect(radios.map((o) => o.getAttribute("title"))).toEqual(names);
+    const checked = container.querySelectorAll('[role="radio"][aria-checked="true"]');
+    expect(checked).toHaveLength(1);
+    expect(checked[0]?.getAttribute("aria-label")).toBe("LATENCY");
   });
 
   it("fires onChange with the chosen value", () => {
     const onChange = vi.fn<(next: FaultType) => void>();
     act(() => root.render(<FaultTypeSelect value="LATENCY" onChange={onChange} />));
-    const select = container.querySelector("select");
-    expect(select).not.toBeNull();
-    if (select === null) return;
-    act(() => {
-      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")?.set;
-      setter?.call(select, "EXTREME_PAYLOAD");
-      select.dispatchEvent(new Event("change", { bubbles: true }));
-    });
+    const radio = Array.from(container.querySelectorAll<HTMLButtonElement>('[role="radio"]')).find(
+      (r) => r.getAttribute("aria-label") === "EXTREME_PAYLOAD",
+    );
+    expect(radio).toBeDefined();
+    if (radio === undefined) return;
+    act(() => radio.click());
     expect(onChange).toHaveBeenCalledWith("EXTREME_PAYLOAD");
+  });
+
+  it("moves selection with arrow keys", () => {
+    const onChange = vi.fn<(next: FaultType) => void>();
+    act(() => root.render(<FaultTypeSelect value="LATENCY" onChange={onChange} />));
+    const current = container.querySelector<HTMLButtonElement>('[role="radio"][aria-checked="true"]');
+    expect(current).not.toBeNull();
+    act(() => {
+      current?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    });
+    expect(onChange).toHaveBeenCalledWith("NETWORK_FAILURE");
   });
 });

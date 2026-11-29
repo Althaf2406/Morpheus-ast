@@ -16,10 +16,11 @@ import { useInspectorOpen } from "./hooks/useInspectorOpen.ts";
 import { ErrorBoundary } from "./hud/ErrorBoundary.tsx";
 import { TourChrome } from "./tour/TourChrome.tsx";
 import { useTour } from "./tour/useTour.ts";
+import { FONT_MONO } from "./design/fonts.ts";
 const ACTION_ERROR: CSSProperties = {
   position: "absolute", bottom: 16, left: 16, padding: "8px 12px", maxWidth: 480,
-  background: "#1a0505", color: "#ff4444", border: "1px solid #ff2222",
-  fontFamily: "monospace", fontSize: "0.8rem",
+  background: "var(--is-board)", color: "var(--is-label)", border: "1px solid var(--is-danger)", borderLeftWidth: 6, borderRadius: 0,
+  fontFamily: FONT_MONO, fontSize: 14,
 };
 interface Props {
   readonly adapter: InfraShieldAdapter;
@@ -50,6 +51,7 @@ export function City({ adapter, initialLayout, onSceneReady }: Props) {
             mode={mode}
             layout={city.layout}
             selectedId={city.selectedId}
+            isPatchApplied={city.isPatchApplied}
             isLoaded={load.repo.isLoaded}
             onSelect={city.setSelectedId}
             onSceneReady={onSceneReady}

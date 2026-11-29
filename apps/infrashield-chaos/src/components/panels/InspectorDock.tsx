@@ -20,7 +20,7 @@ export function InspectorDock({ open, telemetry, onToggle, extra }: Props) {
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
       <button
         type="button"
-        className="sre-control"
+        className="is-control"
         style={TOGGLE}
         aria-expanded={open}
         aria-controls="sre-inspector"

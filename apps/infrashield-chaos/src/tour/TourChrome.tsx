@@ -7,7 +7,7 @@ import { TourOverlay } from "./TourOverlay.tsx";
 import type { UseTourResult } from "./useTour.ts";
 // --- Styles ---
 const LINKS: CSSProperties = {
-  position: "absolute", bottom: 64, left: 16, display: "flex", gap: 8, zIndex: 5,
+  position: "absolute", bottom: "var(--links-bottom)", left: 16, display: "flex", gap: 8, zIndex: 5,
 };
 // --- Component ---
 interface Props {

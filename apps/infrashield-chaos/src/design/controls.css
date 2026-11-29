@@ -1,0 +1,95 @@
+/* Shared control rules: 44px targets and the caution focus ring. No blur; glow is for LEDs only. */
+.is-control {
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.is-control:focus-visible {
+  outline: 2px solid var(--is-caution);
+  outline-offset: 2px;
+}
+
+.is-control:disabled {
+  cursor: not-allowed;
+}
+
+/* --- Illuminated push buttons --- */
+.is-push {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--is-board);
+  border: 2px solid var(--is-rail);
+  color: var(--is-label);
+}
+
+.is-push--patch {
+  border-color: var(--is-safe);
+  color: var(--is-safe);
+}
+
+.is-push--rollback {
+  border-color: var(--is-caution);
+  color: var(--is-caution);
+}
+
+/* Lit lens on press. */
+.is-push--patch:active:not(:disabled) {
+  background: var(--is-safe);
+  color: var(--is-night);
+}
+
+.is-push--rollback:active:not(:disabled) {
+  background: var(--is-caution);
+  color: var(--is-night);
+}
+
+.is-push:disabled {
+  border-color: var(--is-rail);
+  color: var(--is-muted);
+}
+
+/* --- Status LEDs: the only element allowed a glow halo --- */
+.is-led {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--is-rail);
+  background: var(--is-night);
+  vertical-align: middle;
+}
+
+.is-led--safe { --is-led-color: var(--is-safe); }
+.is-led--caution { --is-led-color: var(--is-caution); }
+.is-led--danger { --is-led-color: var(--is-danger); }
+
+.is-led--steady,
+.is-led--blinking {
+  background: var(--is-led-color);
+  border-color: var(--is-led-color);
+  box-shadow: 0 0 6px 1px var(--is-led-color);
+}
+
+.is-led--blinking {
+  animation: is-led-blink 1s steps(1, end) infinite;
+}
+
+@keyframes is-led-blink {
+  50% {
+    background: var(--is-night);
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-led--blinking {
+    animation: none;
+  }
+}

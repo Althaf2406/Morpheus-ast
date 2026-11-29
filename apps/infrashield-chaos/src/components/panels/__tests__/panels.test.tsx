@@ -10,6 +10,7 @@ import type { ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FAULT, FINDING, NODES } from "./panelFixtures.ts";
 import { BlastRadiusCard } from "../BlastRadiusCard.tsx";
+import { CascadeSection } from "../CascadeSection.tsx";
 import { BugfixDownloadButton } from "../BugfixDownloadButton.tsx";
 import { BugfixSpecButton } from "../BugfixSpecButton.tsx";
 import { PatchController } from "../PatchController.tsx";
@@ -113,15 +114,30 @@ describe("Bugfix buttons", () => {
 });
 
 describe("BlastRadiusCard", () => {
-  it("shows the score and the cascade path", () => {
+  it("shows the score, target, affected count and fault type", () => {
     render(<BlastRadiusCard blastRadiusScore={FAULT.blastRadiusScore} lastFault={FAULT} nodes={NODES} />);
     expect(container.textContent).toContain("75%");
     expect(container.textContent).toContain("alpha");
-    expect(container.textContent).toContain("src/b.ts");
-    expect(container.textContent).not.toContain("src/a.ts::alpha");
+    expect(container.textContent).toContain("2 nodes");
+    expect(container.textContent).toContain(FAULT.faultType);
+    expect(container.textContent).not.toContain("NO ACTIVE FAULT");
+  });
+  it("idle: gauge at 0 with NO ACTIVE FAULT", () => {
+    render(<BlastRadiusCard blastRadiusScore={0} lastFault={null} nodes={NODES} />);
+    expect(container.textContent).toContain("NO ACTIVE FAULT");
+    expect(container.querySelector('[data-testid="gauge"]')).not.toBeNull();
+    expect(container.querySelector('[data-testid="gauge-readout"]')?.textContent).toContain("0");
   });
 });
-
+describe("CascadeSection", () => {
+  it("is collapsed by default and opens on demand", () => {
+    render(<CascadeSection fault={FAULT} nodes={NODES} />);
+    expect(container.textContent).toContain("Cascade (2)");
+    expect(container.textContent).not.toContain("src/b.ts");
+    click(button("Cascade"));
+    expect(container.textContent).toContain("src/b.ts");
+  });
+});
 describe("SecurityFindingsCard", () => {
   it("shows the findings from layout.securityFindings", () => {
     render(<SecurityFindingsCard findings={[FINDING]} />);
@@ -132,6 +148,6 @@ describe("SecurityFindingsCard", () => {
 
   it("shows the empty state with no findings", () => {
     render(<SecurityFindingsCard findings={[]} />);
-    expect(container.textContent).toContain("No findings");
+    expect(container.textContent).toContain("NO ACTIVE FINDINGS");
   });
 });

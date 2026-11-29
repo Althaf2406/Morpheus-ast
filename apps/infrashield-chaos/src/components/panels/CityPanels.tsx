@@ -18,7 +18,7 @@ interface Props {
 function SheetInspector({ adapter }: { readonly adapter: InfraShieldAdapter }) {
   return <InspectorPanel telemetry={adapter.getInspectorTelemetry()} />;
 }
-/** Inspector and SRE dashboard: docked panels on desktop, Bottom_Sheet tabs on a small screen (replay and mute move to TourChrome there). */
+/** Fault Console sits at the left (FaultToolbar), the Instrument Rack at the right; on a small screen the same content moves into Bottom_Sheet tabs (replay and mute move to TourChrome there). */
 export function CityPanels({ adapter, city, inspector, muted, onToggleMute, onReplayTour }: Props) {
   const controls = (
     <>

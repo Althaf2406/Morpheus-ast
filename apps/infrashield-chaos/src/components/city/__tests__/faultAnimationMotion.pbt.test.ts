@@ -10,6 +10,7 @@ import * as fc from "fast-check";
 import * as THREE from "three";
 import { describe, it, expect } from "vitest";
 import { buildFaultAnimation, COLOR_FAULTED, COLOR_AFFECTED } from "../useFaultAnimation.ts";
+import { PALETTE } from "../../../design/tokens.ts";
 import { layoutArb, makeScene } from "./faultLayoutArb.ts";
 // ─── P2 — Reduced motion correctness ─────────────────────────────────────────
 
@@ -71,11 +72,9 @@ describe("P2 — Reduced motion correctness", () => {
         const revealedCount = handle.revealedAffectedIds().size;
         expect(revealedCount).toBe(affectedCount);
 
-        // All faulted collapse meshes exist in scene (were added)
-        const faultedCount = nodes.filter((n) => n.isFaulted).length;
-        const addedMeshes  = handle.addedObjects().filter((o) => o instanceof THREE.Mesh);
-        // Collapse meshes (1 per faulted) + cascade meshes (1 per affected)
-        expect(addedMeshes.length).toBeGreaterThanOrEqual(faultedCount + affectedCount);
+        // Target and affected buildings are lit through instance state, not extra meshes (O(1) draw calls)
+        const meshes = handle.addedObjects().filter((o): o is THREE.InstancedMesh => o instanceof THREE.InstancedMesh);
+        expect(meshes.every((m) => m.userData.nodeIds === undefined)).toBe(true);
 
         handle.dispose();
       }),
@@ -127,7 +126,7 @@ describe("P3 — Dispose cleans up", () => {
 
 describe("Color constants", () => {
   it("FAULTED is red and AFFECTED is amber (hex)", () => {
-    expect(COLOR_FAULTED.getHexString()).toBe("ff2222");
-    expect(COLOR_AFFECTED.getHexString()).toBe("ffaa00");
+    expect(COLOR_FAULTED.getHexString()).toBe(PALETTE.danger.slice(1));
+    expect(COLOR_AFFECTED.getHexString()).toBe(PALETTE.caution.slice(1));
   });
 });

@@ -1,0 +1,28 @@
+/* Typography rules. Fonts are bundled through @fontsource (see fonts.ts). */
+:root {
+  --is-font-label: "Barlow Condensed", sans-serif;
+  --is-font-mono: "IBM Plex Mono", monospace;
+  --is-font-prose: "IBM Plex Sans", serif;
+}
+
+.is-label,
+.is-heading {
+  font-family: var(--is-font-label);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.is-heading {
+  font-weight: 700;
+}
+
+.is-mono {
+  font-family: var(--is-font-mono);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.is-prose {
+  font-family: var(--is-font-prose);
+  font-weight: 400;
+}

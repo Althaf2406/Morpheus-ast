@@ -7,6 +7,7 @@ interface Props {
   readonly mode: SceneMode;
   readonly layout: CyberCityLayout;
   readonly selectedId: string | null;
+  readonly isPatchApplied?: boolean;
   readonly isLoaded: boolean;
   /** Stable callbacks: the scene and the fallback emit scene-ready from effects keyed on them. */
   readonly onSelect: (id: string | null) => void;
@@ -17,12 +18,12 @@ interface Props {
 const reload = (): void => window.location.reload();
 /** The lazily loaded 3D city in `scene-3d`, the 2D findings view in either fallback mode. */
 export function SceneRegion(props: Props) {
-  const { mode, layout, selectedId, isLoaded, onSelect, onSceneReady, onOpenLoad, onBackToSample } = props;
+  const { mode, layout, selectedId, isPatchApplied, isLoaded, onSelect, onSceneReady, onOpenLoad, onBackToSample } = props;
   if (mode === "probing") return null;
   if (mode === "scene-3d") {
     return (
       <Suspense fallback={null}>
-        <LazyScene layout={layout} selectedId={selectedId} onSelect={onSelect} onReady={onSceneReady} />
+        <LazyScene layout={layout} selectedId={selectedId} isPatchApplied={isPatchApplied} onSelect={onSelect} onReady={onSceneReady} />
       </Suspense>
     );
   }

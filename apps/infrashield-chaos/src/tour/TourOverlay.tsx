@@ -3,6 +3,8 @@ import type { CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { TOUR_STEPS } from "./tourSteps.ts";
 import type { TourState } from "./tourState.ts";
+import { Panel } from "../design/components/Panel";
+import "../design/controls.css";
 import "./tour.css";
 
 // --- Types ---
@@ -70,16 +72,18 @@ export function TourOverlay({ state, onNext, onBack, onSkip }: Props) {
         aria-label={`Tour: ${step.title}`}
         style={cardStyle}
       >
-        <div className="tour-indicator">{state.step} / 3</div>
-        <h2 className="tour-title">{step.title}</h2>
-        <p className="tour-text">{step.text}</p>
-        <div className="tour-actions">
-          <button type="button" className="tour-btn tour-skip" onClick={onSkip}>Skip</button>
-          {state.step > 1 && <button type="button" className="tour-btn" onClick={onBack}>Back</button>}
-          <button id="tour-next" type="button" className="tour-btn tour-primary" onClick={onNext}>
-            {state.step === 3 ? "Done" : "Next"}
-          </button>
-        </div>
+        <Panel idTag="PNL-06 // TOUR">
+          <div className="tour-indicator">{state.step} / 3</div>
+          <h2 className="tour-title">{step.title}</h2>
+          <p className="tour-text">{step.text}</p>
+          <div className="tour-actions">
+            <button type="button" className="is-control is-push tour-btn tour-skip" onClick={onSkip}>Skip</button>
+            {state.step > 1 && <button type="button" className="is-control is-push tour-btn" onClick={onBack}>Back</button>}
+            <button id="tour-next" type="button" className="is-control is-push tour-btn tour-primary" onClick={onNext}>
+              {state.step === 3 ? "Done" : "Next"}
+            </button>
+          </div>
+        </Panel>
       </div>
     </div>,
     document.body,

@@ -17,6 +17,8 @@ export type Tick = (elapsed: number) => void;
 export interface CityView {
   readonly scene: THREE.Scene;
   readonly camera: THREE.PerspectiveCamera;
+  /** The live orbit target (OrbitControls.target). */
+  readonly target: THREE.Vector3;
 }
 
 export interface CityRenderer {
@@ -83,7 +85,7 @@ export function useCityRenderer(frame: CameraFrame): CityRenderer {
     const rig: Rig = { camera, controls, scene };
     rigRef.current = rig;
     applyFrame(rig, frameRef.current);
-    setView({ scene, camera });
+    setView({ scene, camera, target: controls.target });
 
     // --- Single Render_Loop ---
     const clock = new THREE.Clock();

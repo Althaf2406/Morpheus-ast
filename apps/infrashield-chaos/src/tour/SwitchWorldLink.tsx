@@ -1,12 +1,14 @@
 import type { CSSProperties } from "react";
+import { FONT_LABEL } from "../design/fonts.ts";
 
 // --- Constants ---
 const NECRO_URL = "https://necro-compiler.vercel.app";
 
 const LINK: CSSProperties = {
-  padding: "6px 12px", fontFamily: "monospace", fontSize: "0.75rem", color: "#58a6ff",
-  background: "rgba(13, 17, 23, 0.92)", border: "1px solid #30363d", borderRadius: 4,
-  textDecoration: "none",
+  boxSizing: "border-box", display: "inline-flex", alignItems: "center", minWidth: 44, minHeight: 44,
+  padding: "0 16px", fontFamily: FONT_LABEL, fontWeight: 700, fontSize: 16, letterSpacing: "0.08em",
+  textTransform: "uppercase", color: "var(--is-label)", background: "var(--is-board)",
+  border: "1px solid var(--is-rail)", borderRadius: 0, textDecoration: "none",
 };
 
 /** Base URL with the current ?repo= value carried over when present. */

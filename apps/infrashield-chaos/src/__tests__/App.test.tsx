@@ -130,6 +130,12 @@ async function click(label: string): Promise<void> {
   await settle();
 }
 
+/** Guarded switch: first activation arms, second confirms. */
+async function armAndFire(): Promise<void> {
+  await click("Inject Fault");
+  await click("Inject Fault");
+}
+
 const scene = (): HTMLElement => {
   const el = container.querySelector<HTMLElement>('[data-testid="scene"]');
   if (el === null) throw new Error("scene not rendered");
@@ -157,7 +163,7 @@ describe("App", () => {
     await mountApp();
     expect(scene().dataset.fault).toBe("");
 
-    await click("Inject Fault");
+    await armAndFire();
 
     expect(fake.injectFault).toHaveBeenCalledWith({ targetFunctionId: "n2", faultType: "UNCAUGHT_EXCEPTION" });
     expect(scene().dataset.fault).toBe("n2");
@@ -172,7 +178,7 @@ describe("App", () => {
 
     await click("select n1");
     expect(scene().dataset.selected).toBe("n1");
-    await click("Inject Fault");
+    await armAndFire();
 
     expect(fake.injectFault).toHaveBeenCalledWith({ targetFunctionId: "n1", faultType: "UNCAUGHT_EXCEPTION" });
   });
@@ -183,7 +189,7 @@ describe("App", () => {
     mocks.createInfraShieldAdapter.mockReturnValue(fake);
     await mountApp();
 
-    await click("Inject Fault");
+    await armAndFire();
 
     expect(alertText()).toContain("inject boom");
     expect(scene().dataset.fault).toBe("");
@@ -196,7 +202,7 @@ describe("App", () => {
     mocks.createInfraShieldAdapter.mockReturnValue(fake);
     await mountApp();
     await click("select n1");
-    await click("Inject Fault");
+    await armAndFire();
     expect(container.textContent).toContain("Patch Controller");
     expect(scene().dataset.selected).toBe("n1");
 
@@ -205,7 +211,8 @@ describe("App", () => {
     expect(fake.reset).toHaveBeenCalledTimes(1);
     expect(scene().dataset.fault).toBe("");
     expect(scene().dataset.selected).toBe("");
-    expect(container.textContent).not.toContain("Patch Controller");
+    expect(container.textContent).toContain("NO ACTIVE FAULT");
+    expect(buttonOf("Apply Patch").disabled).toBe(true);
     expect(buttonOf("Inject Fault")).toBeDefined();
   });
 
@@ -214,7 +221,7 @@ describe("App", () => {
     fake.applyMutation.mockRejectedValueOnce(new Error("apply boom"));
     mocks.createInfraShieldAdapter.mockReturnValue(fake);
     await mountApp();
-    await click("Inject Fault");
+    await armAndFire();
 
     await click("Apply Patch");
 
@@ -229,7 +236,7 @@ describe("App", () => {
     fake.rollbackLastMutation.mockRejectedValueOnce(new Error("rollback boom"));
     mocks.createInfraShieldAdapter.mockReturnValue(fake);
     await mountApp();
-    await click("Inject Fault");
+    await armAndFire();
     await click("Apply Patch");
     expect(buttonOf("Rollback").disabled).toBe(false);
 

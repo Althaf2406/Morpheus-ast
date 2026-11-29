@@ -1,27 +1,36 @@
 import { Component } from "react";
 import type { CSSProperties, ErrorInfo, ReactNode } from "react";
+import { FONT_LABEL, FONT_MONO } from "../design/fonts.ts";
+import "../design/controls.css";
 
 // --- Styles ---
 const PANEL: CSSProperties = {
   padding:      "12px 16px",
   margin:       8,
-  background:   "#0d1117",
-  border:       "1px solid #ff4444",
-  borderRadius: 6,
-  color:        "#e6edf3",
-  fontFamily:   "monospace",
-  fontSize:     "0.8rem",
+  background:   "var(--is-board)",
+  border:       "1px solid var(--is-rail)",
+  borderLeft:   "6px solid var(--is-danger)",
+  borderRadius: 0,
+  color:        "var(--is-label)",
+  fontFamily:   FONT_MONO,
+  fontSize:     14,
 };
 
 const RETRY_BTN: CSSProperties = {
   marginTop:    8,
-  padding:      "6px 14px",
-  fontFamily:   "monospace",
-  fontSize:     "0.75rem",
-  color:        "#00e5ff",
-  background:   "#0d2340",
-  border:       "1px solid #00e5ff",
-  borderRadius: 4,
+  boxSizing:    "border-box",
+  minWidth:     44,
+  minHeight:    44,
+  padding:      "0 16px",
+  fontFamily:   FONT_LABEL,
+  fontSize:     16,
+  fontWeight:   700,
+  letterSpacing: "0.08em",
+  textTransform: "uppercase",
+  color:        "var(--is-caution)",
+  background:   "var(--is-board)",
+  border:       "1px solid var(--is-caution)",
+  borderRadius: 0,
   cursor:       "pointer",
 };
 
@@ -63,11 +72,11 @@ export class ErrorBoundary extends Component<Props, State> {
     return (
       <div role="alert" style={PANEL}>
         <div>{this.props.region} failed to render.</div>
-        <button type="button" style={RETRY_BTN} onClick={this.retry}>
+        <button type="button" className="is-control" style={RETRY_BTN} onClick={this.retry}>
           Retry
         </button>
         {this.props.onBackToSample !== undefined && (
-          <button type="button" style={{ ...RETRY_BTN, marginLeft: 8 }} onClick={this.backToSample}>
+          <button type="button" className="is-control" style={{ ...RETRY_BTN, marginLeft: 8 }} onClick={this.backToSample}>
             Back to sample repository
           </button>
         )}

@@ -1,42 +1,40 @@
+import type { CSSProperties } from "react";
 import type { SREDashboardData } from "../../adapter.ts";
-
 // --- Types ---
-
 type Props = Pick<
   SREDashboardData,
   "totalFunctions" | "totalEdges" | "totalCircularDeps" | "avgComplexity" | "maxComplexity"
 >;
-
-// --- Styles ---
-
-const CARD: React.CSSProperties = {
-  padding:    "12px 14px",
-  fontFamily: "monospace",
-};
-
-const HEADER: React.CSSProperties = {
-  fontSize:      "0.65rem",
-  color:         "#8b949e",
-  textTransform: "uppercase",
+interface CounterProps {
+  readonly label: string;
+  readonly value: string | number;
+  readonly color?: string;
+}
+// --- Styles (tokens only) ---
+const CARD: CSSProperties = { padding: "4px 0" };
+const HEADER: CSSProperties = {
+  fontSize:      12,
+  color:         "var(--is-muted)",
   letterSpacing: "0.08em",
-  marginBottom:  8,
+  marginBottom:  4,
 };
-
-const ROW: React.CSSProperties = {
+const GRID: CSSProperties = { display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 12, rowGap: 2 };
+const ROW: CSSProperties = {
   display:        "flex",
   justifyContent: "space-between",
   alignItems:     "center",
-  marginBottom:   5,
-  fontSize:       "0.78rem",
+  fontSize:       12,
 };
-
-const DIM: React.CSSProperties  = { color: "#8b949e" };
-const BRIGHT: React.CSSProperties = { color: "#e6edf3", fontWeight: 600 };
-const AMBER: React.CSSProperties  = { color: "#ffaa00", fontWeight: 600 };
-const GREEN: React.CSSProperties  = { color: "#3fb950", fontWeight: 600 };
-
+// --- Counter: small labeled value ---
+function Counter({ label, value, color = "var(--is-label)" }: CounterProps) {
+  return (
+    <div className="is-mono" style={ROW}>
+      <span style={{ color: "var(--is-muted)" }}>{label}</span>
+      <span style={{ color, fontWeight: 600 }}>{value}</span>
+    </div>
+  );
+}
 // --- Component ---
-
 export function TopologyMetricsCard({
   totalFunctions,
   totalEdges,
@@ -44,35 +42,16 @@ export function TopologyMetricsCard({
   avgComplexity,
   maxComplexity,
 }: Props) {
-  const circStyle = totalCircularDeps > 0 ? AMBER : GREEN;
-
+  const circColor = totalCircularDeps > 0 ? "var(--is-caution)" : "var(--is-safe)";
   return (
     <div style={CARD}>
-      <div style={HEADER}>Topology</div>
-
-      <div style={ROW}>
-        <span style={DIM}>Functions</span>
-        <span style={BRIGHT}>{totalFunctions}</span>
-      </div>
-
-      <div style={ROW}>
-        <span style={DIM}>Edges</span>
-        <span style={BRIGHT}>{totalEdges}</span>
-      </div>
-
-      <div style={ROW}>
-        <span style={DIM}>Circular Deps</span>
-        <span style={circStyle}>{totalCircularDeps}</span>
-      </div>
-
-      <div style={ROW}>
-        <span style={DIM}>Avg Complexity</span>
-        <span style={BRIGHT}>{avgComplexity.toFixed(1)}</span>
-      </div>
-
-      <div style={ROW}>
-        <span style={DIM}>Max Complexity</span>
-        <span style={BRIGHT}>{maxComplexity}</span>
+      <div className="is-label" style={HEADER}>Topology</div>
+      <div style={GRID}>
+        <Counter label="Functions" value={totalFunctions} />
+        <Counter label="Edges" value={totalEdges} />
+        <Counter label="Circular Deps" value={totalCircularDeps} color={circColor} />
+        <Counter label="Avg Complexity" value={avgComplexity.toFixed(1)} />
+        <Counter label="Max Complexity" value={maxComplexity} />
       </div>
     </div>
   );

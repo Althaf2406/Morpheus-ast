@@ -1,96 +1,54 @@
-import * as THREE from "three";
-import { setBoxPose } from "./instancePose.ts";
-import {
-  COLLAPSE_DURATION,
-  COLOR_AFFECTED,
-  FADE_DURATION,
-  type CascadeItem,
-  type CollapseItem,
-  type FadeItem,
-} from "./faultTypes.ts";
-
-// --- Constants ---
-
-const FADE_START_OPACITY  = 0.9;
-const SETTLED_EMISSIVE    = 0.08;
-const SETTLED_SPREAD      = 1.1;  // rubble is slightly wider than the building
-const SETTLED_HEIGHT      = 0.05;
-const SETTLED_TILT        = 0.25;
-
-// --- Poses ---
-
-/** Places a collapse instance at progress 0..1; 1 is the settled, flat rubble pose. */
-export function applyCollapsePose(item: CollapseItem, progress: number): void {
-  if (progress >= 1) {
-    setBoxPose(
-      item.mesh, 0,
-      { x: item.x, y: SETTLED_HEIGHT / 2, z: item.z },
-      { x: item.width * SETTLED_SPREAD, y: SETTLED_HEIGHT, z: item.width * SETTLED_SPREAD },
-      SETTLED_TILT
-    );
-    item.settled = true;
-    return;
-  }
-  const scaleY    = Math.max(item.baseHeight * (1 - progress * 0.95), SETTLED_HEIGHT);
-  const footprint = item.width * (1 + progress * (SETTLED_SPREAD - 1));
-  setBoxPose(
-    item.mesh, 0,
-    { x: item.x, y: scaleY / 2, z: item.z },
-    { x: footprint, y: scaleY, z: footprint },
-    progress * SETTLED_TILT
-  );
-}
-
-// --- Tick ---
-
-interface TickTargets {
-  readonly collapse: readonly CollapseItem[];
-  readonly cascade: readonly CascadeItem[];
-  readonly fades: readonly FadeItem[];
+import type { FadeLayer } from "./faultFades.ts";
+import type { EffectTarget, FaultEffects } from "./faultEffects.ts";
+import { shellLook } from "./faultShells.ts";
+import type { ShellLayer, ShellSpec } from "./faultShells.ts";
+import { phaseState } from "./phaseReducer.ts";
+import type { AnimationPhase, PhaseState } from "./phaseReducer.ts";
+export interface TickParts {
+  readonly phase: AnimationPhase;
+  readonly reducedMotion: boolean;
+  readonly order: readonly string[];
+  readonly specs: readonly ShellSpec[];
+  readonly shells: ShellLayer;
+  readonly fades: FadeLayer;
+  readonly effects: FaultEffects;
+  readonly target: EffectTarget | null;
   readonly onCascadeReveal?: () => void;
+  readonly onPhase?: (state: PhaseState) => void;
 }
-
-/** Builds the per-frame update; items already in their final state are skipped. */
-export function createFaultTick({
-  collapse,
-  cascade,
-  fades,
-  onCascadeReveal,
-}: TickTargets): (elapsed: number) => void {
-  let startEpoch = -1;
-
-  return (elapsed: number): void => {
-    if (startEpoch < 0) startEpoch = elapsed;
-    const localT = elapsed - startEpoch;
-
-    collapse.forEach((item) => {
-      if (item.settled) return;
-      if (item.startTime < 0) item.startTime = elapsed;
-      const progress = (elapsed - item.startTime) / COLLAPSE_DURATION;
-      applyCollapsePose(item, progress);
-      if (item.settled) {
-        (item.mesh.material as THREE.MeshStandardMaterial).emissiveIntensity = SETTLED_EMISSIVE;
-      }
-    });
-
-    cascade.forEach((item) => {
-      if (item.revealed || localT < item.revealTime) return;
-      const mat = item.mesh.material as THREE.MeshStandardMaterial;
-      mat.color.set(COLOR_AFFECTED);
-      mat.emissive.set(COLOR_AFFECTED);
-      item.revealed = true;
-      onCascadeReveal?.();
-    });
-
-    fades.forEach((item) => {
-      if (item.done) return;
-      if (item.startTime < 0) item.startTime = elapsed;
-      const progress = Math.min((elapsed - item.startTime) / FADE_DURATION, 1);
-      (item.mesh.material as THREE.MeshBasicMaterial).opacity = FADE_START_OPACITY * (1 - progress);
-      if (progress >= 1) {
-        item.mesh.visible = false;
-        item.done = true;
-      }
-    });
+export interface FaultTick {
+  /** `elapsed` is the Render_Loop clock in seconds; the phase clock starts at the first call. */
+  readonly tick: (elapsed: number) => void;
+  readonly revealed: () => ReadonlySet<string>;
+}
+/**
+ * One phaseState call per frame feeds the shells, roads, beacon, ring, strobe and sweep.
+ * The initial state (elapsed 0, or the final state under Reduced_Motion) is applied at once.
+ */
+export function createFaultTick(parts: TickParts): FaultTick {
+  const { phase, reducedMotion, order, specs, shells, fades, effects, target } = parts;
+  let epoch = -1;
+  let previousLit = -1;
+  let revealed: ReadonlySet<string> = new Set();
+  const step = (elapsedMs: number): void => {
+    const state = phaseState(phase, elapsedMs, order, reducedMotion);
+    shells.apply(specs.map((spec) => shellLook(spec, phase, state, order, elapsedMs)));
+    fades.tick(elapsedMs / 1000);
+    effects.apply(phase, state, order.length, target, elapsedMs);
+    const lit = state.litAffectedIds.length;
+    if (phase === "fault" && previousLit >= 0) {
+      for (let i = previousLit; i < lit; i += 1) parts.onCascadeReveal?.();
+    }
+    previousLit = lit;
+    revealed = new Set(state.litAffectedIds);
+    parts.onPhase?.(state);
+  };
+  step(0);
+  return {
+    tick: (elapsed) => {
+      if (epoch < 0) epoch = elapsed;
+      step((elapsed - epoch) * 1000);
+    },
+    revealed: () => revealed,
   };
 }

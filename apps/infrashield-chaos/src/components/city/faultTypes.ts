@@ -1,58 +1,38 @@
 import * as THREE from "three";
 import type { CityNode, CityEdge } from "../../adapter.ts";
-
-// --- Constants ---
-
-export const COLOR_FAULTED  = new THREE.Color("#ff2222");
-export const COLOR_AFFECTED = new THREE.Color("#ffaa00");
-export const COLOR_HEALTHY  = new THREE.Color("#00e5ff");
-
-export const CASCADE_STAGGER_S = 0.15; // seconds between amber reveal steps
-export const COLLAPSE_DURATION = 1.2;  // seconds
-export const FADE_DURATION     = 0.6;  // seconds
-
-// --- Animated item types ---
-
-export interface CollapseItem {
-  mesh: THREE.InstancedMesh;
-  x: number;
-  z: number;
-  baseHeight: number;
-  width: number;
-  startTime: number;
-  settled: boolean;
-}
-
-export interface CascadeItem {
-  mesh: THREE.InstancedMesh;
-  nodeId: string;
-  revealTime: number;
-  revealed: boolean;
-}
-
-export interface FadeItem {
-  mesh: THREE.InstancedMesh;
-  startTime: number;
-  done: boolean;
-}
-
+import { PALETTE } from "../../design/tokens.ts";
+import type { AnimationPhase, PhaseState } from "./phaseReducer.ts";
+// --- Constants (night palette: dark concrete is "healthy", never neon) ---
+export const COLOR_FAULTED  = new THREE.Color(PALETTE.danger);
+export const COLOR_AFFECTED = new THREE.Color(PALETTE.caution);
+export const COLOR_HEALTHY  = new THREE.Color(PALETTE.board);
+export const FADE_DURATION  = 0.6; // seconds
+export const FLICKER_MS     = 90;  // half-period of the affected-building flicker
 // --- Public handle types ---
-
 export interface FaultAnimationHandle {
   animateTick: (elapsedTime: number) => void;
   dispose: () => void;
-  /** Exposed for testing: returns current revealed set of nodeIds */
+  /** Exposed for testing: ids of affected buildings currently shown in the caution color. */
   revealedAffectedIds: () => ReadonlySet<string>;
-  /** Exposed for testing: returns all scene objects added by this handle */
+  /** Exposed for testing: all scene objects added by this handle. */
   addedObjects: () => readonly THREE.Object3D[];
 }
-
 export interface BuildParams {
   nodes: readonly CityNode[];
   edges: readonly CityEdge[];
   positions: Map<string, THREE.Vector3>;
   scene: THREE.Scene;
   reducedMotion: boolean;
-  /** Fired once each time a cascade node flips to revealed (capped by buildFaultAnimation). */
+  /** Defaults to "fault". */
+  phase?: AnimationPhase;
+  /** Defaults to the faulted node. */
+  targetId?: string | null;
+  /** Reveal_Order; defaults to the affected nodes in layout order. */
+  affectedOrder?: readonly string[];
+  /** Parent of the screen-edge strobe; no strobe without it. */
+  strobeParent?: HTMLElement;
+  /** Fired once each time a cascade building is revealed (capped by buildFaultAnimation). */
   onCascadeReveal?: () => void;
+  /** Receives the PhaseState computed for each tick (the one cascade timing source). */
+  onPhase?: (state: PhaseState) => void;
 }
