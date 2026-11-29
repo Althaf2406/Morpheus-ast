@@ -1,0 +1,920 @@
+{
+  "pbtResults": {
+    "1.2 Write property test for checker scan scope": {
+      "status": "passed",
+      "lastRunTimestamp": 1795935599212
+    },
+    "8.3 Write test that deterministic IDs are unchanged": {
+      "status": "passed",
+      "lastRunTimestamp": 1795936583494
+    },
+    "11.4 Write property test for mutation and rollback round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1795936689446
+    },
+    "11.3 Write property test for splice ordering and conflict detection": {
+      "status": "passed",
+      "lastRunTimestamp": 1795936694662
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `scripts/check-file-length.mjs`": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516490
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935522682
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935558271
+      }
+    ],
+    "1.2 Write property test for checker scan scope": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516509
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935561518
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935615231
+      }
+    ],
+    "1.3 Write test that the whole repo satisfies the limit": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516526
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937992502
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795938014050
+      }
+    ],
+    "2.1 Split into `dungeonRooms.ts`, `dungeonCorridors.ts`, and the kept file": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516543
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935562015
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935616021
+      }
+    ],
+    "2.2 Verify necro app: typecheck, tests, boundaries": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516560
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935621097
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935664415
+      }
+    ],
+    "2.3 Write test for dungeon layout preservation": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516579
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935667616
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935712756
+      }
+    ],
+    "3.1 Extract `layout/forceLayoutSeed.ts`": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516624
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935668110
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935712702
+      }
+    ],
+    "3.2 Verify InfraShield app: typecheck, tests, boundaries": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516639
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935716048
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935743224
+      }
+    ],
+    "4.1 Extract `topology/nameResolution.ts`": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516654
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935747892
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935827820
+      }
+    ],
+    "4.2 Verify core: typecheck, tests, boundaries": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516669
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935828326
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935859179
+      }
+    ],
+    "5.1 Extract `fsDetection.ts`, `riskyApis.ts`, `uncaughtResolution.ts`": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516685
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935859726
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935924427
+      }
+    ],
+    "5.2 Verify core: typecheck, tests, boundaries": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516699
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935924947
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935953897
+      }
+    ],
+    "6.1 Extract `remediation/identifiers.ts` and `remediation/textLayout.ts`": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516718
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935956850
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936017927
+      }
+    ],
+    "6.2 Verify core: typecheck, tests, boundaries": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516764
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936018445
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936047228
+      }
+    ],
+    "7.1 Extract `remediation/declarationRemoval.ts` and `remediation/catchBindingRemoval.ts`": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516788
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936047753
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936131369
+      }
+    ],
+    "7.2 Verify core: typecheck, tests, boundaries": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516803
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936131400
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936160316
+      }
+    ],
+    "8.1 Extract topology helper files": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516818
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936160709
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936258809
+      }
+    ],
+    "8.2 Verify core: typecheck, tests, boundaries": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516833
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936259465
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936286962
+      }
+    ],
+    "8.3 Write test that deterministic IDs are unchanged": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516848
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936516314
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936608054
+      }
+    ],
+    "9.1 Extract `cascade.ts`, `taint.ts`, `centrality.ts`, `graph.ts`": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516863
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936291122
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936348179
+      }
+    ],
+    "9.2 Verify core: typecheck, tests, boundaries": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516878
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936348592
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936374447
+      }
+    ],
+    "10.1 Extract security helper files": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516892
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936374883
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936469208
+      }
+    ],
+    "10.2 Verify core: typecheck, tests, boundaries": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516916
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936469283
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936513276
+      }
+    ],
+    "11.1 Extract `mutator/spliceBatch.ts`": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516938
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936517042
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936607501
+      }
+    ],
+    "11.2 Verify core: typecheck, tests (including `test:pbt`), boundaries": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516955
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936608605
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936649400
+      }
+    ],
+    "11.3 Write property test for splice ordering and conflict detection": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516972
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936653211
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936711361
+      }
+    ],
+    "11.4 Write property test for mutation and rollback round trip": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935516992
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936654005
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936712154
+      }
+    ],
+    "12.1 Extract `mutator/diffRegions.ts`": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517011
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936654603
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936712789
+      }
+    ],
+    "12.2 Verify core: typecheck, tests, boundaries": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517029
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936716540
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936744360
+      }
+    ],
+    "13.1 Extract `mutator/spliceRendering.ts` and `mutator/bugfixNarrative.ts`": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517047
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936744943
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936817281
+      }
+    ],
+    "13.2 Verify core: typecheck, tests, boundaries": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517065
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936817982
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936846029
+      }
+    ],
+    "14.1 Extract `bedrock-advisor/promptBuilder.ts` and `bedrock-advisor/validation.ts`": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517085
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936846638
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936920198
+      }
+    ],
+    "14.2 Verify core: typecheck, tests, boundaries": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517112
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936920790
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936945273
+      }
+    ],
+    "15. Checkpoint - Core splits complete": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517126
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936948791
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937018428
+      }
+    ],
+    "16.1 Create `contracts/` domain files and reduce `contracts.ts` to `export *` lines": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517141
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937018942
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937091200
+      }
+    ],
+    "16.2 Verify core and dependents: typecheck, tests, boundaries": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517154
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937091778
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937167869
+      }
+    ],
+    "16.3 Write test that the barrel contains only re-exports and exposes the same names": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517172
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937171365
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937491956
+      }
+    ],
+    "17.1 Extract `apps/infrashield-chaos/src/adapter/` helpers": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517191
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937172161
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937492001
+      }
+    ],
+    "17.2 Verify InfraShield app: typecheck, tests, boundaries, adapter script": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517212
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937492668
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937605334
+      }
+    ],
+    "18.1 Extract `apps/necro-compiler-game/src/adapter/` helpers": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517231
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937605570
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937863205
+      }
+    ],
+    "18.2 Verify Necro app: typecheck, tests, boundaries, adapter script": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517250
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937863406
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937953742
+      }
+    ],
+    "19.1 Update root `package.json` scripts": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517268
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937957263
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937987888
+      }
+    ],
+    "19.2 Update `.kiro/hooks/ast-roundtrip-guard.json`": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517287
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937957723
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937987390
+      }
+    ],
+    "20.1 Run the Final_Verification_Suite once": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517305
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795938014677
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795938579446
+      }
+    ],
+    "20.2 Produce the before/after line count report": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935517322
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795938579701
+      },
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795938641291
+      }
+    ],
+    "2. Split `apps/necro-compiler-game/src/mock/dungeonLayout.ts` (220 lines)": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935712793
+      }
+    ],
+    "3. Split `apps/infrashield-chaos/src/layout/forceLayout.ts` (172 lines)": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935743249
+      }
+    ],
+    "4. Split `packages/morpheus-ast-core/src/topology/naming.ts` (229 lines)": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935859204
+      }
+    ],
+    "5. Split `packages/morpheus-ast-core/src/topology/exceptions.ts` (278 lines)": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795935953919
+      }
+    ],
+    "6. Split `packages/morpheus-ast-core/src/remediation/uncaughtException.ts` (241 lines)": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936047249
+      }
+    ],
+    "7. Split `packages/morpheus-ast-core/src/remediation/unusedVariable.ts` (302 lines)": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936160340
+      }
+    ],
+    "9. Split `packages/morpheus-ast-core/src/blast-radius/fault-injector.ts` (386 lines)": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936374470
+      }
+    ],
+    "10. Split `packages/morpheus-ast-core/src/security/ingestion.ts` (421 lines)": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936513298
+      }
+    ],
+    "8. Split `packages/morpheus-ast-core/src/topology/index.ts` (426 lines)": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936608080
+      }
+    ],
+    "11. Split `packages/morpheus-ast-core/src/mutator/index.ts` (220 lines)": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936712176
+      }
+    ],
+    "12. Split `packages/morpheus-ast-core/src/mutator/diff.ts` (197 lines)": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936744385
+      }
+    ],
+    "13. Split `packages/morpheus-ast-core/src/mutator/bugfix-generator.ts` (300 lines)": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936846052
+      }
+    ],
+    "14. Split `packages/morpheus-ast-core/src/bedrock-advisor/index.ts` (326 lines)": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795936945311
+      }
+    ],
+    "16. Split `packages/morpheus-ast-core/src/contracts.ts` (689 lines) into a barrel": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937491978
+      }
+    ],
+    "17. Split `apps/infrashield-chaos/src/adapter.ts` (652 lines)": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937605356
+      }
+    ],
+    "18. Split `apps/necro-compiler-game/src/adapter.ts` (623 lines)": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937953773
+      }
+    ],
+    "19. Wire the length check into lint and the hook": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795937987910
+      }
+    ],
+    "1. Add the length checker script": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795938014076
+      }
+    ],
+    "20. Final verification and line count report": [
+      {
+        "executionId": "bb94ba42-7880-482c-bedf-2bbf68f9f769",
+        "chatSessionId": "sess_7e9795ee-c198-424d-b33d-a821f353cd93",
+        "timestamp": 1795938641319
+      }
+    ]
+  }
+}

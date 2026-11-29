@@ -21,6 +21,8 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const core = join(root, "packages", "morpheus-ast-core");
 const tsc = join(core, "node_modules", "typescript", "bin", "tsc");
+// The ad-hoc adapter compile has no tsconfig, so point it at core's @types for fetch, TextEncoder and fs/promises.
+const nodeTypeRoots = join(core, "node_modules", "@types");
 const temp = [join(root, ".tmp-build"), join(core, ".tmp-build")];
 
 function run(label, command, args, cwd) {
@@ -42,7 +44,7 @@ try {
       process.execPath,
       [
         tsc, "--target", "ES2022", "--module", "commonjs", "--moduleResolution", "node", "--lib", "ES2022",
-        "--strict", "--esModuleInterop", "--skipLibCheck", "--rootDir", ".", "--outDir", ".tmp-build/apps",
+        "--strict", "--esModuleInterop", "--skipLibCheck", "--types", "node", "--typeRoots", nodeTypeRoots, "--rootDir", ".", "--outDir", ".tmp-build/apps",
         "apps/infrashield-chaos/src/adapter.ts", "apps/necro-compiler-game/src/adapter.ts",
       ],
       root

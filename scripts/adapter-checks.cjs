@@ -89,10 +89,30 @@ function engineWithStubbedBedrock(delays = []) {
     const b = city.nodes.find((n) => n.name === "handleGetConfig");
     await infra.injectFault({ targetFunctionId: a.id, faultType: "UNCAUGHT_EXCEPTION" }); // patch arrives after 80 ms
     await infra.injectFault({ targetFunctionId: b.id, faultType: "UNCAUGHT_EXCEPTION" }); // patch arrives after 10 ms
-    assert.equal(infra.getSREDashboard().lastPatch, null, "a patch from before this fault must not be shown");
+    // Until the AI answers, the current fault shows its rule-based patch, never one from the previous fault.
+    const ruleBased = infra.getSREDashboard().lastPatch;
+    assert.ok(ruleBased, "a rule-based patch must be shown right after the fault");
+    assert.equal(ruleBased.modelId, "deterministic");
+    assert.equal(ruleBased.targetFunctionId, b.id, "a patch from before this fault must not be shown");
+    assert.ok(ruleBased.suggestedSplices.length > 0);
+    ok("infra: the current fault shows its deterministic patch until the AI answers");
+
     await sleep(160);
-    assert.equal(infra.getSREDashboard().lastPatch.targetFunctionId, b.id, "the slow reply for the old fault overwrote the new one");
+    const settled = infra.getSREDashboard().lastPatch;
+    assert.equal(settled.targetFunctionId, b.id, "the slow reply for the old fault overwrote the new one");
+    assert.equal(settled.modelId, "stub", "the AI reply for the current fault must replace the rule-based patch");
     ok("infra: stale Bedrock reply for an older fault is ignored");
+
+    // Applying the rule-based patch and rolling it back restores the source byte for byte.
+    const file = ruleBased.suggestedSplices[0].filePath;
+    assert.ok(ruleBased.suggestedSplices.every((s) => s.filePath === file), "deterministic patch spans one file");
+    const original = infra.getSourceText(file);
+    assert.equal(typeof original, "string");
+    await infra.applyMutation({ splices: ruleBased.suggestedSplices });
+    assert.notEqual(infra.getSourceText(file), original, "the deterministic patch must change the source");
+    await infra.rollbackLastMutation();
+    assert.equal(infra.getSourceText(file), original, "rollback must restore the source byte for byte");
+    ok("infra: deterministic patch applies and rolls back byte for byte");
   }
 
   // ========================== NECRO-COMPILER ==========================

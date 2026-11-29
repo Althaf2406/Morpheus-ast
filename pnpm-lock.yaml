@@ -24,6 +24,9 @@ importers:
         specifier: ^0.168.0
         version: 0.168.0
     devDependencies:
+      '@types/node':
+        specifier: 20.12.12
+        version: 20.12.12
       '@types/react':
         specifier: ^18.3.5
         version: 18.3.32
@@ -70,6 +73,9 @@ importers:
       '@testing-library/react':
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@types/node':
+        specifier: 20.12.12
+        version: 20.12.12
       '@types/react':
         specifier: ^18.3.5
         version: 18.3.32

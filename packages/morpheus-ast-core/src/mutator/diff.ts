@@ -7,6 +7,7 @@
  */
 
 import type { DiffHunk, DiffLine, MutationDiff, RollbackRecord } from "../contracts.js";
+import { changedRegions, groupRegions, regionsOf, type Region } from "./diffRegions.js";
 import { restoreSegments } from "./index.js";
 
 const DEFAULT_CONTEXT_LINES = 2;
@@ -17,78 +18,6 @@ const LEADING_WHITESPACE = /^\s*/;
 /** The line without its leading whitespace; two lines with equal keys differ at most in indentation. */
 function indentKey(line: string): string {
   return line.slice(LEADING_WHITESPACE.exec(line)?.[0].length ?? 0);
-}
-/** Changed lines of one side pair, as 0-based inclusive line indexes. */
-interface Region {
-  b1: number;
-  b2: number;
-  a1: number;
-  a2: number;
-}
-
-/** 0-based index of the line that contains `offset`. */
-function lineIndexAt(text: string, offset: number): number {
-  let count = 0;
-  for (let i = 0; i < offset; i++) {
-    if (text.charCodeAt(i) === 10) count++;
-  }
-  return count;
-}
-
-/** One region per segment, in ascending order, locating each segment in both texts. */
-function regionsOf(before: string, after: string, record: RollbackRecord): Region[] {
-  const ascending = [...record.originalSegments].sort((x, y) => x.startIndex - y.startIndex);
-  const regions: Region[] = [];
-  let shift = 0;
-  for (const seg of ascending) {
-    const beforeStart = seg.startIndex;
-    const beforeEnd = beforeStart + seg.originalText.length;
-    const afterStart = beforeStart + shift;
-    const afterEnd = afterStart + seg.replacementLength;
-    if (afterEnd > after.length) {
-      throw new RangeError("Mutated text is shorter than the rollback record describes.");
-    }
-    regions.push({
-      b1: lineIndexAt(before, beforeStart),
-      b2: lineIndexAt(before, beforeEnd),
-      a1: lineIndexAt(after, afterStart),
-      a2: lineIndexAt(after, afterEnd),
-    });
-    shift += seg.replacementLength - seg.originalText.length;
-  }
-  return regions;
-}
-
-/** Merges regions that share a line and drops regions whose lines did not change. */
-function changedRegions(regions: readonly Region[], beforeLines: string[], afterLines: string[]): Region[] {
-  const merged: Region[] = [];
-  for (const region of regions) {
-    const prev = merged[merged.length - 1];
-    if (prev !== undefined && region.b1 <= prev.b2) {
-      prev.b2 = Math.max(prev.b2, region.b2);
-      prev.a2 = Math.max(prev.a2, region.a2);
-    } else {
-      merged.push({ ...region });
-    }
-  }
-  return merged.filter(
-    (r) => beforeLines.slice(r.b1, r.b2 + 1).join("\n") !== afterLines.slice(r.a1, r.a2 + 1).join("\n")
-  );
-}
-
-/** Groups regions whose context windows touch, so one hunk never repeats a line. */
-function groupRegions(regions: readonly Region[], contextLines: number): Region[][] {
-  const groups: Region[][] = [];
-  for (const region of regions) {
-    const group = groups[groups.length - 1];
-    const prev = group?.[group.length - 1];
-    if (group !== undefined && prev !== undefined && region.b1 - prev.b2 - 1 <= 2 * contextLines) {
-      group.push(region);
-    } else {
-      groups.push([region]);
-    }
-  }
-  return groups;
 }
 
 /**

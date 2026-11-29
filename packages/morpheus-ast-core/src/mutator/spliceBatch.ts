@@ -1,0 +1,133 @@
+/**
+ * mutator/spliceBatch.ts
+ *
+ * Batch validation, descending-order splice application and rollback-segment
+ * restoration. Pure functions shared by the file-backed and in-memory paths.
+ *
+ * Governance (.kiro/steering/ast-surgical-splice.md):
+ *   - Splices are applied in DESCENDING startIndex order to avoid offset drift.
+ *   - Overlapping ranges throw SpliceConflictError before any mutation.
+ *   - Every mutation yields rollback segments for byte-perfect reversal.
+ */
+
+import type { RollbackRecord, SpliceRange } from "../contracts.js";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Custom errors
+// ─────────────────────────────────────────────────────────────────────────────
+
+export class SpliceConflictError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "SpliceConflictError";
+  }
+}
+
+export class MutationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "MutationError";
+  }
+}
+
+export type Segment = RollbackRecord["originalSegments"][number];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Pure helpers shared by the file-backed and in-memory paths
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** True when `index` sits between the two halves of a surrogate pair. */
+export function splitsSurrogatePair(source: string, index: number): boolean {
+  if (index <= 0 || index >= source.length) return false;
+  const before = source.charCodeAt(index - 1);
+  const after = source.charCodeAt(index);
+  return before >= 0xd800 && before <= 0xdbff && after >= 0xdc00 && after <= 0xdfff;
+}
+
+/** Validates a batch and returns it sorted by startIndex, descending. */
+export function prepareBatch(source: string, splices: readonly SpliceRange[]): SpliceRange[] {
+  const sorted = [...splices].sort((a, b) => b.startIndex - a.startIndex);
+
+  for (const s of sorted) {
+    if (s.startIndex < 0 || s.endIndex > source.length) {
+      throw new MutationError(
+        `Splice [${s.startIndex}, ${s.endIndex}) out of bounds for source of length ${source.length}.`
+      );
+    }
+    if (s.startIndex > s.endIndex) {
+      throw new MutationError(
+        `Splice has startIndex (${s.startIndex}) > endIndex (${s.endIndex}).`
+      );
+    }
+    for (const boundary of [s.startIndex, s.endIndex]) {
+      if (splitsSurrogatePair(source, boundary)) {
+        throw new MutationError(
+          `Splice boundary ${boundary} falls inside a UTF-16 surrogate pair. ` +
+            `Writing the result as UTF-8 would corrupt the file.`
+        );
+      }
+    }
+  }
+
+  // Descending order: sorted[i] starts at or after sorted[i + 1].
+  for (let i = 0; i + 1 < sorted.length; i++) {
+    const later = sorted[i]!;
+    const earlier = sorted[i + 1]!;
+    if (earlier.endIndex > later.startIndex) {
+      throw new SpliceConflictError(
+        `Overlapping splices: [${earlier.startIndex},${earlier.endIndex}) overlaps ` +
+          `[${later.startIndex},${later.endIndex}). ` +
+          `Descriptions: "${earlier.description}" / "${later.description}"`
+      );
+    }
+  }
+  return sorted;
+}
+
+/** Applies a validated, descending-sorted batch. Also builds the rollback segments. */
+export function applySorted(
+  source: string,
+  sorted: readonly SpliceRange[]
+): { mutated: string; segments: Segment[] } {
+  const segments: Segment[] = sorted.map((s) => ({
+    startIndex: s.startIndex,
+    originalText: source.slice(s.startIndex, s.endIndex),
+    replacementLength: s.replacement.length,
+  }));
+
+  let mutated = source;
+  for (const s of sorted) {
+    mutated = mutated.slice(0, s.startIndex) + s.replacement + mutated.slice(s.endIndex);
+  }
+  return { mutated, segments };
+}
+
+/**
+ * Restores the original text. Segment offsets are in original coordinates, so each
+ * segment's position in the mutated text is shifted by the length change of every
+ * earlier segment. Segments are then restored from the end backwards.
+ */
+export function restoreSegments(mutated: string, segments: readonly Segment[]): string {
+  const ascending = [...segments].sort((a, b) => a.startIndex - b.startIndex);
+
+  const located: { mutatedStart: number; seg: Segment }[] = [];
+  let shift = 0;
+  for (const seg of ascending) {
+    located.push({ mutatedStart: seg.startIndex + shift, seg });
+    shift += seg.replacementLength - seg.originalText.length;
+  }
+
+  let restored = mutated;
+  for (let i = located.length - 1; i >= 0; i--) {
+    const { mutatedStart, seg } = located[i]!;
+    restored =
+      restored.slice(0, mutatedStart) +
+      seg.originalText +
+      restored.slice(mutatedStart + seg.replacementLength);
+  }
+  return restored;
+}
+
+export function newMutationId(prefix: string): string {
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
