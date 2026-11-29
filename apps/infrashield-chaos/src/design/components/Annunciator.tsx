@@ -31,9 +31,10 @@ export function Annunciator({ lamps, litIds, maxLamps = Number.POSITIVE_INFINITY
             data-kind={lamp.kind}
             data-lit={lit ? "true" : "false"}
             title={lamp.label}
+            aria-label={lamp.label}
           >
             <Led state={lit ? "steady" : "off"} tone={tone} reducedMotion />
-            <span className="is-label is-lamp__text">{lamp.label}</span>
+            <span className="is-label is-lamp__text">{lamp.short ?? lamp.label}</span>
           </li>
         );
       })}

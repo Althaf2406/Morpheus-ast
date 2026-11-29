@@ -119,7 +119,7 @@ describe("BlastRadiusCard", () => {
     expect(container.textContent).toContain("75%");
     expect(container.textContent).toContain("alpha");
     expect(container.textContent).toContain("2 nodes");
-    expect(container.textContent).toContain(FAULT.faultType);
+    expect(container.textContent).toContain("EXCEPTION");
     expect(container.textContent).not.toContain("NO ACTIVE FAULT");
   });
   it("idle: gauge at 0 with NO ACTIVE FAULT", () => {
@@ -143,7 +143,7 @@ describe("SecurityFindingsCard", () => {
     render(<SecurityFindingsCard findings={[FINDING]} />);
     expect(container.textContent).toContain("Unsanitised query");
     expect(container.textContent).toContain("HIGH");
-    expect(container.textContent).toContain("src/db.ts:12");
+    expect(container.textContent).toContain("db.ts:12");
   });
 
   it("shows the empty state with no findings", () => {

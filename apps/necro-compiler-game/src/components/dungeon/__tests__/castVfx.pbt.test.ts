@@ -4,7 +4,7 @@
  */
 import * as fc from "fast-check";
 import { describe, it, expect } from "vitest";
-import { castVfxState, CAST_VFX_DURATION_MS, type VfxDirection } from "../castVfx.ts";
+import { castVfxState, CAST_VFX_DURATION_MS, VFX_PHASES, pulse, type CastVfxState, type VfxDirection } from "../castVfx.ts";
 
 // --- Generators ---
 const inRangeArb = fc.double({ min: 0, max: CAST_VFX_DURATION_MS, noNaN: true });
@@ -12,11 +12,12 @@ const anyElapsedArb = fc.double({ min: -10_000, max: 100_000, noNaN: true });
 const lateArb = fc.double({ min: CAST_VFX_DURATION_MS, max: 1_000_000, noNaN: true });
 const directionArb = fc.constantFrom<VfxDirection>("CAST", "UNDO");
 
-const ALL_ONE = { beam: 1, burst: 1, dissolve: 1, roomTintFade: 1, tallyFlash: 1 };
-const ALL_ZERO = { beam: 0, burst: 0, dissolve: 0, roomTintFade: 0, tallyFlash: 0 };
+const KEYS = Object.keys(VFX_PHASES) as (keyof CastVfxState)[];
+const ALL_ONE = Object.fromEntries(KEYS.map((k) => [k, 1]));
+const ALL_ZERO = Object.fromEntries(KEYS.map((k) => [k, 0]));
 
 describe("Property 15: undo is the time-reverse of cast", () => {
-  it("UNDO(t) equals CAST(900 - t)", () => {
+  it("UNDO(t) equals CAST(D - t)", () => {
     fc.assert(
       fc.property(inRangeArb, (t) => {
         expect(castVfxState(t, "UNDO", false)).toEqual(
@@ -38,7 +39,7 @@ describe("Property 16: deterministic pure function", () => {
 });
 
 describe("Property 17: reduced motion shows the final state", () => {
-  it("state at 0 equals state at 900", () => {
+  it("state at 0 equals state at D", () => {
     fc.assert(
       fc.property(directionArb, (dir) => {
         expect(castVfxState(0, dir, true)).toEqual(castVfxState(CAST_VFX_DURATION_MS, dir, true));
@@ -48,7 +49,7 @@ describe("Property 17: reduced motion shows the final state", () => {
 });
 
 describe("Property 18: elapsed at or beyond duration yields the final state", () => {
-  it("any two elapsed times >= 900 are deep-equal per direction", () => {
+  it("any two elapsed times >= D are deep-equal per direction", () => {
     fc.assert(
       fc.property(lateArb, lateArb, directionArb, (a, b, dir) => {
         expect(castVfxState(a, dir, false)).toEqual(castVfxState(b, dir, false));
@@ -58,17 +59,30 @@ describe("Property 18: elapsed at or beyond duration yields the final state", ()
 });
 
 describe("Cast_VFX unit examples", () => {
-  it("start, midpoint, and end for CAST", () => {
+  it("start and end for CAST, total 1.4 s", () => {
+    expect(CAST_VFX_DURATION_MS).toBe(1400);
     expect(castVfxState(0, "CAST", false)).toEqual(ALL_ZERO);
-    expect(castVfxState(450, "CAST", false)).toEqual({
-      beam: 0.5, burst: 0.5, dissolve: 0.5, roomTintFade: 0.5, tallyFlash: 0.5,
-    });
-    expect(castVfxState(900, "CAST", false)).toEqual(ALL_ONE);
+    expect(castVfxState(CAST_VFX_DURATION_MS, "CAST", false)).toEqual(ALL_ONE);
   });
-
+  it("phases follow the timeline: anticipation, beam, then burst, flash and dissolve", () => {
+    const at = (ms: number) => castVfxState(ms, "CAST", false);
+    expect(at(75).anticipation).toBeCloseTo(0.5);
+    expect(at(75).beam).toBe(0);
+    expect(at(300).anticipation).toBe(1);
+    expect(at(300).beam).toBeCloseTo(0.5);
+    expect(at(300).burst).toBe(0);
+    expect(at(800).dissolve).toBeCloseTo(0.5);
+    expect(at(800).burst).toBeGreaterThan(0.8);
+    expect(at(1150).dissolve).toBe(1);
+  });
+  it("pulse is 0 at both ends and positive inside", () => {
+    expect(pulse(0)).toBe(0);
+    expect(pulse(1)).toBe(0);
+    expect(pulse(0.5)).toBeGreaterThan(0);
+  });
   it("UNDO runs in reverse", () => {
     expect(castVfxState(0, "UNDO", false)).toEqual(ALL_ONE);
-    expect(castVfxState(900, "UNDO", false)).toEqual(ALL_ZERO);
+    expect(castVfxState(CAST_VFX_DURATION_MS, "UNDO", false)).toEqual(ALL_ZERO);
   });
 
   it("reduced motion returns the final state for each direction", () => {

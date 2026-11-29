@@ -59,7 +59,7 @@ export function AIPatchCard({ lastPatch }: Props) {
     return (
       <div style={CARD}>
         <div style={HEADER}>AI Patch</div>
-        <div style={DIM}>— Awaiting AI patch —</div>
+        <div style={DIM}>Inject a fault to plan a deterministic patch.</div>
       </div>
     );
   }

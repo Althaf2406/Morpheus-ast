@@ -3,6 +3,8 @@
 export interface LampSpec {
   readonly id: string;
   readonly label: string;
+  /** Compact text for the tile; the full label stays in title and aria-label. */
+  readonly short?: string;
   readonly kind: "target" | "affected";
 }
 

@@ -1,7 +1,7 @@
 /* Annunciator: grid of labeled lamps. Flat, square, no glow (glow belongs to the LED inside). */
 .is-annunciator {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2px;
   margin: 0;
   padding: 0;

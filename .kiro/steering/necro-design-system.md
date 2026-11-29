@@ -91,7 +91,7 @@ The Room_Tint_Map is the single mapping from Dominant_Finding to tint color and 
 - Name_Labels (CSS2DRenderer) show only for monsters that are hovered, selected, or Boss.
 - Summoning_Circle sits under the selected monster. All other monsters are dimmed while a selection exists. Clearing the selection removes the circle and restores brightness.
 - Room tint and wall height follow the Dominant_Finding of each room. Boss torches stay.
-- Cast_VFX lasts 900ms: beam, burst, upward dissolve, room tint fade, tally flash. Undo plays it in reverse. The effect is a pure function of elapsed time, direction, and Reduced_Motion, and it never changes game state.
+- Cast_VFX lasts about 1.4s: 150ms anticipation (ember flare, 1.15 swell), a 300ms ember beam (0.25 wide, additive glow) from above the Altar side, a burst of 72 additive ember particles, a 700ms upward dissolve into ectoplasm particles with a rising light column, a soft floor flash and a 2px screen shake (off under Reduced_Motion), room tint fade and tally flash. Undo plays it in reverse: ectoplasm falls back and the monster reforms with a dark-violet flash. All VFX meshes are pooled per layer and add no lights. Hovering a monster shows only its Name_Label; details live in the Altar card (no tooltip). The effect is a pure function of elapsed time, direction, and Reduced_Motion, and it never changes game state.
 - Ambient_Layer: drifting fog and floating embers in the scene.
 
 ## Reduced_Motion

@@ -8,6 +8,7 @@ import type { UseTourResult } from "./useTour.ts";
 // --- Styles ---
 const LINKS: CSSProperties = {
   position: "absolute", bottom: "var(--links-bottom)", left: 16, display: "flex", gap: 8, zIndex: 5,
+  width: "max-content", height: "max-content", padding: 0, background: "none", border: 0,
 };
 // --- Component ---
 interface Props {

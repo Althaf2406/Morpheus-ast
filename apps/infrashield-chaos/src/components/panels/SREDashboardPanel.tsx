@@ -82,7 +82,7 @@ export function SREDashboardPanel({
         />
       </Panel>
       <Panel dense idTag={formatIdTag(4, "alarm log")}>
-        <SecurityFindingsCard findings={layout.securityFindings} />
+        <SecurityFindingsCard findings={layout.securityFindings} nodes={layout.nodes} />
       </Panel>
     </div>
   );

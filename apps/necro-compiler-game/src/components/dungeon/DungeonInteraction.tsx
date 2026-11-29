@@ -40,17 +40,22 @@ export function DungeonInteraction({
   callbacksRef.current = { onHover, onSelect };
   const selectGlowRef = useRef<MonsterGlow | null>(null);
   const circleRef = useRef<SummoningCircle | null>(null);
+  const hoverRef = useRef<{ glow: MonsterGlow; id: string | null } | null>(null);
 
   // --- Hover glow + picking ---
   useEffect(() => {
     const hoverGlow = createMonsterGlow(rig.scene, PALETTE.spectral, HOVER_OPACITY);
+    const hover = { glow: hoverGlow, id: null as string | null };
+    hoverRef.current = hover;
     const picker = createMonsterPicker({
       dom: rig.dom,
       camera: rig.camera,
       batches,
       isPickable: (id) => statesRef.current.get(id) !== "PURIFIED",
       onHover: (hit) => {
-        const spot = hit === null ? null : locateInstance(batches, hit.entityId);
+        hover.id = hit === null ? null : hit.entityId;
+        const alive = hit !== null && (statesRef.current.get(hit.entityId) ?? "ALIVE") === "ALIVE";
+        const spot = hit === null || !alive ? null : locateInstance(batches, hit.entityId);
         if (spot === null) hoverGlow.hide();
         else hoverGlow.show(spot);
         callbacksRef.current.onHover(hit);
@@ -58,6 +63,7 @@ export function DungeonInteraction({
       onSelect: (id) => callbacksRef.current.onSelect(id),
     });
     return () => {
+      hoverRef.current = null;
       picker.dispose();
       hoverGlow.dispose();
     };
@@ -88,17 +94,17 @@ export function DungeonInteraction({
     };
   }, [rig, reducedMotion, positions, rooms, onTickUpdate]);
 
-  // --- Selected monster: halo, and glide to its room ---
+  // --- Selected monster: halo, and glide to its room. Halos leave as soon as the Cast_VFX takes the monster. ---
   useEffect(() => {
+    const hover = hoverRef.current;
+    if (hover !== null && hover.id !== null && (entityStates.get(hover.id) ?? "ALIVE") !== "ALIVE") hover.glow.hide();
     const spot = selectedEntityId === null ? null : locateInstance(batches, selectedEntityId);
-    const selectable = spot !== null && entityStates.get(selectedEntityId ?? "") !== "PURIFIED";
-    if (selectable) {
-      selectGlowRef.current?.show(spot);
-      circleRef.current?.show(spot);
-    } else {
-      selectGlowRef.current?.hide();
-      circleRef.current?.hide();
-    }
+    const state = entityStates.get(selectedEntityId ?? "") ?? "ALIVE";
+    const selectable = spot !== null && state !== "PURIFIED";
+    if (spot !== null && state === "ALIVE") selectGlowRef.current?.show(spot);
+    else selectGlowRef.current?.hide();
+    if (selectable) circleRef.current?.show(spot);
+    else circleRef.current?.hide();
     dimOthers(batches, selectable ? selectedEntityId : null);
   }, [batches, selectedEntityId, entityStates]);
 

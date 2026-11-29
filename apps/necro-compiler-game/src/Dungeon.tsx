@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import type { FindingCategoryTag } from "./components/dungeon/roomTint.ts";
 import type { DungeonLayout, NecroCompilerAdapter } from "./adapter.ts";
-import type { PickHit } from "./components/dungeon/monsterPicker.ts";
 import { SceneRegion } from "./components/dungeon/SceneRegion.tsx";
 import { DungeonPanels } from "./components/panels/DungeonPanels.tsx";
 import type { SceneMode, SceneModeEvent } from "./engine/sceneMode.ts";
@@ -11,7 +10,6 @@ import { ErrorToast } from "./hud/ErrorToast.tsx";
 import { useInspectorOpen } from "./hud/inspector/useInspectorOpen.ts";
 import { LayoutNotices } from "./hud/load/LayoutNotices.tsx";
 import { RepoControls } from "./hud/load/RepoControls.tsx";
-import { MonsterTooltip } from "./hud/MonsterTooltip.tsx";
 import "./design/typography.css";
 import "./design/panel.css";
 import "./design/button.css";
@@ -34,6 +32,8 @@ export interface DungeonProps {
   readonly onOpenLoad: () => void;
   readonly onBackToSample: () => void;
 }
+/** Hover only drives the in-scene Name_Label; monster details live in the Altar card. */
+const NO_HOVER = (): void => undefined;
 /** The game: the real adapter is the spell caster, and the layout follows the real code. */
 export function Dungeon(props: DungeonProps) {
   const { adapter, initialLayout, loaded, mode, dispatchMode, onOpenLoad, onBackToSample } = props;
@@ -49,8 +49,6 @@ export function Dungeon(props: DungeonProps) {
   );
   const readTelemetry = useCallback(() => adapter.getTelemetry(), [adapter]);
   const onSceneError = useCallback(() => dispatchMode({ type: "boundary-error" }), [dispatchMode]);
-  const [hover, setHover] = useState<PickHit | null>(null);
-  const hovered = hover === null ? undefined : game.lookup.get(hover.entityId);
   const [flash, setFlash] = useState(false);
   // Remaining (not yet purified) tinted findings per category.
   const tally = useMemo(() => {
@@ -82,7 +80,7 @@ export function Dungeon(props: DungeonProps) {
           pending={state.pending}
           onTallyFlash={setFlash}
           onSelectEntity={game.select}
-          onHoverEntity={setHover}
+          onHoverEntity={NO_HOVER}
           onSceneReady={props.onSceneReady}
           onOpenLoad={onOpenLoad}
           onBackToSample={onBackToSample}
@@ -95,7 +93,6 @@ export function Dungeon(props: DungeonProps) {
           <LayoutNotices layout={layout} />
         </>
       )}
-      {is3d && hover !== null && hovered !== undefined && <MonsterTooltip hit={hover} target={hovered} />}
       {is3d && (
         <ErrorBoundary region="Panels" onBackToSample={onBackToSample}>
           <DungeonPanels game={game} inspector={inspector} telemetry={telemetry} readTelemetry={readTelemetry} />

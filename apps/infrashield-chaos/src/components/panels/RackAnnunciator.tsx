@@ -1,7 +1,8 @@
 import { useMemo, useSyncExternalStore } from "react";
 import type { CSSProperties } from "react";
 import type { CityNode, SREDashboardData } from "../../adapter.ts";
-import { Annunciator, litIdsFromCount, orderLamps } from "../../design/components/Annunciator.tsx";
+import { Annunciator, litIdsFromCount, orderLamps, type LampSpec } from "../../design/components/Annunciator.tsx";
+import { shortLampLabels } from "./displayNames.ts";
 import { revealOrder } from "../city/revealOrder.ts";
 import { getSceneSync, litLampIds, subscribeSceneSync } from "../city/sceneSync.ts";
 // --- Types ---
@@ -11,7 +12,7 @@ interface Props {
 }
 const HEADER: CSSProperties = { fontSize: 12, color: "var(--is-muted)", letterSpacing: "0.08em", marginBottom: 4 };
 const IDLE: CSSProperties = { fontSize: 12, color: "var(--is-muted)" };
-/** Four columns, three rows; the rest collapse into a "+N more" line. */
+/** Three columns, four rows; the rest collapse into a "+N more" line. */
 const MAX_LAMPS = 12;
 // --- Component ---
 /**
@@ -23,9 +24,13 @@ export function RackAnnunciator({ fault, nodes }: Props) {
   const lamps = useMemo(() => {
     const names = new Map(nodes.map((n) => [n.id, n.name]));
     const labelOf = (id: string): string => names.get(id) ?? id;
-    if (fault !== null) return orderLamps(fault.targetFunctionId, revealOrder(fault), labelOf);
+    const withShortLabels = (list: readonly LampSpec[]): readonly LampSpec[] => {
+      const shorts = shortLampLabels(list.slice(0, MAX_LAMPS).map((l) => l.label));
+      return list.map((l, i) => (i < shorts.length ? { ...l, short: shorts[i] } : l));
+    };
+    if (fault !== null) return withShortLabels(orderLamps(fault.targetFunctionId, revealOrder(fault), labelOf));
     // After a patch the fault is gone; the scene still animates the lamps going out.
-    return sync === null ? [] : orderLamps(sync.targetId, sync.order, labelOf);
+    return sync === null ? [] : withShortLabels(orderLamps(sync.targetId, sync.order, labelOf));
   }, [fault, nodes, sync?.targetId, sync?.order]);
   const litIds = useMemo(
     () => (sync === null ? litIdsFromCount(lamps, lamps.length) : litLampIds(sync)),

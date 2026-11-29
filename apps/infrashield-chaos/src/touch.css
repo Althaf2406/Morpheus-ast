@@ -32,6 +32,7 @@
   .chrome-compact {
     position: fixed; top: var(--chrome-top); right: var(--chrome-right); z-index: 30;
     display: flex; gap: var(--chrome-gap);
+    width: max-content; height: max-content; padding: 0; background: none; border: 0;
   }
   .chrome-compact > * {
     width: var(--chrome-size) !important; height: var(--chrome-size) !important; box-sizing: border-box;

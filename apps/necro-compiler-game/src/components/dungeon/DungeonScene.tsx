@@ -136,6 +136,7 @@ export function DungeonScene({
             rig={rig}
             batches={batches}
             rooms={layout.rooms}
+            positions={positions}
             pending={pending}
             colorsRef={colorsRef}
             reducedMotion={reducedMotion}

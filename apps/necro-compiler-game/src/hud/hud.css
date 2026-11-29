@@ -16,7 +16,6 @@
   backdrop-filter: blur(4px);
 }
 
-.hud-tooltip { position: fixed; padding: 8px 10px; font-size: 13px; pointer-events: none; max-width: 280px; }
 .hud-toast {
   top: 16px; left: 50%; transform: translateX(-50%);
   display: flex; gap: 12px; align-items: center;

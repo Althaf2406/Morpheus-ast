@@ -100,7 +100,7 @@ export function City({ adapter, initialLayout, onSceneReady }: Props) {
           <TourChrome tour={tour} small={small} muted={audio.muted} onToggleMute={audio.toggleMute} />
         </>
       )}
-      {message !== null && <div role="alert" className="action-error" style={ACTION_ERROR}>{message}</div>}
+      {message !== null && message.trim() !== "" && <div role="alert" className="action-error" style={ACTION_ERROR}>{message}</div>}
     </div>
   );
 }
