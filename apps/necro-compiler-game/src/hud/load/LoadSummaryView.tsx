@@ -26,7 +26,7 @@ export function LoadSummaryView({ outcome, onDone }: Props) {
           </ul>
         </>
       )}
-      <button type="button" className="hud-button hud-button--cast" onClick={onDone} autoFocus>
+      <button type="button" className="iw-btn-primary" onClick={onDone} autoFocus>
         Done
       </button>
     </div>

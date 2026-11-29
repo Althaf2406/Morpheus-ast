@@ -1,4 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { PendingSpell } from "../../spells/spellState.ts";
+import { CastVfxBridge } from "./CastVfxBridge.tsx";
+import type { RoomColors } from "./roomColors.ts";
 import type { DungeonLayout } from "../../adapter.ts";
 import type { EntityVisualState } from "../../entities/entityTransition.ts";
 import { AtmosphereLayer } from "./AtmosphereLayer.tsx";
@@ -21,24 +24,35 @@ interface Props {
   readonly onHoverEntity: (hit: PickHit | null) => void;
   /** Called once the renderer exists and the first frame can draw. */
   readonly onReady?: () => void;
+  readonly pending?: PendingSpell | null;
+  readonly onTallyFlash?: (active: boolean) => void;
 }
+const NO_FLASH = (): void => undefined;
 
 const NO_ENTITY_STATES: ReadonlyMap<string, EntityVisualState> = new Map();
 const NO_BATCHES: readonly MonsterBatch[] = [];
 
 export function DungeonScene({
   layout, entityStates = NO_ENTITY_STATES, selectedEntityId, onSelectEntity, onHoverEntity, onReady,
+  pending = null, onTallyFlash = NO_FLASH,
 }: Props) {
   const canvasRef    = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [rig, setRig]         = useState<DungeonRig | null>(null);
   const [batches, setBatches] = useState<readonly MonsterBatch[]>(NO_BATCHES);
   const positions             = useStableRoomPositions(layout.rooms, layout.corridors);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const handleHover = useCallback((hit: PickHit | null) => {
+    setHoveredId(hit === null ? null : hit.entityId);
+    onHoverEntity(hit);
+  }, [onHoverEntity]);
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const {
-    ticksRef, handleRoomTick, handleEntityTick, handleOverlayTick, handleAtmosphereTick,
+    handleRoomTick, handleEntityTick, handleOverlayTick, handleAtmosphereTick, handleVfxTick, runTicks,
   } = useTickRegistry();
+  const colorsRef = useRef<RoomColors | null>(null);
+  const handleColors = useCallback((colors: RoomColors | null) => { colorsRef.current = colors; }, []);
 
   // --- Renderer + scene setup (runs once) ---
   useEffect(() => {
@@ -51,7 +65,7 @@ export function DungeonScene({
       positions,
       reach: roomReach(layout.rooms),
       onFrame: (elapsed) => {
-        if (!reducedMotion) ticksRef.current.forEach((tick) => tick(elapsed));
+        if (!reducedMotion) runTicks(elapsed);
       },
     });
     setRig(created);
@@ -76,6 +90,9 @@ export function DungeonScene({
             rooms={layout.rooms}
             positions={positions}
             scene={rig.scene}
+            entityStates={entityStates}
+            selectedEntityId={selectedEntityId}
+            onColors={handleColors}
             onTickUpdate={handleRoomTick}
           />
           <AtmosphereLayer
@@ -95,7 +112,10 @@ export function DungeonScene({
             rooms={layout.rooms}
             positions={positions}
             scene={rig.scene}
+            rig={rig}
             entityStates={entityStates}
+            hoveredEntityId={hoveredId}
+            selectedEntityId={selectedEntityId}
             reducedMotion={reducedMotion}
             onBatches={setBatches}
             onTickUpdate={handleEntityTick}
@@ -108,9 +128,19 @@ export function DungeonScene({
             entityStates={entityStates}
             selectedEntityId={selectedEntityId}
             reducedMotion={reducedMotion}
-            onHover={onHoverEntity}
+            onHover={handleHover}
             onSelect={onSelectEntity}
             onTickUpdate={handleOverlayTick}
+          />
+          <CastVfxBridge
+            rig={rig}
+            batches={batches}
+            rooms={layout.rooms}
+            pending={pending}
+            colorsRef={colorsRef}
+            reducedMotion={reducedMotion}
+            onTallyFlash={onTallyFlash}
+            onTickUpdate={handleVfxTick}
           />
         </>
       )}

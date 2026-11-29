@@ -1,4 +1,5 @@
 import { Suspense, useMemo } from "react";
+import type { PendingSpell } from "../../spells/spellState.ts";
 import type { DungeonLayout, NecroCompilerAdapter } from "../../adapter.ts";
 import type { EntityVisualState } from "../../entities/entityTransition.ts";
 import { LazyScene } from "../../engine/LazyScene.tsx";
@@ -12,6 +13,8 @@ interface Props {
   readonly entityStates: ReadonlyMap<string, EntityVisualState>;
   readonly selectedEntityId: string | null;
   readonly loaded: boolean;
+  readonly pending: PendingSpell | null;
+  readonly onTallyFlash: (active: boolean) => void;
   readonly onSelectEntity: (entityId: string | null) => void;
   readonly onHoverEntity: (hit: PickHit | null) => void;
   /** Stable callback: the scene and the fallback emit scene-ready from effects keyed on it. */
@@ -37,6 +40,8 @@ export function SceneRegion(props: Props) {
           onSelectEntity={props.onSelectEntity}
           onHoverEntity={props.onHoverEntity}
           onReady={onSceneReady}
+          pending={props.pending}
+          onTallyFlash={props.onTallyFlash}
         />
       </Suspense>
     );

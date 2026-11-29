@@ -71,9 +71,8 @@ describe("FallbackView", () => {
 
   it("renders World_Links, CLI_Command with copy button and the load trigger", () => {
     show([]);
-    const text = container.textContent ?? "";
-    expect(text).toContain("Switch world");
-    expect(text).toContain("Hub");
+    const links = Array.from(container.querySelectorAll("a")).map((a) => a.getAttribute("aria-label"));
+    expect(links).toEqual(["Switch world", "Hub"]);
     expect(container.querySelector("code")?.textContent).toBe(CLI_COMMAND);
     const buttons = Array.from(container.querySelectorAll("button"));
     expect(buttons.some((b) => b.textContent === "Copy")).toBe(true);

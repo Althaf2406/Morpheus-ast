@@ -1,0 +1,17 @@
+/* Name_Labels: colors, sizes, and spacing come from the --iw-* tokens only. */
+.necro-name-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.necro-name-label {
+  padding: var(--iw-space-4) var(--iw-space-8);
+  background: color-mix(in srgb, var(--iw-void) 80%, transparent);
+  border: 1px solid var(--iw-iron-edge);
+  border-radius: var(--iw-radius-max);
+  color: var(--iw-bone);
+  white-space: nowrap;
+  pointer-events: none;
+}

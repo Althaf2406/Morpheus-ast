@@ -16,11 +16,10 @@
 .hud-sheet-panel > .hud-grimoire { display: block; }
 /* --- Touch targets: at least 44px on touch and small screens --- */
 @media (pointer: coarse), (max-width: 767px) {
-  button, select, [role="tab"], .tour-link, .tour-btn, .tour-replay {
+  button, select, [role="tab"], .tour-link, .tour-replay {
     min-height: 44px;
     min-width: 44px;
   }
-  .tour-link { display: inline-flex; align-items: center; }
 }
 /* --- Tour cards always fit the viewport --- */
 @media (max-width: 767px) {
@@ -34,20 +33,13 @@
 @media (max-width: 767px) {
   .tour-corner {
     left: auto !important; bottom: auto !important; top: var(--chrome-top) !important;
-    right: var(--chrome-right) !important; gap: var(--chrome-gap); padding: 0 !important;
-    background: none !important; border: none !important; border-radius: 0 !important;
+    right: var(--chrome-right) !important; gap: var(--chrome-gap);
   }
-  .tour-corner > * {
-    width: var(--chrome-size) !important; height: var(--chrome-size) !important; box-sizing: border-box;
-    display: inline-flex; align-items: center; justify-content: center; padding: 0;
-    background: color-mix(in srgb, var(--panel) 85%, transparent); border: 1px solid var(--gold);
-    border-radius: 50%;
-  }
-  .tour-corner .tour-link { font-size: 0; text-decoration: none; }
-  .tour-corner .tour-link--switch::before { content: "\21C4"; font-size: 18px; }
-  .tour-corner .tour-link--hub::before { content: "\2302"; font-size: 18px; }
-  .hud-heading { top: var(--heading-top) !important; left: 8px !important; max-width: calc(100vw - 16px) !important; }
-  .hud-repo-controls {
+  .tour-corner .iw-icon-btn { width: var(--chrome-size) !important; height: var(--chrome-size) !important; }
+  .tour-corner .iw-icon-btn[data-tooltip]::after { top: calc(100% + 8px); bottom: auto; left: auto; right: 0; }
+  /* The plaque starts under the chrome row, so the two never overlap. */
+  .iw-title-plaque { top: var(--heading-top) !important; left: 8px !important; max-width: calc(100vw - 16px) !important; }
+  .iw-repo-controls {
     top: auto !important; left: 8px !important; right: 8px; flex-direction: row !important; flex-wrap: wrap;
     bottom: calc(var(--sheet-h) + var(--load-gap)) !important;
   }

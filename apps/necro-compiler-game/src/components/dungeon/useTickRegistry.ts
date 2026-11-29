@@ -1,5 +1,6 @@
 import { useCallback, useRef, type MutableRefObject } from "react";
 
+const VFX_KEY = "dungeon-vfx";
 type Tick = (t: number) => void;
 type TickSetter = (tick: Tick | null) => void;
 
@@ -9,6 +10,9 @@ export interface TickRegistry {
   readonly handleEntityTick: TickSetter;
   readonly handleOverlayTick: TickSetter;
   readonly handleAtmosphereTick: TickSetter;
+  readonly handleVfxTick: TickSetter;
+  /** Runs every tick; the VFX tick goes last so its writes survive the entity driver's. */
+  readonly runTicks: Tick;
 }
 
 /** Per-frame tick registry: layers register a callback, the render loop runs them all. */
@@ -36,5 +40,13 @@ export function useTickRegistry(): TickRegistry {
     (tick: Tick | null) => registerTick("dungeon-atmosphere", tick),
     [registerTick]
   );
-  return { ticksRef, handleRoomTick, handleEntityTick, handleOverlayTick, handleAtmosphereTick };
+  const handleVfxTick = useCallback(
+    (tick: Tick | null) => registerTick(VFX_KEY, tick),
+    [registerTick]
+  );
+  const runTicks = useCallback((t: number) => {
+    ticksRef.current.forEach((tick, id) => { if (id !== VFX_KEY) tick(t); });
+    ticksRef.current.get(VFX_KEY)?.(t);
+  }, []);
+  return { ticksRef, handleRoomTick, handleEntityTick, handleOverlayTick, handleAtmosphereTick, handleVfxTick, runTicks };
 }

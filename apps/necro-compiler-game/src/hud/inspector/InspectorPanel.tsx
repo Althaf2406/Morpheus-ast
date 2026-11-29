@@ -25,11 +25,11 @@ export function InspectorPanel({ telemetry, onClose }: Props) {
     ["SHA-256 undo", shortHash(fingerprints.afterRollback)],
   ];
   return (
-    <section id="hud-inspector" className="hud-panel hud-inspector" role="region" aria-label="Live Engine Inspector">
+    <section id="hud-inspector" className="iw-panel hud-inspector" role="region" aria-label="Live Engine Inspector">
       <header className="hud-inspector__head">
-        <h2 className="hud-title">Live Engine Inspector</h2>
+        <h2 className="iw-title iw-size-18 hud-inspector__title">Live Engine Inspector</h2>
         {onClose !== undefined && (
-          <button type="button" className="hud-close" aria-label="Close inspector (I)" onClick={onClose}>
+          <button type="button" className="iw-icon-btn" aria-label="Close inspector (I)" onClick={onClose}>
             ×
           </button>
         )}

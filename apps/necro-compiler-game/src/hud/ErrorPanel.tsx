@@ -7,10 +7,10 @@ interface Props {
 
 export function ErrorPanel({ message, onRetry }: Props) {
   return (
-    <div className="hud-panel" role="alert">
+    <div className="iw-panel" role="alert">
       <p>The dungeon could not be summoned: {message}</p>
       <p>Run without a browser: <code>{CLI_COMMAND}</code></p>
-      <button type="button" onClick={onRetry}>
+      <button type="button" className="iw-btn-primary" onClick={onRetry}>
         Retry
       </button>
     </div>

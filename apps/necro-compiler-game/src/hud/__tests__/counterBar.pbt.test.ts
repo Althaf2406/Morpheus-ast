@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { initialSpellState, spellReducer, type SpellState } from "../../spells/spellState.ts";
-import { CounterBar } from "../CounterBar.tsx";
+import { TitlePlaque } from "../TitlePlaque.tsx";
 import { countMonsters } from "../counters.ts";
 
 // --- Generators ---
@@ -26,13 +26,13 @@ const undoOf = (state: SpellState): SpellState =>
   spellReducer(spellReducer(state, { type: "UNDO_START" }), { type: "UNDO_SUCCESS" });
 
 const textOf = (alive: number, total: number, purified: number): string =>
-  renderToStaticMarkup(createElement(CounterBar, { aliveCount: alive, totalCount: total, purifiedCount: purified }));
+  renderToStaticMarkup(createElement(TitlePlaque, { tally: { categories: [], purified }, remaining: alive, total }));
 
 /**
  * **Feature: necro-visual-polish, Property 20: Monster_Counter and Purified_Counter move together and sum correctly**
  * **Validates: Requirements 4.3, 4.4, 4.5, 4.6, 4.7**
  */
-describe("CounterBar counters (Property 20)", () => {
+describe("Title plaque counters (Property 20)", () => {
   it("keeps X + purified = Y, moves both in lockstep and renders the expected text", () => {
     fc.assert(
       fc.property(fc.integer({ min: 1, max: 30 }), fc.array(opArb, { maxLength: 40 }), (total, ops) => {
@@ -49,7 +49,7 @@ describe("CounterBar counters (Property 20)", () => {
           expect(after.totalCount).toBe(total);
           const html = textOf(after.aliveCount, after.totalCount, after.purifiedCount);
           expect(html).toContain(`Monsters ${after.aliveCount} / ${total}`);
-          expect(html).toContain(`Purified ${after.purifiedCount}`);
+          expect(html).toContain(`>${after.purifiedCount}</span>`);
           expect(html).not.toContain("Vulnerable");
           before = after;
         }

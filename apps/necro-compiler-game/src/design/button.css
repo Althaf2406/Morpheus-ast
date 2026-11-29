@@ -1,0 +1,146 @@
+/* Buttons and key chips. Colors, sizes, and spacing come from --iw-* tokens only. */
+
+.iw-btn,
+.iw-btn-primary,
+.iw-btn-secondary {
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--iw-space-8) var(--iw-space-16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--iw-space-8);
+  font-family: var(--iw-font-title);
+  font-size: var(--iw-size-14);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--iw-bone);
+  border: 1px solid var(--iw-iron-edge);
+  border-radius: var(--iw-radius-max);
+  cursor: pointer;
+}
+
+.iw-btn-primary {
+  color: var(--iw-void);
+  border-color: var(--iw-ember-glow);
+  background: linear-gradient(to bottom, var(--iw-ember-glow), var(--iw-ember));
+}
+
+.iw-btn-primary:not(:disabled) {
+  animation: iw-pulse 1.8s ease-in-out infinite;
+}
+
+.iw-btn-secondary {
+  background: var(--iw-iron);
+}
+
+.iw-btn-primary:disabled,
+.iw-btn-secondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.iw-btn:focus-visible,
+.iw-btn-primary:focus-visible,
+.iw-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--iw-ember-glow);
+}
+
+/* Engraved keyboard hint */
+.iw-chip {
+  display: inline-block;
+  padding: var(--iw-space-4) var(--iw-space-8);
+  font-family: var(--iw-mono);
+  font-size: var(--iw-size-12);
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--iw-parchment);
+  background: var(--iw-void);
+  border: 1px solid var(--iw-iron-edge);
+  border-radius: var(--iw-radius-max);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--iw-void) 90%, transparent);
+}
+
+/* Engraved iron icon button (chrome row). Tooltip text comes from data-tooltip. */
+.iw-icon-btn {
+  position: relative;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--iw-font-title);
+  font-size: var(--iw-size-18);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--iw-parchment);
+  background: linear-gradient(to bottom, var(--iw-iron), var(--iw-crypt));
+  border: 1px solid var(--iw-iron-edge);
+  border-radius: var(--iw-radius-max);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--iw-bone) 14%, transparent),
+    inset 0 -2px 3px color-mix(in srgb, var(--iw-void) 80%, transparent);
+  cursor: pointer;
+}
+.iw-icon-btn svg {
+  width: var(--iw-space-24);
+  height: var(--iw-space-24);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.iw-icon-btn:hover {
+  color: var(--iw-ember-glow);
+  border-color: var(--iw-ember);
+}
+.iw-icon-btn[aria-pressed="true"] {
+  color: var(--iw-ember);
+  background: var(--iw-crypt);
+}
+.iw-icon-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--iw-ember-glow);
+}
+.iw-icon-btn[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + var(--iw-space-8));
+  padding: var(--iw-space-4) var(--iw-space-8);
+  font-family: var(--iw-font-body);
+  font-size: var(--iw-size-14);
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--iw-bone);
+  background: var(--iw-void);
+  border: 1px solid var(--iw-iron-edge);
+  border-radius: var(--iw-radius-max);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.iw-icon-btn[data-tooltip]:hover::after,
+.iw-icon-btn[data-tooltip]:focus-visible::after {
+  opacity: 1;
+}
+@keyframes iw-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--iw-ember) 0%, transparent); }
+  50% { box-shadow: 0 0 var(--iw-space-12) color-mix(in srgb, var(--iw-ember) 70%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iw-btn-primary,
+  .iw-btn-primary:not(:disabled) {
+    animation: none;
+  }
+  .iw-icon-btn[data-tooltip]::after {
+    transition: none;
+  }
+}

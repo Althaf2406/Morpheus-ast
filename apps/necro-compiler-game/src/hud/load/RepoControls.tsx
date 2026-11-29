@@ -9,12 +9,12 @@ interface Props {
 /** Top bar next to the title: open the load dialog, and leave a loaded repository. */
 export function RepoControls({ loaded, onOpenLoad, onBackToSample, inline = false }: Props) {
   return (
-    <div className={inline ? "fb-repo" : "hud-panel hud-repo-controls"} data-tour="load-controls">
-      <button type="button" className="hud-button hud-button--cast" onClick={onOpenLoad}>
+    <div className={inline ? "fb-repo" : "iw-panel iw-repo-controls"} data-tour="load-controls">
+      <button type="button" className="iw-btn-primary" onClick={onOpenLoad}>
         Load your code
       </button>
       {loaded && (
-        <button type="button" className="hud-button hud-button--undo" onClick={onBackToSample}>
+        <button type="button" className="iw-btn-secondary" onClick={onBackToSample}>
           Back to sample repository
         </button>
       )}

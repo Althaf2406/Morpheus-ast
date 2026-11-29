@@ -1,22 +1,28 @@
 import { useCallback, useMemo, useState } from "react";
+import type { FindingCategoryTag } from "./components/dungeon/roomTint.ts";
 import type { DungeonLayout, NecroCompilerAdapter } from "./adapter.ts";
 import type { PickHit } from "./components/dungeon/monsterPicker.ts";
 import { SceneRegion } from "./components/dungeon/SceneRegion.tsx";
 import { DungeonPanels } from "./components/panels/DungeonPanels.tsx";
 import type { SceneMode, SceneModeEvent } from "./engine/sceneMode.ts";
 import { useLayoutRefresh } from "./engine/useLayoutRefresh.ts";
-import { CounterBar } from "./hud/CounterBar.tsx";
-import { countMonsters, totalMonsters } from "./hud/counters.ts";
 import { ErrorBoundary } from "./hud/ErrorBoundary.tsx";
 import { ErrorToast } from "./hud/ErrorToast.tsx";
-import { HudTitle } from "./hud/HudTitle.tsx";
 import { useInspectorOpen } from "./hud/inspector/useInspectorOpen.ts";
 import { LayoutNotices } from "./hud/load/LayoutNotices.tsx";
 import { RepoControls } from "./hud/load/RepoControls.tsx";
 import { MonsterTooltip } from "./hud/MonsterTooltip.tsx";
-import { paletteStyle } from "./hud/palette.ts";
+import "./design/typography.css";
+import "./design/panel.css";
+import "./design/button.css";
+import { tokensStyle } from "./design/tokens.ts";
+import { countMonsters, totalMonsters } from "./hud/counters.ts";
+import { tallyModel } from "./hud/tallyCounters.ts";
+import { TitlePlaque } from "./hud/TitlePlaque.tsx";
+import { isVictory } from "./hud/victory.ts";
+import { VictoryPlaque } from "./hud/VictoryPlaque.tsx";
+import { Vignette } from "./hud/Vignette.tsx";
 import { useSpellGame } from "./spells/useSpellGame.ts";
-const GOAL_LINE = "Exorcise code smells. Every spell edits real code.";
 export interface DungeonProps {
   readonly adapter: NecroCompilerAdapter;
   readonly initialLayout: DungeonLayout;
@@ -45,11 +51,26 @@ export function Dungeon(props: DungeonProps) {
   const onSceneError = useCallback(() => dispatchMode({ type: "boundary-error" }), [dispatchMode]);
   const [hover, setHover] = useState<PickHit | null>(null);
   const hovered = hover === null ? undefined : game.lookup.get(hover.entityId);
-  const totalCount = useMemo(() => totalMonsters(initialLayout), [initialLayout]);
-  const counts = countMonsters(totalCount, state.states);
+  const [flash, setFlash] = useState(false);
+  // Remaining (not yet purified) tinted findings per category.
+  const tally = useMemo(() => {
+    const findings: { category: FindingCategoryTag }[] = [];
+    for (const room of layout.rooms) {
+      for (const e of room.entities) {
+        if (e.categoryTag != null && state.states.get(e.entityId) !== "PURIFIED") findings.push({ category: e.categoryTag });
+      }
+    }
+    return tallyModel(findings, state.states);
+  }, [layout, state.states]);
+  const counts = useMemo(() => countMonsters(totalMonsters(layout), state.states), [layout, state.states]);
+  const castableIds = useMemo(() => {
+    const ids = new Set<string>();
+    for (const [id, target] of game.lookup) if (target.entity.suggestedSpell !== null) ids.add(id);
+    return ids;
+  }, [game.lookup]);
   const is3d = mode === "scene-3d";
   return (
-    <div className="game-root" style={paletteStyle}>
+    <div className="game-root" style={tokensStyle}>
       <ErrorBoundary key={mode} region="Dungeon view" onSceneError={onSceneError} onBackToSample={onBackToSample}>
         <SceneRegion
           mode={mode}
@@ -58,6 +79,8 @@ export function Dungeon(props: DungeonProps) {
           entityStates={state.states}
           selectedEntityId={state.selectedId}
           loaded={loaded}
+          pending={state.pending}
+          onTallyFlash={setFlash}
           onSelectEntity={game.select}
           onHoverEntity={setHover}
           onSceneReady={props.onSceneReady}
@@ -67,9 +90,7 @@ export function Dungeon(props: DungeonProps) {
       </ErrorBoundary>
       {is3d && (
         <>
-          <HudTitle goalLine={GOAL_LINE}>
-            <CounterBar {...counts} />
-          </HudTitle>
+          <TitlePlaque tally={tally} remaining={counts.aliveCount} total={counts.totalCount} flash={flash} />
           <RepoControls loaded={loaded} onOpenLoad={onOpenLoad} onBackToSample={onBackToSample} />
           <LayoutNotices layout={layout} />
         </>
@@ -80,6 +101,8 @@ export function Dungeon(props: DungeonProps) {
           <DungeonPanels game={game} inspector={inspector} telemetry={telemetry} readTelemetry={readTelemetry} />
         </ErrorBoundary>
       )}
+      {is3d && <VictoryPlaque visible={isVictory(castableIds, state.states)} />}
+      {is3d && <Vignette />}
       <ErrorToast message={state.error} onDismiss={game.dismissError} />
     </div>
   );

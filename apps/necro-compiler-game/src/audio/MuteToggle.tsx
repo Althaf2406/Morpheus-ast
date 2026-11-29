@@ -1,18 +1,20 @@
 import "../tour/tour.css";
+import { SoundOffIcon, SoundOnIcon } from "../tour/icons";
 import { useMuteControls } from "./useAudioEngine";
 
-/** Mute button styled like the tour "?" button (shares its `tour-replay` class). */
+/** Mute button: an engraved iron icon button, like the tour "?" button. */
 export function MuteToggle() {
   const { muted, toggleMute } = useMuteControls();
   return (
     <button
       type="button"
-      className="tour-replay"
+      className="iw-icon-btn tour-replay"
       aria-pressed={muted}
       aria-label={muted ? "Unmute sound" : "Mute sound"}
+      data-tooltip={muted ? "Unmute sound" : "Mute sound"}
       onClick={toggleMute}
     >
-      {muted ? "🔇" : "🔈"}
+      {muted ? <SoundOffIcon /> : <SoundOnIcon />}
     </button>
   );
 }

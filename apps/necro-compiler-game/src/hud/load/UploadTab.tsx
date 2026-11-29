@@ -40,7 +40,7 @@ export function UploadTab({ busy, onSubmit }: Props) {
       <p className="hud-empty" aria-live="polite">
         {files.length === 0 ? "No files chosen." : `${files.length} file(s) ready to summon.`}
       </p>
-      <button type="submit" className="hud-button hud-button--cast" disabled={busy || files.length === 0}>
+      <button type="submit" className="iw-btn-primary" disabled={busy || files.length === 0}>
         Summon dungeon
       </button>
     </form>

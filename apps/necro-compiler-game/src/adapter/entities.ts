@@ -13,6 +13,7 @@ import type {
 } from "../../../../packages/morpheus-ast-core/src/contracts.js";
 import { planSpell } from "./spellPlanning.js";
 import type { EntityType, DungeonEntity } from "./types.js";
+import type { FindingCategoryTag } from "../components/dungeon/roomTint.js";
 
 export function buildEntities(
   engine: MorpheusASTEngine,
@@ -36,6 +37,7 @@ export function buildEntities(
       title: finding.title,
       description: finding.description,
       suggestedSpell: planSpell(engine, analyzedSources, finding),
+      categoryTag: findingCategoryTag(finding.category),
     });
   }
 
@@ -65,6 +67,7 @@ export function buildEntities(
       title,
       description,
       suggestedSpell: planSpell(engine, analyzedSources, synthetic),
+      categoryTag: "unused-var",
     });
   }
 
@@ -88,6 +91,15 @@ function unusedVariableName(
   return null;
 }
 
+/** Room_Tint category tag for a finding category; null for categories without a tint. */
+export function findingCategoryTag(category: FindingCategory): FindingCategoryTag | null {
+  if (category === "UNCAUGHT_EXCEPTION") return "uncaught";
+  if (category === "UNUSED_VARIABLE") return "unused-var";
+  if (category === "LOOSE_EQUALITY") return "loose-eq";
+  if (category === "EMPTY_CATCH") return "empty-catch";
+  if (category === "VAR_DECLARATION") return "var";
+  return null;
+}
 function findingToEntityType(severity: FindingSeverity, category: FindingCategory): EntityType {
   if (category === "UNUSED_VARIABLE") return "ZOMBIE_VARIABLE";
   if (category === "LOOSE_EQUALITY") return "MIMIC";

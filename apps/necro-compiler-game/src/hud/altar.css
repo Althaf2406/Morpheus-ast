@@ -1,0 +1,39 @@
+/* Altar layout: bottom-center. Colors, sizes, and spacing come from --iw-* tokens only. */
+.iw-altar {
+  position: absolute;
+  bottom: var(--iw-space-16);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--iw-space-24);
+  align-items: stretch;
+  width: min(880px, calc(100vw - var(--iw-space-32)));
+}
+.iw-altar > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.iw-altar__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iw-space-8);
+  justify-content: center;
+  min-width: 230px;
+}
+.iw-altar__actions button {
+  justify-content: space-between;
+}
+/* Inside the Bottom_Sheet the Altar flows instead of floating */
+.hud-sheet-panel > .iw-altar {
+  position: static;
+  transform: none;
+  width: auto;
+}
+@media (max-width: 640px) {
+  .iw-altar {
+    flex-direction: column;
+  }
+  .iw-altar__actions {
+    min-width: 0;
+  }
+}

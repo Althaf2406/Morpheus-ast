@@ -7,7 +7,7 @@ import { TOUR_STEPS } from "./tourSteps";
 import { useTargetRect } from "./useTargetRect";
 import type { TargetRect } from "./useTargetRect";
 import { placeCard } from "./placement";
-import { paletteStyle } from "../hud/palette";
+import { tokensStyle } from "../design/tokens";
 
 interface Props {
   readonly state: TourState;
@@ -46,9 +46,9 @@ export function TourOverlay({ state, onNext, onBack, onSkip }: Props) {
     { width: window.innerWidth, height: window.innerHeight },
     { width: CARD_WIDTH, height: cardHeight },
   );
-  const cardClass = placement.centered ? "tour-card tour-card--centered" : "tour-card";
+  const cardClass = placement.centered ? "iw-panel tour-card tour-card--centered" : "iw-panel tour-card";
   return createPortal(
-    <div className="tour-overlay" style={paletteStyle}>
+    <div className="tour-overlay" style={tokensStyle}>
       {rect !== null && !placement.centered && <div className="tour-spotlight" data-testid="tour-spotlight" style={spotlightStyle(rect)} />}
       {placement.centered && <div className="tour-dim" data-testid="tour-dim" />}
       <div
@@ -62,10 +62,10 @@ export function TourOverlay({ state, onNext, onBack, onSkip }: Props) {
         <h2 id={titleId} className="tour-card__title">{step.title}</h2>
         <p className="tour-card__text">{step.text}</p>
         <div className="tour-card__actions">
-          <button type="button" className="tour-btn tour-btn--ghost" onClick={onSkip}>Skip</button>
+          <button type="button" className="iw-btn-secondary" onClick={onSkip}>Skip</button>
           <span className="tour-card__spacer" />
-          <button type="button" className="tour-btn" onClick={onBack} disabled={state.step === 1}>Back</button>
-          <button type="button" className="tour-btn tour-btn--primary" onClick={onNext} ref={nextRef}>
+          <button type="button" className="iw-btn-secondary" onClick={onBack} disabled={state.step === 1}>Back</button>
+          <button type="button" className="iw-btn-primary" onClick={onNext} ref={nextRef}>
             {isLast ? "Done" : "Next"}
           </button>
         </div>

@@ -1,10 +1,11 @@
 import { useEffect } from "react";
 import * as THREE from "three";
+import { CORRIDOR_COLORS } from "../../design/tokens.ts";
 import type { DungeonCorridor, DungeonRoom } from "../../adapter.ts";
 
 // --- Color constants ---
-const COLOR_NORMAL: THREE.Color = new THREE.Color("#4a3728");
-const COLOR_CURSE:  THREE.Color = new THREE.Color("#9b2cad");
+const COLOR_NORMAL: THREE.Color = new THREE.Color(CORRIDOR_COLORS.normal);
+const COLOR_CURSE:  THREE.Color = new THREE.Color(CORRIDOR_COLORS.curse);
 
 // --- Props ---
 interface Props {

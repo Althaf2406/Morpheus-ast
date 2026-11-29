@@ -38,11 +38,14 @@ export function scaleFor(wallHeight: number): ScaleResult {
   };
 }
 
+/** Monsters render at 1.6 times the radius of the prior formula (necro-visual-world 8.1). */
+export const MONSTER_RADIUS_FACTOR = 1.6;
+
 /** Severity modulates size inside the Scale_Function envelope. */
 export function monsterRadius(wallHeight: number, isBoss: boolean, severityScale: number): number {
   const scale = scaleFor(wallHeight);
   const height = isBoss ? scale.bossMonsterHeight : scale.regularMonsterHeight;
-  return (height / 2) * severityScale;
+  return (height / 2) * severityScale * MONSTER_RADIUS_FACTOR;
 }
 
 // --- Boss rule ---

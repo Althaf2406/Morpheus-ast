@@ -43,7 +43,7 @@ export function Game({ adapter, initialLayout, onSceneReady }: Props) {
       {formatError !== null && (
         <div className="hud-panel hud-toast" role="alert">
           <span>{formatError}</span>
-          <button type="button" className="hud-close" aria-label="Dismiss error" onClick={() => setFormatError(null)}>
+          <button type="button" className="iw-icon-btn" aria-label="Dismiss error" onClick={() => setFormatError(null)}>
             ×
           </button>
         </div>

@@ -1,0 +1,48 @@
+/* Panel: forged iron surface. Noise and rivets are CSS gradients only (no images). */
+
+.iw-panel {
+  --iw-rivet: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--iw-bone) 35%, transparent) 0 1px,
+    var(--iw-iron-edge) 1px 2px,
+    transparent 2px
+  );
+  --iw-noise: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--iw-bone) 5%, transparent) 0 1px,
+    transparent 1px
+  );
+  box-sizing: border-box;
+  padding: var(--iw-space-16);
+  color: var(--iw-bone);
+  border: 1px solid var(--iw-iron-edge);
+  border-radius: var(--iw-radius-max);
+  background-color: var(--iw-crypt);
+  background-image:
+    var(--iw-rivet), var(--iw-rivet), var(--iw-rivet), var(--iw-rivet),
+    var(--iw-noise),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--iw-iron) 40%, var(--iw-crypt)),
+      var(--iw-crypt)
+    );
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+  background-size: 6px 6px, 6px 6px, 6px 6px, 6px 6px, 3px 3px, 100% 100%;
+  background-position:
+    var(--iw-space-4) var(--iw-space-4),
+    calc(100% - var(--iw-space-4)) var(--iw-space-4),
+    var(--iw-space-4) calc(100% - var(--iw-space-4)),
+    calc(100% - var(--iw-space-4)) calc(100% - var(--iw-space-4)),
+    0 0,
+    0 0;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--iw-bone) 18%, transparent),
+    0 var(--iw-space-4) var(--iw-space-12) color-mix(in srgb, var(--iw-void) 70%, transparent);
+}
+
+.iw-panel--active {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--iw-bone) 18%, transparent),
+    inset 0 0 var(--iw-space-12) color-mix(in srgb, var(--iw-ember-glow) 35%, transparent),
+    0 var(--iw-space-4) var(--iw-space-12) color-mix(in srgb, var(--iw-void) 70%, transparent);
+}

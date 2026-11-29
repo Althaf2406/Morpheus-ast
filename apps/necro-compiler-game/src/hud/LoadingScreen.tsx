@@ -1,4 +1,4 @@
-import { paletteStyle } from "./palette.ts";
+import { PALETTE, tokensStyle } from "../design/tokens.ts";
 import { MILESTONE_ORDER, type TrackerState } from "./milestoneTracker.ts";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -18,12 +18,12 @@ export function LoadingScreen({ state = INITIAL }: { readonly state?: TrackerSta
   const reached = state.kind === "progress" || state.kind === "stalled" ? state.reached : 0;
   const pending = state.kind === "progress" ? state.next : state.kind === "stalled" ? state.stalledOn : null;
   return (
-    <div className="hud-loading" style={{ ...paletteStyle, flexDirection: "column", gap: 12 }} role="status" aria-live="polite">
+    <div className="hud-loading" style={{ ...tokensStyle, flexDirection: "column", gap: 12 }} role="status" aria-live="polite">
       <p className={textClass}>Summoning the dungeon...</p>
       {pending !== null && (
         <>
-          <div style={{ width: 220, height: 4, background: "#2a2228" }} role="progressbar" aria-valuemin={0} aria-valuemax={MILESTONE_ORDER.length} aria-valuenow={reached}>
-            <div style={{ width: `${(reached / MILESTONE_ORDER.length) * 100}%`, height: "100%", background: "#f2c14e" }} />
+          <div style={{ width: 220, height: 4, background: PALETTE.iron }} role="progressbar" aria-valuemin={0} aria-valuemax={MILESTONE_ORDER.length} aria-valuenow={reached}>
+            <div style={{ width: `${(reached / MILESTONE_ORDER.length) * 100}%`, height: "100%", background: PALETTE.emberGlow }} />
           </div>
           <p className="hud-hint">{STAGE_TEXT[pending]}</p>
         </>
@@ -31,7 +31,7 @@ export function LoadingScreen({ state = INITIAL }: { readonly state?: TrackerSta
       {state.kind === "stalled" && (
         <>
           <p className="hud-hint">Stalled at: {STAGE_TEXT[state.stalledOn]}</p>
-          <button type="button" className="hud-button" onClick={() => window.location.reload()}>Reload</button>
+          <button type="button" className="iw-btn-primary" onClick={() => window.location.reload()}>Reload</button>
         </>
       )}
       {state.kind === "failed" && (

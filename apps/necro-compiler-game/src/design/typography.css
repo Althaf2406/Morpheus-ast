@@ -1,0 +1,33 @@
+/* Typography: fonts, sizes, and colors come from the --iw-* tokens only. */
+
+.iw-root,
+.iw-body {
+  font-family: var(--iw-font-body);
+  font-size: var(--iw-size-15);
+  line-height: 1.5;
+  color: var(--iw-bone);
+}
+
+.iw-title {
+  font-family: var(--iw-font-title);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--iw-bone);
+}
+
+.iw-text-secondary {
+  color: var(--iw-parchment);
+}
+
+.iw-code,
+.iw-kbd {
+  font-family: var(--iw-mono);
+}
+
+/* Type scale helpers: the only font sizes the design system allows. */
+.iw-size-12 { font-size: var(--iw-size-12); }
+.iw-size-14 { font-size: var(--iw-size-14); }
+.iw-size-15 { font-size: var(--iw-size-15); }
+.iw-size-18 { font-size: var(--iw-size-18); }
+.iw-size-24 { font-size: var(--iw-size-24); }
+.iw-size-32 { font-size: var(--iw-size-32); }

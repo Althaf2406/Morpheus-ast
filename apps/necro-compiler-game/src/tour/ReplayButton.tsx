@@ -7,7 +7,13 @@ interface Props {
 /** "?" button that restarts the tour. */
 export function ReplayButton({ onClick }: Props) {
   return (
-    <button type="button" className="tour-replay" aria-label="Replay tour" onClick={onClick}>
+    <button
+      type="button"
+      className="iw-icon-btn tour-replay"
+      aria-label="Replay tour"
+      data-tooltip="Replay tour"
+      onClick={onClick}
+    >
       ?
     </button>
   );

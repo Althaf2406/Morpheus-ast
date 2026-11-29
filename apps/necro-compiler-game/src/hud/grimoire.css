@@ -1,0 +1,91 @@
+/* Grimoire: top-right iron panel. Colors, sizes, and spacing come from --iw-* tokens only. */
+
+.iw-grimoire {
+  position: absolute;
+  top: var(--iw-space-16);
+  right: var(--iw-space-16);
+  width: 260px;
+}
+
+/* Inside the Bottom_Sheet the panel flows with the sheet instead of floating. */
+.hud-sheet-panel > .iw-grimoire {
+  position: static;
+  width: auto;
+}
+
+.iw-grimoire__title {
+  margin: 0;
+  font-size: var(--iw-size-18);
+}
+
+.iw-grimoire__empty {
+  margin: var(--iw-space-8) 0 0;
+  font-size: var(--iw-size-14);
+  color: var(--iw-parchment);
+}
+
+.iw-grimoire__list {
+  list-style: none;
+  margin: var(--iw-space-8) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--iw-space-8);
+}
+
+.iw-grimoire__entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iw-space-4);
+  padding-bottom: var(--iw-space-8);
+  border-bottom: 1px solid var(--iw-iron-edge);
+  font-size: var(--iw-size-14);
+}
+
+.iw-grimoire__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--iw-space-8);
+}
+.iw-grimoire__name {
+  font-family: var(--iw-font-title);
+  font-size: var(--iw-size-15);
+  font-weight: 600;
+  color: var(--iw-bone);
+}
+.iw-grimoire__head time {
+  flex-shrink: 0;
+  margin-left: auto;
+  text-align: right;
+  font-family: var(--iw-mono);
+}
+
+.iw-grimoire__path {
+  font-family: var(--iw-mono);
+  font-size: var(--iw-size-12);
+  color: var(--iw-spectral);
+  overflow-wrap: anywhere;
+}
+
+.iw-grimoire__meta {
+  font-size: var(--iw-size-12);
+  color: var(--iw-parchment);
+}
+
+/* Undone entries stay listed: struck through and marked. */
+.iw-grimoire__entry--undone .iw-grimoire__name,
+.iw-grimoire__entry--undone .iw-grimoire__path {
+  text-decoration: line-through;
+  color: var(--iw-parchment);
+}
+
+.iw-grimoire__mark {
+  margin-left: var(--iw-space-8);
+  padding: 0 var(--iw-space-4);
+  border: 1px solid var(--iw-ember-glow);
+  border-radius: var(--iw-radius-max);
+  color: var(--iw-ember-glow);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}

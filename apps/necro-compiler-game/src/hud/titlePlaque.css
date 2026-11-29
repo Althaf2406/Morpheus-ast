@@ -1,0 +1,54 @@
+/* Title_Plaque: top-left placement. Colors, sizes, and spacing come from --iw-* tokens only. */
+/* Bottom edge of the tallest plaque (top 16 + 184). Panels docked beneath it start below this line. */
+:root {
+  --plaque-bottom: 200px;
+}
+.iw-title-plaque {
+  max-height: calc(var(--plaque-bottom) - var(--iw-space-16));
+  overflow-y: auto;
+  position: absolute;
+  top: var(--iw-space-16);
+  left: var(--iw-space-16);
+  max-width: 320px;
+  z-index: 10;
+}
+.iw-title-plaque__title {
+  margin: 0;
+}
+.iw-title-plaque__progress {
+  margin-top: var(--iw-space-8);
+}
+.iw-title-plaque__headline {
+  margin: 0;
+  line-height: 1.2;
+  color: var(--iw-bone);
+}
+.iw-title-plaque__purified {
+  margin: var(--iw-space-4) 0 0;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: var(--iw-ectoplasm);
+}
+/* Per-type chips: tinted with that type's room tint; bone text keeps AA contrast on the dark mix. */
+.iw-title-plaque__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--iw-space-4);
+  margin: var(--iw-space-12) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.iw-tally-chip {
+  padding: var(--iw-space-4) var(--iw-space-8);
+  color: var(--iw-bone);
+  background: color-mix(in srgb, var(--iw-chip-tint) 28%, var(--iw-crypt));
+  border: 1px solid var(--iw-chip-tint);
+  border-radius: var(--iw-radius-max);
+}
+.iw-tally-chip strong {
+  font-weight: 600;
+}
+/* Cast_VFX tally flash: lit only while the effect plays, so Reduced_Motion (no VFX ticks) never shows it. */
+.iw-title-plaque--flash {
+  box-shadow: 0 0 var(--iw-space-16) var(--iw-ember-glow);
+}

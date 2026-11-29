@@ -1,7 +1,7 @@
 import "./fallback.css";
 import { useEffect } from "react";
 import type { SecurityScanResult } from "../../../../../packages/morpheus-ast-core/src/contracts.js";
-import { paletteStyle } from "../../hud/palette.ts";
+import { tokensStyle } from "../../design/tokens.ts";
 import { RepoControls } from "../../hud/load/RepoControls.tsx";
 import { HubLink } from "../../tour/HubLink.tsx";
 import { SwitchWorldLink } from "../../tour/SwitchWorldLink.tsx";
@@ -28,15 +28,15 @@ export function FallbackView(props: Props) {
   const groups = groupBySeverity(renderFindingRows(findings));
   const copy = (): void => { void navigator.clipboard.writeText(CLI_FULL_COMMAND); };
   return (
-    <main aria-label="2D findings view" className="fb-root" style={paletteStyle}>
-      <section className="fb-card">
+    <main aria-label="2D findings view" className="fb-root" style={tokensStyle}>
+      <section className="iw-panel fb-card">
         <h1 className="fb-title">The crypt cannot be rendered on this device</h1>
         {unrestorable && (
           <div role="alert" className="fb-banner">The 3D view could not be restored. Reload to try again.</div>
         )}
         <p>This browser cannot draw the 3D dungeon, so what the compiler found is listed here instead.</p>
         <div className="fb-actions">
-          <button type="button" className="hud-button hud-button--cast" onClick={onReload}>Reload</button>
+          <button type="button" className="iw-btn-primary" onClick={onReload}>Reload</button>
           <nav aria-label="World navigation">
             <SwitchWorldLink />
             <HubLink />
@@ -59,7 +59,7 @@ export function FallbackView(props: Props) {
         </div>
         <p>
           Run it locally: <code className="fb-code">{CLI_COMMAND}</code>{" "}
-          <button type="button" className="hud-button" onClick={copy}>Copy</button>
+          <button type="button" className="iw-btn-secondary" onClick={copy}>Copy</button>
         </p>
         <RepoControls inline loaded={loaded} onOpenLoad={onOpenLoad} onBackToSample={onBackToSample} />
       </section>

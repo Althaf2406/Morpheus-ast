@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
+import { PALETTE } from "../../design/tokens.ts";
 import { PEEK_STATE, nextSheetState } from "./bottomSheetState.ts";
 import type { SheetState } from "./bottomSheetState.ts";
 
@@ -16,13 +17,13 @@ interface Props {
 // --- Styles ---
 const SHEET: CSSProperties = {
   position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 20,
-  display: "flex", flexDirection: "column", background: "#0b0f14",
-  borderTop: "1px solid #2a3542", fontFamily: "monospace",
+  display: "flex", flexDirection: "column", background: PALETTE.crypt,
+  borderTop: `1px solid ${PALETTE.ironEdge}`, fontFamily: "monospace",
 };
 const PEEK_BAR: CSSProperties = { display: "flex" };
 const TAB: CSSProperties = {
-  flex: 1, minHeight: 44, background: "transparent", color: "#cfd8e3",
-  border: "none", borderRight: "1px solid #2a3542", font: "inherit", cursor: "pointer",
+  flex: 1, minHeight: 44, background: "transparent", color: PALETTE.bone,
+  border: "none", borderRight: `1px solid ${PALETTE.ironEdge}`, font: "inherit", cursor: "pointer",
 };
 const CONTENT: CSSProperties = { height: "50vh", overflowY: "auto", padding: 8 };
 

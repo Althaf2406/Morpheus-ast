@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { EntityType } from "../../adapter.ts";
 import type { PlacedEntity } from "../../entities/entityPlacement.ts";
+import { bobAmplitude } from "../../entities/bob.ts";
 import { MONSTER_CONFIG, meshFill } from "../../entities/monsterConfig.ts";
 import { FRAGMENT_SOURCE, VERTEX_SOURCE } from "../../shaders/index.ts";
 
@@ -19,7 +20,7 @@ const UP = new THREE.Vector3(0, 1, 0);
 
 // --- Material: one ShaderMaterial per entity type ---
 
-function createMonsterMaterial(type: EntityType): THREE.ShaderMaterial {
+function createMonsterMaterial(type: EntityType, reducedMotion: boolean): THREE.ShaderMaterial {
   const config = MONSTER_CONFIG[type];
   return new THREE.ShaderMaterial({
     vertexShader: VERTEX_SOURCE,
@@ -31,7 +32,7 @@ function createMonsterMaterial(type: EntityType): THREE.ShaderMaterial {
         uColor: { value: new THREE.Color(config.color) },
         uIntensity: { value: config.intensity },
         uDisplace: { value: config.displace },
-        uBobAmp: { value: config.bobAmp },
+        uBobAmp: { value: bobAmplitude(config.bobAmp, reducedMotion) },
         uBobSpeed: { value: config.bobSpeed },
         uFlicker: { value: config.flicker },
       },
@@ -44,11 +45,11 @@ function createMonsterMaterial(type: EntityType): THREE.ShaderMaterial {
 
 // --- Batch: geometry + instanced attributes ---
 
-function createBatch(type: EntityType, entities: readonly PlacedEntity[]): MonsterBatch {
+function createBatch(type: EntityType, entities: readonly PlacedEntity[], reducedMotion: boolean): MonsterBatch {
   const config = MONSTER_CONFIG[type];
   const fill = meshFill(config);
   const geometry = new THREE.IcosahedronGeometry(1, config.detail);
-  const material = createMonsterMaterial(type);
+  const material = createMonsterMaterial(type, reducedMotion);
   const mesh = new THREE.InstancedMesh(geometry, material, entities.length);
   // Vertices move in the shader, so the CPU bounding sphere would be wrong.
   mesh.frustumCulled = false;
@@ -90,10 +91,10 @@ function createBatch(type: EntityType, entities: readonly PlacedEntity[]): Monst
   };
 }
 
-export function buildMonsterBatches(placed: readonly PlacedEntity[]): MonsterBatch[] {
+export function buildMonsterBatches(placed: readonly PlacedEntity[], reducedMotion = false): MonsterBatch[] {
   const byType = new Map<EntityType, PlacedEntity[]>();
   for (const entity of placed) {
     byType.set(entity.type, [...(byType.get(entity.type) ?? []), entity]);
   }
-  return [...byType].map(([type, entities]) => createBatch(type, entities));
+  return [...byType].map(([type, entities]) => createBatch(type, entities, reducedMotion));
 }

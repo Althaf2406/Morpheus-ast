@@ -2,7 +2,9 @@ import type { DungeonTelemetry } from "../../adapter.ts";
 import { Grimoire } from "../../hud/Grimoire.tsx";
 import { InspectorDock } from "../../hud/inspector/InspectorDock.tsx";
 import { InspectorPanel } from "../../hud/inspector/InspectorPanel.tsx";
-import { SpellBar } from "../../hud/SpellBar.tsx";
+import { Altar } from "../../hud/Altar.tsx";
+import { useEntryTargets } from "../../hud/useEntryTargets.ts";
+import { useEntryTimestamps } from "../../hud/useEntryTimestamps.ts";
 import { visualStateOf } from "../../spells/spellState.ts";
 import type { SpellGame } from "../../spells/useSpellGame.ts";
 import { PanelLayout } from "./PanelLayout.tsx";
@@ -17,11 +19,13 @@ interface Props {
 function SheetInspector({ read }: { readonly read: () => DungeonTelemetry }) {
   return <InspectorPanel telemetry={read()} />;
 }
-/** Inspector, grimoire and spell bar: HUD overlays on desktop, Bottom_Sheet tabs on a small screen. */
+/** Inspector, grimoire and altar: HUD overlays on desktop, Bottom_Sheet tabs on a small screen. */
 export function DungeonPanels({ game, inspector, telemetry, readTelemetry }: Props) {
   const { state, selected } = game;
-  const spellBar = (
-    <SpellBar
+  const timestamps = useEntryTimestamps(state.history);
+  const targets = useEntryTargets(state.history, game.lookup);
+  const altar = (
+    <Altar
       selected={selected}
       visual={selected === null ? "ALIVE" : visualStateOf(state, selected.entity.entityId)}
       pending={state.pending}
@@ -31,16 +35,16 @@ export function DungeonPanels({ game, inspector, telemetry, readTelemetry }: Pro
       onUndo={game.undo}
     />
   );
-  const grimoire = <Grimoire history={state.history} />;
+  const grimoire = <Grimoire history={state.history} timestamps={timestamps} targets={targets} />;
   const desktop = (
     <>
       <InspectorDock open={inspector.open} telemetry={telemetry} onToggle={inspector.toggle} />
       {grimoire}
-      {spellBar}
+      {altar}
     </>
   );
   const panels = [
-    { id: "spells", label: "Spells", content: <div className="hud-sheet-panel">{spellBar}</div> },
+    { id: "spells", label: "Spells", content: <div className="hud-sheet-panel">{altar}</div> },
     { id: "grimoire", label: "Grimoire", content: <div className="hud-sheet-panel">{grimoire}</div> },
     {
       id: "inspector",

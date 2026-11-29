@@ -34,7 +34,7 @@ export function PasteTab({ busy, onSubmit }: Props) {
           disabled={busy}
         />
       </label>
-      <button type="submit" className="hud-button hud-button--cast" disabled={busy || code.trim() === ""}>
+      <button type="submit" className="iw-btn-primary" disabled={busy || code.trim() === ""}>
         Summon dungeon
       </button>
     </form>

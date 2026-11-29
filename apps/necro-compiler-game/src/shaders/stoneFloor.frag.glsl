@@ -1,4 +1,4 @@
-// Procedural dark flagstone: tiled slabs, mortar seams and mottled grain, tinted by uColor.
+// Procedural dark flagstone: tiled slabs, mortar seams and mottled grain, tinted by uColor times the per-instance room tint.
 #include <fog_pars_fragment>
 void main() {
   vec2 cell = vObjPos.xz * 0.9;
@@ -9,8 +9,8 @@ void main() {
   float slab = hash31(vec3(id, 3.0));
   float grain = fbm(vec3(vObjPos.xz * 3.0, slab * 10.0));
   float tone = 0.55 + 0.45 * slab;
-  vec3 stone = uColor * tone * (0.6 + 0.8 * grain);
-  vec3 color = mix(stone, uColor * 0.15, mortar);
+  vec3 stone = uColor * vTint * tone * (0.6 + 0.8 * grain);
+  vec3 color = mix(stone, uColor * vTint * 0.15, mortar);
   float top = clamp(normalize(vNormal).y, 0.0, 1.0);
   color *= 0.5 + 0.5 * top;
   gl_FragColor = vec4(color, 1.0);

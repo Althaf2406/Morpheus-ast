@@ -7,7 +7,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import type { DungeonEntity, DungeonRoom } from "../../adapter.ts";
 import type { EntityTarget } from "../../spells/entityIndex.ts";
 import { MonsterCard } from "../MonsterCard.tsx";
-import { SpellBar } from "../SpellBar.tsx";
+import { Altar } from "../Altar.tsx";
 
 const room: DungeonRoom = {
   id: "room-1",
@@ -37,7 +37,7 @@ const SPELL = { splices: [{ filePath: "src/handler.ts", startIndex: 0, endIndex:
 
 const renderBar = (target: EntityTarget): void => {
   render(
-    <SpellBar
+    <Altar
       selected={target}
       visual="ALIVE"
       pending={null}
@@ -66,7 +66,7 @@ describe("MonsterCard lore text", () => {
   });
 });
 
-describe("SpellBar cast control", () => {
+describe("Altar cast control", () => {
   it("keeps the cast button enabled for a non-null spell", () => {
     renderBar(targetWith(SPELL));
     const cast = screen.getByRole("button", { name: /Cast Refactoring Spell/ }) as HTMLButtonElement;

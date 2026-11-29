@@ -13,3 +13,4 @@ varying vec3 vObjPos;
 varying float vSeed;
 varying float vIntensity;
 varying vec2 vState;
+varying vec3 vTint;

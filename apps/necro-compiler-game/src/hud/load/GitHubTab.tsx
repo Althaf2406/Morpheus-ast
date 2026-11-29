@@ -27,7 +27,7 @@ export function GitHubTab({ busy, initialRepo = "", onSubmit }: Props) {
           disabled={busy}
         />
       </label>
-      <button type="submit" className="hud-button hud-button--cast" disabled={busy || repo.trim() === ""}>
+      <button type="submit" className="iw-btn-primary" disabled={busy || repo.trim() === ""}>
         Load
       </button>
     </form>

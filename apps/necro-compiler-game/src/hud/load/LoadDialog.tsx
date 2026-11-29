@@ -54,7 +54,7 @@ export function LoadDialog({ onLoad, onLoadGitHub, onClose, initialTab = "paste"
   return (
     <div className="load-backdrop">
       <div
-        className="hud-panel load-dialog"
+        className="iw-panel load-dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby="load-title"
@@ -63,8 +63,8 @@ export function LoadDialog({ onLoad, onLoadGitHub, onClose, initialTab = "paste"
         }}
       >
         <div className="load-head">
-          <h2 id="load-title" className="hud-title">Summon your own dungeon</h2>
-          <button type="button" className="hud-close" aria-label="Close" onClick={onClose}>×</button>
+          <h2 id="load-title" className="iw-title iw-size-18 load-title">Summon your own dungeon</h2>
+          <button type="button" className="iw-icon-btn" aria-label="Close" onClick={onClose}>×</button>
         </div>
         {state.status === "success" ? (
           <LoadSummaryView outcome={state.outcome} onDone={onClose} />
@@ -78,7 +78,7 @@ export function LoadDialog({ onLoad, onLoadGitHub, onClose, initialTab = "paste"
                   type="button"
                   role="tab"
                   id={`load-tab-${t.id}`}
-                  className="load-tab"
+                  className="iw-btn-secondary load-tab"
                   aria-selected={tab === t.id}
                   aria-controls={`load-panel-${t.id}`}
                   tabIndex={tab === t.id ? 0 : -1}

@@ -70,3 +70,34 @@ export function createEntityDriver(
     },
   };
 }
+
+// --- Selection dimming ---
+/** Dimmed intensity multiplier for every monster other than the selected one. */
+export const DIM_FACTOR = 0.35;
+/** Full per-instance intensities, captured the first time a batch is dimmed. */
+const baseIntensities = new WeakMap<object, Float32Array>();
+
+/**
+ * Scales the aIntensity of every instance except `selectedId` by `factor`.
+ * A null `selectedId` restores every instance to its full value.
+ */
+export function dimOthers(
+  batches: readonly MonsterBatch[],
+  selectedId: string | null,
+  factor: number = DIM_FACTOR
+): void {
+  for (const batch of batches) {
+    const attr = batch.mesh.geometry.getAttribute("aIntensity");
+    if (attr === undefined) continue;
+    const values = attr.array as Float32Array;
+    let base = baseIntensities.get(attr);
+    if (base === undefined) {
+      base = Float32Array.from(values);
+      baseIntensities.set(attr, base);
+    }
+    batch.ids.forEach((id, i) => {
+      values[i] = selectedId === null || id === selectedId ? base[i] : Math.fround(base[i] * factor);
+    });
+    attr.needsUpdate = true;
+  }
+}

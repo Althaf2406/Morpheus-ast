@@ -18,7 +18,7 @@ export function ErrorToast({ message, onDismiss }: Props) {
   return (
     <div className="hud-panel hud-toast" role="alert">
       <span>The spell failed: {message}</span>
-      <button type="button" className="hud-close" aria-label="Dismiss error" onClick={onDismiss}>
+      <button type="button" className="iw-icon-btn" aria-label="Dismiss error" onClick={onDismiss}>
         ×
       </button>
     </div>

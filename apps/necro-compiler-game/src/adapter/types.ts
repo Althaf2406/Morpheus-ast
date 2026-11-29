@@ -12,6 +12,7 @@ import type {
   MutationResult,
   BedrockPatchSuggestion,
 } from "../../../../packages/morpheus-ast-core/src/contracts.js";
+import type { FindingCategoryTag } from "../components/dungeon/roomTint.js";
 
 /** Room size category derived from Cyclomatic Complexity. */
 export type RoomSize = "SMALL" | "MEDIUM" | "LARGE" | "BOSS";
@@ -48,6 +49,8 @@ export interface DungeonEntity {
   readonly description: string;
   /** The pre-computed splice that destroys this entity when cast. */
   readonly suggestedSpell: MutationRequest | null;
+  /** Room_Tint category of the finding; absent or null when the category has no tint. */
+  readonly categoryTag?: FindingCategoryTag | null;
 }
 
 /** A corridor between two dungeon rooms (represents a call edge). */

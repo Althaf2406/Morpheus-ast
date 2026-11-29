@@ -33,16 +33,16 @@ describe("scaleFor", () => {
 });
 
 describe("monsterRadius", () => {
-  it("is half the regular height at severity scale 1", () => {
-    expect(monsterRadius(4, false, 1)).toBeCloseTo(0.7, 12);
+  it("is 1.6 times half the regular height at severity scale 1", () => {
+    expect(monsterRadius(4, false, 1)).toBeCloseTo(0.7 * 1.6, 12);
   });
 
-  it("is half the boss height at severity scale 1", () => {
-    expect(monsterRadius(4, true, 1)).toBeCloseTo(1.04, 12);
+  it("is 1.6 times half the boss height at severity scale 1", () => {
+    expect(monsterRadius(4, true, 1)).toBeCloseTo(1.04 * 1.6, 12);
   });
 
   it("multiplies by the severity scale", () => {
-    expect(monsterRadius(4, false, 1.3)).toBeCloseTo(0.7 * 1.3, 12);
+    expect(monsterRadius(4, false, 1.3)).toBeCloseTo(0.7 * 1.6 * 1.3, 12);
   });
 });
 

@@ -1,36 +1,29 @@
 // @vitest-environment jsdom
-/** HUD text tests for the title, goal line and counters (REQ 4.1-4.4). */
+/** Title plaque text: title, monsters-remaining headline, purified count and per-type chips. */
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
-import { CounterBar } from "../CounterBar.tsx";
-import { HudTitle } from "../HudTitle.tsx";
-
-const GOAL = "Exorcise code smells. Every spell edits real code.";
-
+import { TitlePlaque } from "../TitlePlaque.tsx";
 afterEach(cleanup);
-
-describe("HudTitle", () => {
-  it("renders the title and the goal line", () => {
-    render(<HudTitle goalLine={GOAL} />);
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("NECRO-COMPILER");
-    expect(screen.getByText(GOAL)).toBeTruthy();
-  });
+const tally = (purified: number) => ({
+  categories: [
+    { category: "var", count: 2 },
+    { category: "uncaught", count: 3 },
+  ],
+  purified,
 });
-
-describe("CounterBar", () => {
-  it("renders exactly 'Monsters 6 / 6' and a separate purified element", () => {
-    const { container } = render(<CounterBar aliveCount={6} totalCount={6} purifiedCount={0} />);
-    const monsters = container.querySelector(".hud-counter--monsters");
-    const purified = container.querySelector(".hud-counter--purified");
-    expect(monsters?.textContent).toBe("Monsters 6 / 6");
-    expect(purified?.textContent).toBe("Purified 0");
-    expect(monsters).not.toBe(purified);
+describe("TitlePlaque", () => {
+  it("renders the title, the headline 'Monsters 24 / 25' and the purified count", () => {
+    render(<TitlePlaque tally={tally(1)} remaining={24} total={25} />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("NECRO-COMPILER");
+    expect(screen.getByTestId("tally-remaining").textContent).toBe("Monsters 24 / 25");
+    expect(screen.getByTestId("tally-purified").textContent).toBe("1");
+    expect(screen.getByRole("status").textContent).not.toContain("Vulnerable");
   });
-
-  it("updates both counters together and never says Vulnerable", () => {
-    const { container } = render(<CounterBar aliveCount={4} totalCount={6} purifiedCount={2} />);
-    expect(container.querySelector(".hud-counter--monsters")?.textContent).toBe("Monsters 4 / 6");
-    expect(container.querySelector(".hud-counter--purified")?.textContent).toBe("Purified 2");
-    expect(container.textContent).not.toContain("Vulnerable");
+  it("lists one chip per type in tie order, each tinted by its room tint", () => {
+    const { container } = render(<TitlePlaque tally={tally(0)} remaining={5} total={5} />);
+    const chips = [...container.querySelectorAll<HTMLElement>(".iw-tally-chip")];
+    expect(chips.map((c) => c.dataset["category"])).toEqual(["uncaught", "var"]);
+    expect(chips.map((c) => c.textContent)).toEqual(["Uncaught 3", "Var 2"]);
+    expect(chips[0]?.style.getPropertyValue("--iw-chip-tint")).toContain("--iw-tint-uncaught");
   });
 });

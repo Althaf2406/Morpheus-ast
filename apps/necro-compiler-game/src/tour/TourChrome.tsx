@@ -1,6 +1,6 @@
 import "./tour.css";
 import { MuteToggle } from "../audio";
-import { paletteStyle } from "../hud/palette";
+import { tokensStyle } from "../design/tokens";
 import { HubLink } from "./HubLink";
 import { ReplayButton } from "./ReplayButton";
 import { SwitchWorldLink } from "./SwitchWorldLink";
@@ -18,7 +18,7 @@ export function TourChrome({ hasRepoParam, loadSummaryOpen }: Props) {
   return (
     <>
       <TourOverlay state={tour.state} onNext={tour.next} onBack={tour.back} onSkip={tour.skip} />
-      <div className="tour-corner" style={paletteStyle}>
+      <div className="tour-corner" style={tokensStyle}>
         <ReplayButton onClick={tour.replay} />
         <MuteToggle />
         <SwitchWorldLink />
