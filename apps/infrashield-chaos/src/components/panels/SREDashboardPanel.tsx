@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import type { CSSProperties } from "react";
 import type { CyberCityLayout, InfraShieldAdapter, SREDashboardData } from "../../adapter.ts";
 import { Panel, formatIdTag } from "../../design/components/Panel.tsx";
+import "../../design/controls.css";
 import { BlastRadiusCard }       from "./BlastRadiusCard.tsx";
 import { TopologyMetricsCard }   from "./TopologyMetricsCard.tsx";
 import { SecurityFindingsCard }  from "./SecurityFindingsCard.tsx";
@@ -54,7 +55,11 @@ export function SREDashboardPanel({
   const fault = layout.activeFault ?? dashboard.lastFault;
   const isFaultInjected = fault !== null;
   return (
-    <div data-tour="sre-panel" style={embedded ? EMBEDDED : RACK}>
+    <div
+      data-tour="sre-panel"
+      style={embedded ? EMBEDDED : RACK}
+      {...(embedded ? {} : { className: "rack-scroll", role: "region", "aria-label": "Instrument rack", tabIndex: 0 })}
+    >
       <Panel dense idTag={formatIdTag(3, "instrument rack")}>
         <BlastRadiusCard blastRadiusScore={fault?.blastRadiusScore ?? 0} lastFault={fault} nodes={layout.nodes} />
       </Panel>

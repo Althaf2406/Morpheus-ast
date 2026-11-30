@@ -13,6 +13,11 @@
   outline-offset: 2px;
 }
 
+/* The docked Instrument Rack scrolls, so it is keyboard-focusable. */
+.rack-scroll:focus-visible {
+  outline: 2px solid var(--is-caution);
+  outline-offset: -2px;
+}
 .is-control:disabled {
   cursor: not-allowed;
 }

@@ -19,6 +19,7 @@ export const SCAN_OUTPUT: readonly string[] = [
   "  3. set            index.js:94                5.9%",
   "12 findings (7 high, 5 medium) · 9 auto-fixable · run `morpheus fix` to preview",
 ];
+const LINES: readonly string[] = [`$ ${SCAN_COMMAND}`, ...SCAN_OUTPUT];
 export function ScanSnippet() {
   return (
     <section className="section scan-snippet" aria-labelledby="scan-snippet-title">
@@ -35,11 +36,17 @@ export function ScanSnippet() {
         <div
           className="scan-snippet-scroll"
           role="region"
-          aria-label="Scan output, scrollable"
+          aria-label="Scan output"
           tabIndex={0}
         >
           <pre className="scan-snippet-pre">
-            <code>{[`$ ${SCAN_COMMAND}`, ...SCAN_OUTPUT].join("\n")}</code>
+            <code>
+              {LINES.map((line, i) => (
+                <span key={line} className="scan-line">
+                  {i < LINES.length - 1 ? `${line}\n` : line}
+                </span>
+              ))}
+            </code>
           </pre>
         </div>
         <figcaption className="scan-snippet-note">Real output, trimmed.</figcaption>

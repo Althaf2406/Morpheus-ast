@@ -36,7 +36,6 @@
 .scan-snippet-pre {
   margin: 0;
   padding: var(--s2) var(--s3);
-  width: max-content;
   min-width: 100%;
   font-family: "IBM Plex Mono", monospace;
   font-size: var(--fs-14);
@@ -50,4 +49,11 @@
   font-family: "IBM Plex Mono", monospace;
   font-size: var(--fs-14);
   color: var(--serious-muted);
+}
+.scan-line {
+  display: block;
+  padding-left: 2ch;
+  text-indent: -2ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
