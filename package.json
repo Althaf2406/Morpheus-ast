@@ -9,6 +9,7 @@
     "lint": "pnpm run lint:boundaries && pnpm run lint:length",
     "verify:adapters": "node scripts/verify-adapters.mjs",
     "verify:dist": "node scripts/verify-dist.mjs",
+    "verify:fresh-clone": "node scripts/verify-fresh-clone.mjs",
     "test:pbt": "pnpm --filter morpheus-ast-core run test:pbt",
     "test": "pnpm --filter morpheus-ast-core --filter morpheus-cli --filter ./site run test",
     "build": "pnpm --recursive run build",

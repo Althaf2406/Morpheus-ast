@@ -6,7 +6,8 @@
   "types": "dist/index.d.ts",
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-    "./tree-sitter": { "types": "./dist/parser/tree-sitter.d.ts", "default": "./dist/parser/tree-sitter.js" }
+    "./tree-sitter": { "types": "./dist/parser/tree-sitter.d.ts", "default": "./dist/parser/tree-sitter.js" },
+    "./package.json": "./package.json"
   },
   "typesVersions": {
     "*": { "tree-sitter": ["dist/parser/tree-sitter.d.ts"] }

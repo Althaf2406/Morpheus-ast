@@ -252,9 +252,11 @@ pnpm --filter infrashield-chaos test
 
 pnpm run verify:adapters                  # both adapters against the real engine
 pnpm run verify:dist                      # real core build, exports map, deep-import block
+pnpm run verify:fresh-clone               # copy the repo to a temp dir, then install --frozen-lockfile, lint, typecheck, test
 node scripts/scan-secrets.mjs             # secret scan
 ```
 
+The CLI resolves `morpheus-ast-core` from source (`tsconfig` paths and a vitest alias) for typecheck and tests, so a fresh clone needs no manual build step. `verify:fresh-clone` proves it. The CLI's published build (`pnpm run build:cli`) still uses the core's `dist`. Run the script after committing or staging new files, since it copies tracked and not-ignored files.
 Property tests live in `packages/morpheus-ast-core/tests/pbt/` and in the test folders of the CLI, both apps and the site. See [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md) for what each one checks.
 
 ## Project structure
