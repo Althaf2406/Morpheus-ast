@@ -8,11 +8,19 @@
   background: var(--serious-bg);
 }
 .body-video-media {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
+/* The poster stays painted beneath the clip; the clip fades in once it has a frame. */
+.body-video-clip {
+  background: transparent;
+  transition: opacity var(--dur-expand) ease;
+}
+.body-video-clip[data-ready="false"] { opacity: 0; }
 @media (max-width: 720px) {
   .body-video {
     flex: 1 1 auto;

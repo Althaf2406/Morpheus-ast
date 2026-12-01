@@ -67,6 +67,11 @@ describe("BodiesSection structure", () => {
     expect(css("bodyVideo.css")).toMatch(/\.body-video-media\s*{[^}]*object-fit:\s*cover/);
   });
 
+  it("never hides the poster: only the clip may be transparent", () => {
+    const text = css("bodyVideo.css");
+    expect(text).not.toMatch(/body-video-poster[^{]*{[^}]*(opacity|visibility|display:\s*none)/);
+    expect(text).toMatch(/\.body-video-clip\[data-ready="false"\]\s*{\s*opacity:\s*0/);
+  });
   it("has an aria-hidden spine and no hr", () => {
     const { container } = render(<BodiesSection />);
     expect(container.querySelector(".spine-line")?.getAttribute("aria-hidden")).toBe("true");

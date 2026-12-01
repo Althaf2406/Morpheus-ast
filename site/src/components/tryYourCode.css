@@ -81,7 +81,7 @@
   color: var(--serious-accent);
 }
 .try-code-message:not(:empty)::before {
-  content: "⚠ ";
+  content: "Error: ";
 }
 .try-code-examples {
   display: flex;

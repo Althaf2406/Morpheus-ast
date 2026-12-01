@@ -1,0 +1,125 @@
+/* Specimen flow: one connected diagram. Connectors are aria-hidden lines that draw in with
+   transform scale only (layout never changes); the final state is the default state. */
+.specimen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: var(--s6) 0 0;
+  padding: 0;
+}
+.specimen-link,
+.specimen-fan {
+  display: block;
+  width: 1px;
+  height: var(--s4);
+  margin-left: var(--s2);
+  background: var(--serious-accent);
+  transform-origin: top center;
+}
+.specimen-fan-arm { display: none; }
+.specimen-chip,
+.specimen-link,
+.specimen-fan,
+.specimen-finding,
+.specimen-stage,
+.specimen-badge,
+.specimen-outcome .specimen-pre,
+.specimen-chips::after,
+.specimen-chips li::after,
+.specimen-link--join {
+  transition: transform var(--dur-expand) ease;
+}
+/* Step 0 code found, 1 measured, 2 fixed, 3 verified: each connector draws in with its stage. */
+.specimen[data-step="0"] .specimen-link--code,
+.specimen:is([data-step="0"], [data-step="1"]) .specimen-fan,
+.specimen:not([data-step="3"]) .specimen-link--join { transform: scaleY(0); }
+.specimen-stage[data-lit="false"],
+.specimen[data-step="0"] .specimen-finding,
+.specimen[data-step="0"] .specimen-outcome .specimen-pre,
+.specimen[data-step="1"] .specimen-outcome .specimen-pre,
+.specimen:is([data-step="0"], [data-step="1"]) .specimen-chip,
+.specimen:not([data-step="3"]) .specimen-badge { transform: translateY(var(--s1)); }
+@media (min-width: 900px) {
+  .specimen {
+    grid-template-columns:
+      minmax(0, 1.8fr) var(--s6) minmax(0, 0.9fr) var(--s6) minmax(0, 1.2fr);
+    grid-template-rows: calc(var(--s8) * 5) var(--s4) auto;
+  }
+  .specimen-code { grid-area: 1 / 1; }
+  .specimen-link--code { grid-area: 1 / 2; }
+  .specimen-engine { grid-area: 1 / 3; }
+  .specimen-fan { grid-area: 1 / 4; }
+  .specimen-chips { grid-area: 1 / 5; padding-right: var(--s3); }
+  .specimen-link--join { grid-area: 2 / 5; justify-self: end; margin: 0; height: auto; }
+  .specimen-outcome { grid-area: 3 / 1 / 4 / -1; }
+  .specimen-link--code {
+    align-self: center;
+    width: auto;
+    height: 1px;
+    margin: 0;
+    transform-origin: left center;
+  }
+  .specimen[data-step="0"] .specimen-link--code,
+  .specimen:is([data-step="0"], [data-step="1"]) .specimen-fan { transform: scaleX(0); }
+  /* Ports: square nodes where connectors meet the code and engine */
+  .specimen-code::after,
+  .specimen-engine::before,
+  .specimen-engine::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: var(--s1);
+    height: var(--s1);
+    margin-top: calc(var(--s1) / -2);
+    background: var(--serious-accent);
+  }
+  .specimen-code::after { right: calc(var(--s1) / -2); }
+  .specimen-engine::before { left: calc(var(--s1) / -2); }
+  .specimen-engine::after { right: calc(var(--s1) / -2); }
+  /* Engine to chips: stub, trunk and three arms that meet the chip edges */
+  .specimen-fan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s1);
+    width: auto;
+    height: auto;
+    margin: 0;
+    background: none;
+    transform-origin: left center;
+  }
+  .specimen-fan::before,
+  .specimen-fan::after,
+  .specimen-fan-arm::before,
+  .specimen-chips li::after,
+  .specimen-chips::after {
+    content: "";
+    position: absolute;
+    background: var(--serious-accent);
+  }
+  .specimen-fan::after { left: 0; top: 50%; width: 50%; height: 1px; }
+  .specimen-fan::before {
+    left: 50%;
+    top: calc((100% - var(--s2)) / 6);
+    bottom: calc((100% - var(--s2)) / 6);
+    width: 1px;
+  }
+  .specimen-fan-arm { display: block; position: relative; flex: 1; }
+  .specimen-fan-arm::before { left: 50%; right: 0; top: 50%; height: 1px; }
+  /* Chips converge: a stub per chip, a shared rail, then the join line into the outcome strip */
+  .specimen-chips li::after {
+    left: 100%;
+    top: 50%;
+    width: var(--s3);
+    height: 1px;
+    transform-origin: left center;
+  }
+  .specimen-chips::after {
+    right: 0;
+    top: calc((100% - var(--s2)) / 6);
+    bottom: 0;
+    width: 1px;
+    transform-origin: top center;
+  }
+  .specimen:not([data-step="3"]) .specimen-chips li::after { transform: scaleX(0); }
+  .specimen:not([data-step="3"]) .specimen-chips::after { transform: scaleY(0); }
+}

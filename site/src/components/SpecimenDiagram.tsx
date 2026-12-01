@@ -1,6 +1,7 @@
 import { useEffect, useReducer } from "react";
 import "./specimenDiagram.css";
 import "./specimenChips.css";
+import "./specimenFlow.css";
 import { sequenceReducer, type SpecimenStep } from "./sequenceReducer";
 import {
   BODY_CHIPS,
@@ -26,13 +27,6 @@ function initialStep(): SpecimenStep {
   return prefersReducedMotion() ? sequenceReducer(0, { type: "reduced-motion" }) : 0;
 }
 
-function prefixed(prefix: string, text: string): string {
-  return text
-    .split("\n")
-    .map((line) => `${prefix} ${line}`)
-    .join("\n");
-}
-
 function CodePanel() {
   return (
     <div className="specimen-panel specimen-code" data-part="code">
@@ -48,7 +42,10 @@ function CodePanel() {
             key={line.lineNumber}
             className={line.risky ? "specimen-line specimen-line--risky" : "specimen-line"}
           >
-            {`${line.lineNumber}  ${line.text}\n`}
+            <span className="specimen-gutter" aria-hidden="true">
+              {line.lineNumber}
+            </span>
+            <span className="specimen-code-text">{line.text}</span>
           </span>
         ))}
       </pre>
@@ -94,8 +91,14 @@ function OutcomeStrip() {
   return (
     <div className="specimen-panel specimen-outcome" data-part="outcome">
       <pre className="specimen-pre" tabIndex={0} role="region" aria-label="try/catch diff">
-        <span className="specimen-diff-del">{`${prefixed("-", OUTCOME.diffBefore)}\n`}</span>
-        <span className="specimen-diff-add">{prefixed("+", OUTCOME.diffAfter)}</span>
+        {OUTCOME.diffLines.map((line) => (
+          <span
+            key={`${line.kind}-${line.text}`}
+            className={line.kind === "add" ? "specimen-diff-add" : "specimen-diff-note"}
+          >
+            {`${line.kind === "add" ? "+" : " "} ${line.text}\n`}
+          </span>
+        ))}
       </pre>
       <p className="specimen-badge" data-part="badge">
         {OUTCOME.rollbackBadge}
@@ -117,8 +120,15 @@ export function SpecimenDiagram() {
     <figure className="specimen" data-step={step} aria-label="Specimen diagram">
       <figcaption className="specimen-sr">{SPECIMEN_TEXT_ALTERNATIVE}</figcaption>
       <CodePanel />
+      <span className="specimen-link specimen-link--code" aria-hidden="true" />
       <EngineNode step={step} />
+      <div className="specimen-fan" aria-hidden="true">
+        <span className="specimen-fan-arm" />
+        <span className="specimen-fan-arm" />
+        <span className="specimen-fan-arm" />
+      </div>
       <BodyChips />
+      <span className="specimen-link specimen-link--join" aria-hidden="true" />
       <OutcomeStrip />
     </figure>
   );

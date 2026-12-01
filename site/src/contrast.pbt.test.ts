@@ -46,6 +46,15 @@ const specimenPairs: Pair[] = [
   { fg: "--tag-yellow", bg: "--tag-black", min: BODY },
   { fg: "--tag-yellow", bg: "--serious-bg", min: BODY },
   { fg: "--serious-edge", bg: "--gothic-bg", min: BOUNDARY },
+  // Body chips: NECRO iron plaque (bone text, iron edge and rivets, ember bar), CLI terminal chip
+  { fg: "--gothic-text", bg: "--gothic-bg", min: BODY },
+  { fg: "--gothic-edge", bg: "--gothic-bg", min: BOUNDARY },
+  { fg: "--ember", bg: "--gothic-bg", min: BOUNDARY },
+  { fg: "--serious-accent", bg: "--serious-panel", min: BODY },
+  // Specimen code and diff text directly on the page background (panels have no fill)
+  { fg: "--gothic-accent", bg: "--serious-bg", min: BODY },
+  { fg: "--serious-text", bg: "--serious-bg", min: BODY },
+  { fg: "--serious-edge", bg: "--serious-bg", min: BOUNDARY },
   // CLI band (cliBand.css): text, label, prompt on its panel background
   { fg: "--serious-text", bg: "--serious-panel", min: BODY },
   { fg: "--serious-muted", bg: "--serious-panel", min: BODY },

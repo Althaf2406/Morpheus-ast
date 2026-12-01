@@ -30,7 +30,7 @@ Rework the landing page in `site/` from "Two worlds" into "One bug, three bodies
     - Follow the existing R6 pattern, about 12 lines; export or mirror the predicate so it can be tested
     - _Requirements: 4.5, 4.6, 4.8_
 
-  - [ ]* 2.2 Write property test for the R9 predicate
+  - [x] 2.2 Write property test for the R9 predicate
     - **Property 8: The boundary allowance (R9) is scoped to site test files and to two import paths**
     - Include a fixture-tree test using `BOUNDARY_ROOT` that confirms rejection of a non-test site file importing the core
     - **Validates: Requirements 4.6**
@@ -64,7 +64,7 @@ Rework the landing page in `site/` from "Two worlds" into "One bug, three bodies
     - CSS scan confirms specimen transitions use only `transform`/`opacity`
     - _Requirements: 1.1–1.8, 2.1–2.6, 3.1, 3.3, 3.6, 5.1–5.4_
 
-  - [ ]* 4.4 Write property test for chip and result rendering
+  - [x] 4.4 Write property test for chip and result rendering
     - **Property 1: Body_Chip and CLI result rendering reflects Specimen_Data**
     - **Validates: Requirements 2.3, 2.5, 10.7**
 
@@ -86,7 +86,7 @@ Rework the landing page in `site/` from "Two worlds" into "One bug, three bodies
     - Hover/focus sets `data-expanded` so the active video has `flex-grow: 1.35` and the other 1; transition uses `var(--dur-expand)` (400ms) and is removed under reduced motion
     - _Requirements: 1.7, 6.1, 6.2, 8.3, 8.4, 8.5, 8.6_
 
-  - [ ]* 5.4 Write property tests for video behavior
+  - [x] 5.4 Write property tests for video behavior
     - **Property 3: Body_Video play state is a pure function of intersection and pause state**
     - **Property 4: Body_Video defers and recovers source loading only near the viewport**
     - **Property 5: Pause_Control toggling is a round trip**
@@ -105,12 +105,12 @@ Rework the landing page in `site/` from "Two worlds" into "One bug, three bodies
     - Reserve `min-height` for the command and three lines from first paint; under reduced motion render everything immediately
     - _Requirements: 5.4, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7_
 
-  - [ ]* 6.2 Write property tests for the CLI_Band
+  - [x] 6.2 Write property tests for the CLI_Band
     - **Property 9: CLI_Band typed text is always a prefix of the full command**
     - **Property 10: CLI_Band starts typing exactly once regardless of repeated intersection**
     - **Validates: Requirements 10.1, 10.2, 10.5**
 
-  - [ ]* 6.3 Write unit tests for the CLI_Band
+  - [x] 6.3 Write unit tests for the CLI_Band
     - Result lines after typing, reduced-motion immediate render, reserved min-height, hidden full command text
     - _Requirements: 10.3, 10.4, 10.5, 10.6_
 
@@ -144,7 +144,7 @@ Rework the landing page in `site/` from "Two worlds" into "One bug, three bodies
     - Add a check that exactly one reduced-motion block exists in `site.css`
     - _Requirements: 9.5, 11.1, 12.2, 13.1–13.7, 14.6_
 
-  - [ ]* 10.2 Write property tests for static rules
+  - [x] 10.2 Write property tests for static rules
     - **Property 7: Non-test Landing_Page source files never import the core**
     - **Property 11: No color, spacing or motion-duration literal escapes the token file**
     - **Property 12: Only allowed font sizes and font families are used**
@@ -152,7 +152,7 @@ Rework the landing page in `site/` from "Two worlds" into "One bug, three bodies
     - **Property 14: Anti-slop patterns are absent from all site files**
     - **Validates: Requirements 4.7, 11.1, 13.1–13.6**
 
-  - [ ]* 10.3 Write property tests for contrast, headings and focus
+  - [x] 10.3 Write property tests for contrast, headings and focus
     - **Property 15: Every section heading and interactive element follows global layout and focus rules**
     - **Property 16: Token color pairs meet their contrast threshold**
     - **Validates: Requirements 5.5, 7.5, 9.5, 11.3, 12.2, 12.3**

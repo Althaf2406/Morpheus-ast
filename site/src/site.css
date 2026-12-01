@@ -109,12 +109,10 @@ main {
     transition-duration: 0s !important;
     animation-duration: 0s !important;
   }
-  /* Specimen: final state on first paint, no movement */
-  .specimen-stage,
-  .specimen-chip,
-  .specimen-finding,
-  .specimen-badge,
-  .specimen-outcome .specimen-pre {
+  /* Specimen: final state on first paint, connectors drawn, no movement */
+  .specimen *,
+  .specimen *::before,
+  .specimen *::after {
     transition: none !important;
     transform: none !important;
   }

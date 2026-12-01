@@ -54,6 +54,7 @@ export function BodyVideo({ world, reducedMotion }: BodyVideoProps): ReactElemen
   const [near, setNear] = useState(noObserver);
   const [userPaused, setUserPaused] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
+  const [hasData, setHasData] = useState(false);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -86,17 +87,24 @@ export function BodyVideo({ world, reducedMotion }: BodyVideoProps): ReactElemen
     if (near) videoRef.current?.load?.();
   }, [near]);
 
-  const showPoster = reduced || loadFailed;
+  const showVideo = !reduced && !loadFailed;
   const poster = `/previews/${cfg.base}-preview.webp`;
   const onError = (): void => setLoadFailed(true);
-
   return (
     <div className={`body-video body-video--${world}`} ref={rootRef}>
-      {showPoster ? (
-        <img className="body-video-media" src={poster} alt={cfg.alt} width={1280} height={720} loading="lazy" />
-      ) : (
+      {/* The poster always paints first; the video layers above it and never hides it. */}
+      <img
+        className="body-video-media body-video-poster"
+        src={poster}
+        alt={cfg.alt}
+        width={1280}
+        height={720}
+        loading="lazy"
+      />
+      {showVideo && (
         <video
-          className="body-video-media"
+          className="body-video-media body-video-clip"
+          data-ready={hasData}
           ref={videoRef}
           autoPlay
           muted
@@ -105,6 +113,7 @@ export function BodyVideo({ world, reducedMotion }: BodyVideoProps): ReactElemen
           preload="none"
           poster={poster}
           aria-label={cfg.alt}
+          onLoadedData={() => setHasData(true)}
           onError={onError}
         >
           {near && (

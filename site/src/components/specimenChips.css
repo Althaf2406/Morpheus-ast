@@ -1,51 +1,70 @@
-/* Specimen_Diagram step states and chips. Only transform animates; text keeps full opacity so
-   every step stays at AA contrast. */
-.specimen-stage,
-.specimen-chip,
-.specimen-finding,
-.specimen-outcome .specimen-pre,
-.specimen-badge {
-  transition: transform var(--dur-expand) ease;
+/* Body chips, each in its own world's language. Tokens only; text stays at full opacity. */
+.specimen-chips {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.specimen-stage[data-lit="false"],
-.specimen[data-step="0"] .specimen-finding,
-.specimen[data-step="0"] .specimen-outcome .specimen-pre,
-.specimen[data-step="1"] .specimen-outcome .specimen-pre {
-  transform: translateY(var(--s1));
-}
-.specimen:not([data-step="3"]) .specimen-chip,
-.specimen:not([data-step="3"]) .specimen-badge {
-  transform: translateY(var(--s1));
-}
+.specimen-chips li { position: relative; flex: 1; display: flex; min-height: 0; }
 .specimen-chip {
+  position: relative;
   display: flex;
   align-items: center;
   flex: 1;
   min-width: 0;
   padding: var(--s1) var(--s2);
   border: 1px solid var(--serious-edge);
-  border-radius: var(--s1);
+  border-radius: 0;
   font-family: "IBM Plex Mono", monospace;
   font-size: var(--fs-14);
   overflow-wrap: anywhere;
   text-decoration: none;
 }
-.specimen-chip--necro {
-  background: var(--ember);
-  border-color: var(--ember);
-  color: var(--gothic-bg);
+.specimen-chip:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
+/* NECRO: dark iron plaque with an ember bar and two rivets */
+.specimen-chip--necro {
+  padding-right: var(--s4);
+  background: var(--gothic-bg);
+  border-color: var(--gothic-edge);
+  border-left: var(--s1) solid var(--ember);
+  color: var(--gothic-text);
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+}
+.specimen-chip--necro:hover { border-color: var(--ember); }
+.specimen-chip--necro::before,
+.specimen-chip--necro::after {
+  content: "";
+  position: absolute;
+  right: var(--s1);
+  width: var(--s1);
+  height: var(--s1);
+  border-radius: 50%;
+  background: var(--gothic-edge);
+  box-shadow: inset 0 0 0 1px var(--gothic-bg);
+}
+.specimen-chip--necro::before { top: var(--s1); }
+.specimen-chip--necro::after { bottom: var(--s1); }
+/* InfraShield: yellow-on-black ID tag */
 .specimen-chip--infra {
   background: var(--tag-black);
   border-color: var(--tag-yellow);
   color: var(--tag-yellow);
 }
+/* CLI: terminal chip with a decorative prompt (generated content, not part of the text) */
 .specimen-chip--cli {
-  background: var(--serious-bg);
+  background: var(--serious-panel);
   color: var(--serious-text);
 }
-.specimen-chip:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+.specimen-chip--cli::before {
+  content: "$ ";
+  flex: none;
+  white-space: pre;
+  color: var(--serious-accent);
 }
-.specimen-stage[data-lit="true"] { border-color: var(--serious-accent); }

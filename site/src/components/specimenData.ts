@@ -28,9 +28,17 @@ export interface BodyChipData {
   readonly ariaLabel: string;
 }
 
+export interface DiffLine {
+  readonly kind: "add" | "note";
+  readonly text: string; // shown after a two-character gutter ("+ " for added lines)
+}
 export interface OutcomeData {
-  readonly diffBefore: string; // original lines at the end of routeRequest (multi-line)
-  readonly diffAfter: string; // the same lines after the mutation, with the catch clause
+  /** Lines the mutator adds around the function body, one indent level below `function`. */
+  readonly opener: string;
+  readonly closers: readonly string[];
+  /** Body lines the mutator re-indents between opener and closers. */
+  readonly reindentedLines: number;
+  readonly diffLines: readonly DiffLine[];
   readonly rollbackBadge: string;
 }
 
@@ -98,18 +106,24 @@ export const BODY_CHIPS: readonly BodyChipData[] = [
   },
 ];
 
+const OPENER = "try {";
+const CLOSERS: readonly string[] = [
+  "} catch (error) {",
+  "  throw new Error(`routeRequest failed: ${String(error)}`);",
+  "}",
+];
+const REINDENTED_LINES = 23; // body lines of routeRequest; checked against the mutator output
 export const OUTCOME: OutcomeData = {
-  diffBefore: "  }\n}",
-  diffAfter: [
-    "    }",
-    "  } catch (error) {",
-    "    throw new Error(`routeRequest failed: ${String(error)}`);",
-    "  }",
-    "}",
-  ].join("\n"),
+  opener: OPENER,
+  closers: CLOSERS,
+  reindentedLines: REINDENTED_LINES,
+  diffLines: [
+    { kind: "add", text: OPENER },
+    { kind: "note", text: `…${REINDENTED_LINES} lines re-indented` },
+    ...CLOSERS.map((text): DiffLine => ({ kind: "add", text })),
+  ],
   rollbackBadge: "rollback verified · SHA-256 identical",
 };
-
 export const SPECIMEN_TEXT_ALTERNATIVE =
   "The engine parses sample/api-gateway.ts, finds routeRequest with a HIGH uncaught exception, " +
   "wraps its body in try/catch, and verifies that rollback restores the original with an identical SHA-256.";

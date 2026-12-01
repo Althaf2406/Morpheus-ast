@@ -114,8 +114,28 @@ describe("specimenData against createEngine() on the sample repository", () => {
 
   it("shows OUTCOME lines in the mutator's real output and rolls back identically", async () => {
     const { mutatedSource, rollbackRecord } = d.mutation;
-    expect(mutatedSource, "OUTCOME.diffAfter").toContain(OUTCOME.diffAfter);
-    expect(d.source, "OUTCOME.diffBefore").toContain(OUTCOME.diffBefore);
+    const out = mutatedSource.split("\n");
+    const orig = d.source.split("\n");
+    // The function body sits between the signature's `{` line and the closing `}` of routeRequest.
+    const first = out.indexOf(`  ${OUTCOME.opener}`);
+    expect(first, "OUTCOME.opener line").toBeGreaterThan(0);
+    expect(out[first - 1], "line before the opener").toBe(orig[first - 1]);
+    const catchAt = out.indexOf(`  ${OUTCOME.closers[0]}`);
+    expect(out.slice(catchAt, catchAt + OUTCOME.closers.length), "OUTCOME.closers").toEqual(
+      OUTCOME.closers.map((line) => `  ${line}`),
+    );
+    const body = out.slice(first + 1, catchAt);
+    expect(body.length, "OUTCOME.reindentedLines").toBe(OUTCOME.reindentedLines);
+    const original = orig.slice(first, first + body.length);
+    expect(body, "body lines are the original lines, indented one level").toEqual(
+      original.map((line) => (line === "" ? line : `  ${line}`)),
+    );
+    expect(original[0], "first body line of routeRequest").toBe(SPECIMEN_BUG.codeLines[1]?.text);
+    expect(OUTCOME.diffLines.map((l) => l.text)).toEqual([
+      OUTCOME.opener,
+      `…${OUTCOME.reindentedLines} lines re-indented`,
+      ...OUTCOME.closers,
+    ]);
     expect(engine.rollbackMutationText(mutatedSource, rollbackRecord), "rollback").toBe(d.source);
     const before = await engine.fingerprintText(d.source);
     const after = await engine.fingerprintText(engine.rollbackMutationText(mutatedSource, rollbackRecord));

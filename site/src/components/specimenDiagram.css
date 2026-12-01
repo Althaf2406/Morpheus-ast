@@ -1,10 +1,4 @@
-.specimen {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--s2);
-  margin: var(--s6) 0 0;
-  padding: 0;
-}
+/* Specimen panels: no outer borders. Hairlines are single-side 1px token borders. */
 .specimen-sr {
   position: absolute;
   width: 1px;
@@ -14,22 +8,17 @@
   white-space: nowrap;
 }
 .specimen-panel {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--s1);
   min-width: 0;
-  padding: var(--s2);
-  background: var(--serious-panel);
-  border: 1px solid var(--serious-edge);
-  border-radius: var(--s1);
+  padding: var(--s1) 0;
 }
-/* Fixed sizes reserve the layout from first paint: steps never change geometry. */
-.specimen-code,
-.specimen-engine,
-.specimen-chips { height: calc(var(--s8) * 4); }
-.specimen-outcome { height: calc(var(--s8) * 3); }
 .specimen-label {
   margin: 0;
+  padding-bottom: var(--s1);
+  border-bottom: 1px solid var(--serious-edge);
   font-family: "IBM Plex Mono", monospace;
   font-size: var(--fs-12);
   color: var(--serious-muted);
@@ -44,10 +33,32 @@
   line-height: 1.5;
   color: var(--serious-text);
 }
-.specimen-line { display: block; white-space: pre; }
-.specimen-line--risky {
-  color: var(--gothic-accent);
-  font-weight: 400;
+/* Code lines soft-wrap with a hanging indent, so no token is cut at the panel edge. */
+.specimen-line {
+  display: grid;
+  grid-template-columns: var(--s3) minmax(0, 1fr);
+  column-gap: var(--s1);
+}
+.specimen-gutter {
+  position: relative;
+  text-align: right;
+  color: var(--serious-muted);
+}
+.specimen-code-text {
+  padding-left: var(--s3);
+  text-indent: calc(-1 * var(--s3));
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.specimen-line--risky .specimen-code-text { color: var(--gothic-accent); }
+.specimen-line--risky .specimen-gutter::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--s1);
+  width: calc(var(--s1) / 2);
+  height: calc(var(--s1) / 2);
+  background: var(--gothic-accent);
 }
 .specimen-finding,
 .specimen-badge {
@@ -56,13 +67,23 @@
   font-size: var(--fs-14);
   color: var(--serious-accent);
 }
+.specimen-finding {
+  padding-top: var(--s1);
+  border-top: 1px solid var(--serious-edge);
+}
+.specimen-engine {
+  padding-left: var(--s2);
+  border-left: 1px solid var(--serious-edge);
+}
 .specimen-engine-title {
   font-size: var(--fs-14);
   color: var(--serious-text);
 }
 .specimen-stages {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  justify-content: space-between;
   gap: var(--s1);
   margin: 0;
   padding: 0;
@@ -82,20 +103,12 @@
   content: counter(stage) ". ";
   color: var(--serious-muted);
 }
-.specimen-diff-del { color: var(--serious-muted); }
-.specimen-diff-add { color: var(--serious-accent); white-space: pre; }
-.specimen-diff-del { white-space: pre; }
-.specimen-chips {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--s1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.specimen-stage[data-lit="true"] { border-color: var(--serious-accent); }
+.specimen-outcome {
+  padding-top: var(--s2);
+  border-top: 1px solid var(--serious-edge);
 }
-.specimen-chips li { flex: 1; display: flex; min-height: 0; }
-@media (min-width: 900px) {
-  .specimen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .specimen-outcome { grid-column: 1 / -1; }
-}
+.specimen-diff-add,
+.specimen-diff-note { display: block; white-space: pre; }
+.specimen-diff-add { color: var(--serious-accent); }
+.specimen-diff-note { color: var(--serious-muted); }
