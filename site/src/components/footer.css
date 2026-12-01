@@ -1,3 +1,23 @@
+.site-footer {
+  margin-top: var(--s4);
+  color: var(--serious-muted);
+  font-size: var(--fs-14);
+}
+.site-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s1) var(--s3);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--s3);
+}
+.site-footer p {
+  margin: 0;
+}
+@media (max-width: 720px) {
+  .site-footer-row { flex-direction: column; text-align: left; }
+}
 .site-footer-links {
   display: flex;
   flex-wrap: wrap;

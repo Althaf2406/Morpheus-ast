@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildAppUrl, formatRepoSlug, parseRepoReference } from "./repoLink";
-
-const NECRO_URL = "https://necro-compiler.vercel.app";
-const INFRA_URL = "https://infrashield-3d.vercel.app";
+import { INFRA_URL, NECRO_URL } from "./urls";
 
 describe("parseRepoReference", () => {
   it("parses the owner/repo form", () => {

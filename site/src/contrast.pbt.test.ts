@@ -45,6 +45,15 @@ const specimenPairs: Pair[] = [
   { fg: "--gothic-bg", bg: "--ember", min: BODY },
   { fg: "--tag-yellow", bg: "--tag-black", min: BODY },
   { fg: "--tag-yellow", bg: "--serious-bg", min: BODY },
+  { fg: "--serious-edge", bg: "--gothic-bg", min: BOUNDARY },
+  // CLI band (cliBand.css): text, label, prompt on its panel background
+  { fg: "--serious-text", bg: "--serious-panel", min: BODY },
+  { fg: "--serious-muted", bg: "--serious-panel", min: BODY },
+  { fg: "--serious-accent", bg: "--serious-panel", min: BODY },
+  // Hero primary CTA and footer link/text
+  { fg: "--serious-bg", bg: "--serious-accent", min: BODY },
+  { fg: "--serious-muted", bg: "--serious-bg", min: BODY },
+  { fg: "--serious-accent", bg: "--serious-bg", min: BODY },
 ];
 const declaredPairs: Pair[] = [...pairsFor("serious"), ...pairsFor("gothic"), ...specimenPairs];
 

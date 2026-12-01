@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { INFRA_URL, NECRO_URL } from "./WorldCard";
+import { INFRA_URL, NECRO_URL } from "../urls";
 import "./footer.css";
 
 const REPO_URL = "https://github.com/Althaf2406/Morpheus-ast";
@@ -7,7 +7,6 @@ const REPO_URL = "https://github.com/Althaf2406/Morpheus-ast";
 export function Footer(): ReactElement {
   return (
     <footer className="site-footer">
-      <div className="gradient-rule" />
       <div className="site-footer-row">
         <p className="site-footer-event">Kiroween 2026 · Skeleton Crew</p>
         <p className="site-footer-license">MIT license</p>

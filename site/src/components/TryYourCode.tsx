@@ -1,10 +1,9 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { REPO_FORMAT_HINT, buildAppUrl, parseRepoReference } from "../repoLink";
+import { INFRA_URL, NECRO_URL } from "../urls";
 import "./tryYourCode.css";
 
-const NECRO_URL = "https://necro-compiler.vercel.app";
-const INFRA_URL = "https://infrashield-3d.vercel.app";
 const EXAMPLES: readonly string[] = ["sindresorhus/p-limit", "expressjs/cors", "sindresorhus/ky"];
 
 export function TryYourCode() {
@@ -27,7 +26,7 @@ export function TryYourCode() {
   };
 
   return (
-    <section className="section try-code" aria-labelledby="try-code-title">
+    <section id="try-code" className="section try-code" aria-labelledby="try-code-title">
       <p className="eyebrow">Bring your own repo</p>
       <h2 id="try-code-title" className="section-title">
         Try it on your own code

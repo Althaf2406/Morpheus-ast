@@ -1,0 +1,430 @@
+{
+  "pbtResults": {
+    "3.2 Write property test for the reducer": {
+      "status": "passed",
+      "lastRunTimestamp": 1796121558904
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `site/src/urls.ts` exporting `NECRO_URL` and `INFRA_URL`": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043340
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120065783
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120121701
+      }
+    ],
+    "1.2 Create `site/src/components/specimenData.ts`": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043373
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120122317
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121326716
+      }
+    ],
+    "2.1 Add rule R9 to `scripts/check-boundaries.mjs`": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043401
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121422854
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121484810
+      }
+    ],
+    "3.1 Create `site/src/components/sequenceReducer.ts`": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043427
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121485309
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121521503
+      }
+    ],
+    "4.1 Create `site/src/components/SpecimenDiagram.tsx` and `specimenDiagram.css`": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043453
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121571196
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121683659
+      }
+    ],
+    "4.2 Rewrite `site/src/components/Hero.tsx`": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043479
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121683697
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121828254
+      }
+    ],
+    "5.1 Create `PauseControl.tsx` and `SpineLine.tsx` in `site/src/components/`": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043509
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121954050
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122018881
+      }
+    ],
+    "5.2 Create `site/src/components/BodyVideo.tsx`": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043539
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122019243
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122096509
+      }
+    ],
+    "5.3 Create `site/src/components/BodiesSection.tsx` and `bodiesSection.css`": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043565
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122097150
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122224821
+      }
+    ],
+    "6.1 Create `site/src/components/CliBand.tsx` and `cliBand.css`": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043592
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122357947
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122427085
+      }
+    ],
+    "7.1 Update `site/src/App.tsx` and `site/src/components/` section files": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043618
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122427604
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122530083
+      }
+    ],
+    "7.2 Update `site/src/site.css` and `site/src/sections.css`": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043647
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122530531
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122651888
+      }
+    ],
+    "8. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043667
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122652626
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122666459
+      }
+    ],
+    "9.1 Rewrite `.kiro/steering/site-design-system.md`": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043685
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122666502
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122749725
+      }
+    ],
+    "10.1 Extend existing tests to cover the new files": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043706
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122748942
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122820349
+      }
+    ],
+    "10.4 Extend `site/src/a11y.test.tsx`": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043728
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122819824
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122864112
+      }
+    ],
+    "11. Final checkpoint - Run quality gates": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120043750
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122864169
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122893894
+      }
+    ],
+    "1.3 Write engine verification test `site/src/specimenData.engine.test.ts`": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120058660
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121327006
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121422309
+      }
+    ],
+    "3.2 Write property test for the reducer": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120059645
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121521881
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121570727
+      }
+    ],
+    "4.3 Write unit tests for Hero and SpecimenDiagram": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120060640
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121828327
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121953857
+      }
+    ],
+    "5.5 Write unit tests for BodiesSection": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796120061035
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122224885
+      },
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122357117
+      }
+    ],
+    "1. Extract URL constants and create the specimen data module": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121326742
+      }
+    ],
+    "2. Add the boundary allowance for site test files": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121484833
+      }
+    ],
+    "3. Implement the sequence reducer": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121521552
+      }
+    ],
+    "4. Build the Hero and Specimen_Diagram": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796121828287
+      }
+    ],
+    "5. Build the Bodies_Section": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122224852
+      }
+    ],
+    "6. Build the CLI_Band": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122427110
+      }
+    ],
+    "7. Wire the page and update styles": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122651917
+      }
+    ],
+    "9. Update the steering file": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122749746
+      }
+    ],
+    "10. Extend static-analysis and accessibility tests": [
+      {
+        "executionId": "3d88aa8f-c502-4e9c-9037-163ef86148b8",
+        "chatSessionId": "sess_f77daf38-b7d7-475d-b73c-aa9ddb82d9ea",
+        "timestamp": 1796122864141
+      }
+    ]
+  }
+}

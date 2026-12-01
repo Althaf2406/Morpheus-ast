@@ -1,0 +1,101 @@
+.specimen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2);
+  margin: var(--s6) 0 0;
+  padding: 0;
+}
+.specimen-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.specimen-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+  padding: var(--s2);
+  background: var(--serious-panel);
+  border: 1px solid var(--serious-edge);
+  border-radius: var(--s1);
+}
+/* Fixed sizes reserve the layout from first paint: steps never change geometry. */
+.specimen-code,
+.specimen-engine,
+.specimen-chips { height: calc(var(--s8) * 4); }
+.specimen-outcome { height: calc(var(--s8) * 3); }
+.specimen-label {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: var(--fs-12);
+  color: var(--serious-muted);
+}
+.specimen-pre {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: var(--fs-12);
+  line-height: 1.5;
+  color: var(--serious-text);
+}
+.specimen-line { display: block; white-space: pre; }
+.specimen-line--risky {
+  color: var(--gothic-accent);
+  font-weight: 400;
+}
+.specimen-finding,
+.specimen-badge {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: var(--fs-14);
+  color: var(--serious-accent);
+}
+.specimen-engine-title {
+  font-size: var(--fs-14);
+  color: var(--serious-text);
+}
+.specimen-stages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: stage;
+}
+.specimen-stage {
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--serious-edge);
+  border-radius: var(--s1);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: var(--fs-14);
+  color: var(--serious-text);
+  counter-increment: stage;
+}
+.specimen-stage::before {
+  content: counter(stage) ". ";
+  color: var(--serious-muted);
+}
+.specimen-diff-del { color: var(--serious-muted); }
+.specimen-diff-add { color: var(--serious-accent); white-space: pre; }
+.specimen-diff-del { white-space: pre; }
+.specimen-chips {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.specimen-chips li { flex: 1; display: flex; min-height: 0; }
+@media (min-width: 900px) {
+  .specimen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .specimen-outcome { grid-column: 1 / -1; }
+}

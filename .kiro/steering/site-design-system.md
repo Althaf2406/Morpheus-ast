@@ -2,8 +2,8 @@
 inclusion: fileMatch
 fileMatchPattern: site/**
 ---
-# Site: "Two Worlds" Design System
-This file governs every visual and copy change in `site/`. The landing page presents one AST engine and its two applications. The left or top half is the serious cloud-resilience tool (InfraShield). The right or bottom half is the gothic dungeon game (Necro Compiler). Nothing under `packages/morpheus-ast-core/`, `apps/infrashield-chaos/` or `apps/necro-compiler-game/` is changed for site work.
+# Site: "Three Bodies" Design System
+This file governs every visual and copy change in `site/`. The landing page presents one AST engine and its three bodies: the gothic dungeon game (Necro Compiler), the serious cloud-resilience tool (InfraShield) and the morpheus CLI. The page palettes are still split into a serious and a gothic set. Nothing under `packages/morpheus-ast-core/`, `apps/infrashield-chaos/` or `apps/necro-compiler-game/` is changed for site work.
 
 ## Verified copy
 - All copy, counts, file paths, commands and captured output on the page are verified against the repository before they are written.
@@ -17,7 +17,7 @@ This file governs every visual and copy change in `site/`. The landing page pres
 - A value is never defined in a second place.
 
 ## Color tokens
-Serious half (palette follows `infrashield-design-system.md`):
+Serious palette (palette follows `infrashield-design-system.md`):
 | Token | Hex | Use |
 |---|---|---|
 | --serious-bg | #0b0d0c | Half background |
@@ -27,7 +27,7 @@ Serious half (palette follows `infrashield-design-system.md`):
 | --serious-muted | #9a9a8c | Secondary text (6.8:1 on bg) |
 | --serious-accent | #ffa83a | Links and accents (10:1 on bg) |
 
-Gothic half (palette follows `necro-design-system.md`):
+Gothic palette (palette follows `necro-design-system.md`):
 | Token | Hex | Use |
 |---|---|---|
 | --gothic-bg | #07050a | Half background |
@@ -78,21 +78,27 @@ Property 11 reads this list. Every `font-family` name in `site/**/*.css` must ap
 ## Type scale (px)
 12, 14, 16, 18, 24, 32, 56. No other font sizes. Tokens: `--fs-12`, `--fs-14`, `--fs-16`, `--fs-18`, `--fs-24`, `--fs-32`, `--fs-56`. Body text is 16 and never below 14, except 12 for secondary command annotations.
 
-## Hero and Anatomy
-- Hero: the headline block is left-aligned. A mono, uppercase, letter-spaced label with the product name `morpheus-ast` sits in the eyebrow above the h1. The h1 reads "One skeleton. Two worlds." in Fraunces.
-- Anatomy ("Anatomy of the skeleton") is a specimen diagram: a spine of four stages (Parse, Analyze, Mutate, Verify with SHA-256), each with a numbered callout and one line that the core really implements. Three branches lead to the NECRO-COMPILER ember plaque, the InfraShield 3D yellow-on-black ID tag and the morpheus CLI mono chip, each with a real repo path. The spine is horizontal from 900px and vertical below.
-- The sentence under the diagram describes only what `pnpm run lint:boundaries` enforces.
+## Hero, Bodies and Anatomy
+- Hero: left-aligned. A mono, uppercase, letter-spaced eyebrow (`morpheus-ast · Kiroween 2026 · Skeleton Crew`) sits above the h1 "One bug, three bodies" (Fraunces). The headline "Find it. Measure it. Fix it. Undo it." and one sub-headline follow. CTAs: "Try it on your own code" (to try-your-code) and "Watch the demo" (`href="#demo"`).
+- Specimen diagram (in the Hero): code panel, engine node (Parse, Analyze, Mutate, Verify), three body chips (each an `<a>` to its body), and an outcome strip with the try/catch diff and the badge "rollback verified · SHA-256 identical". It plays once in about 4s and stays in the final state. Under reduced motion it renders the final state on first paint. All strings come from one typed data module, and a test compares them with `createEngine()` output on the sample repo.
+- Bodies section: `id="demo"`, h2 "Three bodies, one skeleton" (left-aligned). Two full-bleed Body_Videos side by side (`autoplay muted loop playsinline preload="none"`, webp poster, fixed 16:9 frames in a 32:9 row, sources load near the viewport, paused by IntersectionObserver when off screen). Under reduced motion or on load error only the poster `<img>` shows. Below 720px the videos stack and Hover_Expand is off.
+- A vertical Spine_Line (`aria-hidden`) with square node dots sits between the videos. Hover or focus on a half raises its `flex-grow` from 1 to 1.35.
+- Each video has a small square Pause_Control with the label "Pause <name> video" or "Resume <name> video" and the `--focus` ring. It is not rendered under reduced motion.
+- Captions sit bottom-left over the video. "Enter the crypt →" is an `--ember` iron plaque. "Open the control room →" is a `--tag-yellow` on `--tag-black` ID tag. No pills.
+- CLI_Band (below the videos): starts typing `pnpm morpheus scan owner/repo` when it scrolls into view, then shows three result lines under the label "Body 3 · morpheus CLI". Reduced motion shows it fully typed. Its `min-height` is reserved from first paint.
+- Anatomy ("Anatomy of the skeleton") is a specimen diagram: a spine of four stages (Parse, Analyze, Mutate, Verify with SHA-256), each with a numbered callout and one line that the core really implements. Three branches lead to the NECRO-COMPILER ember plaque, the InfraShield 3D ID tag and the morpheus CLI mono chip, each with a real repo path. The spine is horizontal from 900px and vertical below.
+- The sentence under the anatomy diagram describes only what `pnpm run lint:boundaries` enforces.
+- All section headings are left-aligned. No `<hr>` or divider element between sections. The page is the Three Bodies design only; the earlier split-hero wording appears nowhere under `site/`.
 
 ## Spacing
 `--s1` 8, `--s2` 16, `--s3` 24, `--s4` 32, `--s6` 48, `--s8` 64 (px). Use no other spacing values.
 
 ## Motion
 - Tokens: `--dur-fast` 150ms, `--dur-expand` 400ms. No duration exceeds 400ms.
-- Hover_Expand uses a `grid-template-columns` or `flex-grow` transition of at most 400ms (`--dur-expand`).
-- All other animation touches only `transform` and `opacity`.
-- Hero hairline: 1.5px non-scaling bone (`--serious-text`) strokes, circle nodes of radius 3 to 4 with `--serious-panel` fill. It plays one draw-in on load (edges `scaleY` plus `opacity`, nodes `opacity`, staggered by `--dur-fast`, each `--dur-expand`, total under 2s, `animation-fill-mode: both`). It is hidden below 900px and tracks the column boundary on expand.
-- A single `@media (prefers-reduced-motion: reduce)` block in `site.css` zeroes `transition-duration` and `animation-duration` and disables the hairline draw-in and pulse.
-- Content is visible on load without waiting for an animation. No auto-playing animation runs longer than 5 seconds without a pause control.
+- Hover_Expand uses a `flex-grow` transition of `--dur-expand` (400ms, the cap).
+- All other animation touches only `transform` and `opacity`. The specimen sequence is one pass of about 4s, with each step at most 400ms.
+- A single `@media (prefers-reduced-motion: reduce)` block in `site.css` zeroes `transition-duration` and `animation-duration` and disables the specimen sequence, CLI typing and video autoplay.
+- Content is visible on load without waiting for an animation. No auto-playing animation runs longer than 5 seconds without a pause control. Looping videos have one.
 - Hover and keyboard focus trigger Hover_Expand equally.
 
 ## Anti-slop rules
@@ -110,8 +116,9 @@ Reject any change that does one of these:
 ## Accessibility
 - Landmarks `<header>`, `<main>`, `<footer>`. Exactly one `<h1>`. No skipped heading levels.
 - Visible focus ring (`--focus`) on every interactive element. All controls work by keyboard alone.
-- Hero previews have non-empty `alt`, numeric `width` and `height`. Hero images use `fetchpriority="high"`. Images below the fold use `loading="lazy"`.
+- Poster images and videos have non-empty `alt` or `aria-label`. Poster `<img>` elements have numeric `width` and `height` and `loading="lazy"`. The Hero has no image, so it loads no preview.
 - No horizontal scrolling at 320px. Wide code blocks scroll inside a focusable, labeled region.
+- The page passes an axe-core test in the default and reduced-motion states (`site/src/a11y.test.tsx`).
 - Errors appear in an `aria-live="polite"` region and keep the entered value.
 
 ## File size and Quality_Gates

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
-import { INFRA_URL, NECRO_URL } from "../WorldCard";
+import { INFRA_URL, NECRO_URL } from "../../urls";
 import { BuiltWithKiro, FEATURES } from "../BuiltWithKiro";
 import { Footer } from "../Footer";
 import { Hero } from "../Hero";
@@ -10,9 +10,7 @@ afterEach(cleanup);
 describe("Hero", () => {
   it("renders the heading", () => {
     render(<Hero />);
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
-      "One skeleton. Two worlds.",
-    );
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("One bug, three bodies");
   });
 });
 

@@ -1,6 +1,8 @@
 import type { ReactElement } from "react";
 import { Anatomy } from "./components/Anatomy";
+import { BodiesSection } from "./components/BodiesSection";
 import { BuiltWithKiro } from "./components/BuiltWithKiro";
+import { CliBand } from "./components/CliBand";
 import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
 import { ScanSnippet } from "./components/ScanSnippet";
@@ -14,6 +16,8 @@ export function App(): ReactElement {
       <Hero />
       <main id="main" tabIndex={-1}>
         <TryYourCode />
+        <BodiesSection />
+        <CliBand />
         <Anatomy />
         <ScanSnippet />
         <BuiltWithKiro />

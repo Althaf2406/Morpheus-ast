@@ -75,6 +75,15 @@ describe("anti-slop static guards", () => {
     expect(css).toMatch(/@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)\s*\{/);
   });
 
+  it("declares exactly one prefers-reduced-motion block in site.css", () => {
+    const css = read(join(siteRoot, "src", "site.css"));
+    const blocks = css.match(/@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/g) ?? [];
+    expect(blocks).toHaveLength(1);
+  });
+  it("walks the nested component CSS files it is meant to guard", () => {
+    const names = cssFiles.map((p) => p.split("/").pop());
+    for (const n of ["specimenDiagram.css", "specimenChips.css", "bodiesSection.css", "bodyVideo.css", "cliBand.css", "hero.css", "footer.css"]) expect(names).toContain(n);
+  });
   it("keeps every hand-written site file at most 150 lines", () => {
     const files = [
       ...srcFiles,

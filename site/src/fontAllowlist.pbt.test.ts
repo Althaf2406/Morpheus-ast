@@ -59,6 +59,10 @@ describe("font allowlist", () => {
     expect(total).toBeGreaterThan(0);
   });
 
+  it("glob reaches the nested component CSS files (recursive, not a fixed list)", () => {
+    const names = Object.keys(cssFiles).map((f) => f.split("/").pop());
+    for (const n of ["specimenDiagram.css", "specimenChips.css", "bodiesSection.css", "bodyVideo.css", "cliBand.css", "hero.css", "footer.css"]) expect(names).toContain(n);
+  });
   it("every site CSS font-family names only allowlisted families or generic fallbacks", () => {
     for (const [file, css] of Object.entries(cssFiles)) {
       expect({ file, bad: violations(css, allowlist) }).toEqual({ file, bad: [] });

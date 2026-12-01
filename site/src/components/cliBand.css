@@ -1,0 +1,57 @@
+/* CLI_Band: slim full-width terminal band. Tokens only; height reserved from first paint. */
+.cli-band {
+  width: 100%;
+  /* label + command + three result lines, each one --s3 tall, plus vertical padding */
+  min-height: calc(var(--s3) * 7);
+  padding: var(--s3) var(--s3);
+  text-align: left;
+  background: var(--serious-panel);
+  color: var(--serious-text);
+  border-top: 1px solid var(--serious-edge);
+  border-bottom: 1px solid var(--serious-edge);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: var(--fs-14);
+  line-height: var(--s3);
+}
+.cli-band p,
+.cli-band ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cli-band-label {
+  color: var(--serious-muted);
+  font-size: var(--fs-12);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.cli-band-command {
+  min-height: var(--s3);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cli-band-prompt {
+  color: var(--serious-accent);
+}
+.cli-band-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.cli-band-results[data-done="false"] {
+  visibility: hidden;
+}
+.cli-band-line {
+  min-height: var(--s3);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .cli-band {
+    padding: var(--s3) var(--s2);
+  }
+}

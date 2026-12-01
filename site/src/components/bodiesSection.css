@@ -1,0 +1,103 @@
+/* Bodies_Section parts: Pause_Control and Spine_Line. Tokens only. */
+.pause-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--s4);
+  height: var(--s4);
+  padding: 0;
+  border: 1px solid var(--serious-edge);
+  border-radius: 0;
+  background: var(--serious-bg);
+  color: var(--serious-text);
+  cursor: pointer;
+}
+.pause-control:hover {
+  border-color: var(--serious-accent);
+  color: var(--serious-accent);
+}
+.pause-control:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.pause-control-glyph {
+  width: var(--s2);
+  height: var(--s2);
+}
+
+.spine-line {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  align-self: stretch;
+  flex: 0 0 var(--s2);
+  pointer-events: none;
+}
+.spine-line::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px solid var(--serious-edge);
+}
+.spine-node {
+  position: relative;
+  width: var(--s1);
+  height: var(--s1);
+  border: 1px solid var(--serious-edge);
+  background: var(--serious-bg);
+}
+
+/* Bodies_Section layout: full-bleed row, Hover_Expand via flex-grow. */
+.bodies-head {
+  padding-bottom: var(--s3);
+}
+.bodies-head .section-title {
+  margin: 0;
+  text-align: left;
+}
+.bodies-row {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  aspect-ratio: 32 / 9; /* two 16/9 frames side by side: row height never changes on expand */
+  overflow: hidden;
+  background: var(--serious-bg);
+}
+.bodies-half {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  transition: flex-grow var(--dur-expand) ease;
+}
+.bodies-row[data-expanded="necro"] .bodies-half--necro,
+.bodies-row[data-expanded="infra"] .bodies-half--infra {
+  flex-grow: 1.35;
+}
+.bodies-row .spine-line {
+  background: var(--serious-bg);
+}
+@media (max-width: 720px) {
+  .bodies-row {
+    flex-direction: column;
+    align-items: stretch;
+    aspect-ratio: auto;
+    overflow: visible;
+  }
+  .bodies-half,
+  .bodies-row[data-expanded] .bodies-half {
+    flex: 0 0 auto;
+    height: auto;
+    transition: none;
+  }
+  .bodies-row .spine-line {
+    flex: 0 0 var(--s6);
+    align-self: center;
+    width: var(--s2);
+  }
+}

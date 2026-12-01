@@ -2,13 +2,15 @@ import { existsSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as fc from "fast-check";
-import { HALVES } from "./components/Hero";
 
 // Resolved from the site package root (vitest runs with cwd = site/).
 const PUBLIC_DIR = resolve(process.cwd(), "public");
 const PREVIEWS_DIR = resolve(PUBLIC_DIR, "previews");
 
-const previewSrcs: readonly string[] = HALVES.map((half) => half.previewSrc);
+const previewSrcs: readonly string[] = [
+  "/previews/infrashield-preview.webp",
+  "/previews/necro-preview.webp",
+];
 
 describe("preview asset references", () => {
   // Feature: landing-two-worlds, Property 14: Every referenced preview image exists on disk

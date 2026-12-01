@@ -64,6 +64,10 @@ describe("Property 12: color literals only in the :root token block", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("scan reaches the nested component CSS files (recursive, not a fixed list)", () => {
+    const names = cssFiles(SRC).map((f) => f.split("/").pop());
+    for (const n of ["specimenDiagram.css", "specimenChips.css", "bodiesSection.css", "bodyVideo.css", "cliBand.css", "hero.css", "footer.css"]) expect(names).toContain(n);
+  });
   it("site.css :root block does define color tokens (scan is meaningful)", () => {
     const raw = readFileSync(join(SRC, "site.css"), "utf8");
     expect(hasColorLiteral(raw)).toBe(true);

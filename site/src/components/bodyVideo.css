@@ -1,0 +1,60 @@
+/* Body_Video: fixed 16/9 frame, overlaid Caption_CTA and Pause_Control. Tokens only. */
+.body-video {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--serious-bg);
+}
+.body-video-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 720px) {
+  .body-video {
+    flex: 1 1 auto;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+.body-video-cta {
+  position: absolute;
+  left: var(--s2);
+  bottom: var(--s2);
+  max-width: calc(100% - var(--s8));
+  padding: var(--s1) var(--s2);
+  border-radius: 0;
+  text-align: left;
+  text-decoration: none;
+  font-size: var(--fs-18);
+  line-height: 1.2;
+}
+.body-video-cta--necro {
+  color: var(--gothic-bg);
+  background: var(--ember);
+  border: 2px solid var(--gothic-bg);
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+}
+.body-video-cta--infra {
+  color: var(--tag-yellow);
+  background: var(--tag-black);
+  border: 2px solid var(--tag-yellow);
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+}
+.body-video-cta:hover {
+  text-decoration: underline;
+}
+.body-video-cta:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.body-video-pause {
+  position: absolute;
+  right: var(--s2);
+  bottom: var(--s2);
+}

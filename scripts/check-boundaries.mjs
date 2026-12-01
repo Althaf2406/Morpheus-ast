@@ -14,6 +14,8 @@
  *       src/index, src/contracts or morpheus-ast-core/contracts.
  *   R7. packages/morpheus-ast-core must never import from packages/morpheus-cli.
  *   R8. packages/morpheus-cli (src and tests) must not contain the TypeScript `any` type.
+ *   R9. site/ may import morpheus-ast-core only from site/**\/*.test.ts, and only via the bare entry,
+ *       src/index or src/contracts (predicate in scripts/site-import-rule.mjs).
  *
  * Plain Node, no dependencies. Exit code 1 on any violation.
  */
@@ -21,6 +23,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, relative, resolve, dirname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isAllowedSiteCoreImport } from "./site-import-rule.mjs";
 
 // BOUNDARY_ROOT lets tests point the checker at a fixture tree.
 const root = process.env.BOUNDARY_ROOT
@@ -133,6 +136,16 @@ for (const file of walk(join(cliDir, "src")).concat(walk(join(cliDir, "tests")))
   stripNonCode(src).split(/\r?\n/).forEach((line, i) => {
     if (ANY_RE.test(line)) violations.push(`R8 ${rel(file)}:${i + 1} uses the \`any\` type`);
   });
+}
+
+// R9: site/ may import core only from *.test.ts, and only via the bare entry, src/index or contracts
+for (const file of walk(join(root, "site"))) {
+  const src = readFileSync(file, "utf8");
+  for (const { spec, line } of specifiers(src)) {
+    if (!/morpheus-ast-core/.test(spec)) continue;
+    if (isAllowedSiteCoreImport(rel(file), spec)) continue;
+    violations.push(`R9 ${rel(file)}:${line} site imports a disallowed core path ("${spec}")`);
+  }
 }
 
 if (violations.length > 0) {

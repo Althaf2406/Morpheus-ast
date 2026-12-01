@@ -101,34 +101,6 @@ main {
   display: block;
   padding-bottom: var(--s4);
 }
-.section {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: var(--s6) var(--s3);
-}
-.eyebrow {
-  margin: 0 0 var(--s2);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: var(--fs-14);
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--serious-accent);
-}
-.section-title {
-  margin: 0 0 var(--s3);
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: var(--fs-32);
-  line-height: 1.15;
-}
-.gradient-rule {
-  height: 1px;
-  border: 0;
-  background: var(--serious-edge);
-}
-@media (max-width: 720px) {
-  .section { padding: var(--s4) var(--s2); }
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *,
@@ -137,11 +109,29 @@ main {
     transition-duration: 0s !important;
     animation-duration: 0s !important;
   }
-  .hairline-edges path,
-  .hairline-nodes circle {
-    animation: none !important;
-  }
-  .try-code-button:hover {
+  /* Specimen: final state on first paint, no movement */
+  .specimen-stage,
+  .specimen-chip,
+  .specimen-finding,
+  .specimen-badge,
+  .specimen-outcome .specimen-pre {
+    transition: none !important;
     transform: none !important;
   }
+  /* Video: poster only, no expand transition, no pending animation */
+  .bodies-half,
+  .body-video,
+  .body-video-media {
+    transition: none !important;
+    animation: none !important;
+  }
+  /* CLI typing: full command and result lines shown at once */
+  .cli-band-command,
+  .cli-band-results,
+  .cli-band-line {
+    transition: none !important;
+    animation: none !important;
+  }
+  .cli-band-results[data-done="false"] { visibility: visible; }
+  .try-code-button:hover { transform: none !important; }
 }

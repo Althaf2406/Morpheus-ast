@@ -1,88 +1,51 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { HALVES, Hero } from "../Hero";
-import { INFRA_URL, NECRO_URL } from "../WorldCard";
+import { cleanup, render, screen } from "@testing-library/react";
+import { Hero } from "../Hero";
+import { ENGINE_STAGES } from "../specimenData";
 
 afterEach(cleanup);
 
-function renderHero(): { container: HTMLElement; halves: HTMLElement[]; row: HTMLElement } {
-  const { container } = render(<Hero />);
-  const halves = Array.from(container.querySelectorAll<HTMLElement>("article.hero-half"));
-  const row = container.querySelector<HTMLElement>(".hero-halves");
-  if (row === null) throw new Error("hero-halves container missing");
-  return { container, halves, row };
-}
-
-function flags(halves: HTMLElement[]): (string | null)[] {
-  return halves.map((half) => half.getAttribute("data-expanded"));
-}
-
 describe("Hero", () => {
-  it("renders exactly one h1", () => {
-    renderHero();
+  it("renders exactly one h1 with the product label above it", () => {
+    const { container } = render(<Hero />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-  });
-
-  it("sets the h1 text and puts the product name in a label above it", () => {
-    const { container } = renderHero();
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("One skeleton. Two worlds.");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("One bug, three bodies");
     const brand = container.querySelector(".hero-brand");
     expect(brand?.textContent).toBe("morpheus-ast");
     expect(brand?.closest("h1")).toBeNull();
   });
-  it("renders two halves, serious first and gothic second", () => {
-    const { halves } = renderHero();
-    expect(halves).toHaveLength(2);
-    expect(halves[0]?.className).toContain("hero-half--serious");
-    expect(halves[1]?.className).toContain("hero-half--gothic");
+
+  it("shows the headline and sub-headline", () => {
+    render(<Hero />);
+    expect(screen.getByText("Find it. Measure it. Fix it. Undo it.")).toBeTruthy();
+    expect(
+      screen.getByText(/headless TypeScript engine that finds defects, computes their blast radius/),
+    ).toBeTruthy();
   });
 
-  it("draws the Hairline as an aria-hidden SVG with circle nodes and path edges", () => {
-    const { container } = renderHero();
-    const svg = container.querySelector(".hero-hairline svg");
-    expect(svg).not.toBeNull();
-    expect(svg?.getAttribute("aria-hidden")).toBe("true");
-    expect(svg?.querySelectorAll("circle").length).toBeGreaterThan(0);
-    expect(svg?.querySelectorAll("path").length).toBeGreaterThan(0);
-    for (const circle of Array.from(svg?.querySelectorAll("circle") ?? [])) {
-      const r = Number(circle.getAttribute("r"));
-      expect(r).toBeGreaterThanOrEqual(3);
-      expect(r).toBeLessThanOrEqual(4);
-    }
+  it("links the CTAs to the try-code section and the demo", () => {
+    render(<Hero />);
+    expect(screen.getByRole("link", { name: "Try it on your own code" }).getAttribute("href")).toBe("#try-code");
+    expect(screen.getByRole("link", { name: "Watch the demo" }).getAttribute("href")).toBe("#demo");
   });
 
-  it("starts with equal size and no half expanded", () => {
-    const { halves, row } = renderHero();
-    expect(row.getAttribute("data-expanded")).toBe("none");
-    expect(flags(halves)).toEqual(["false", "false"]);
+  it("has no video, no old world cards and includes the specimen diagram", () => {
+    const { container } = render(<Hero />);
+    expect(container.querySelector("video")).toBeNull();
+    expect(container.querySelector("article, img, .hero-half, .hairline")).toBeNull();
+    expect(container.querySelector("figure.specimen")).not.toBeNull();
   });
-
-  it.each([0, 1])("hover on half %i expands only that half and restores on leave", (index) => {
-    const { halves, row } = renderHero();
-    const target = halves[index];
-    if (target === undefined) throw new Error("half missing");
-    fireEvent.pointerEnter(target);
-    expect(flags(halves)).toEqual(halves.map((_, i) => String(i === index)));
-    expect(row.getAttribute("data-expanded")).toBe(HALVES[index]?.id);
-    fireEvent.pointerLeave(target);
-    expect(flags(halves)).toEqual(["false", "false"]);
-    expect(row.getAttribute("data-expanded")).toBe("none");
+  it("places the headline right after the h1 and has one sub-headline", () => {
+    const { container } = render(<Hero />);
+    const h1 = container.querySelector("h1");
+    expect(h1?.nextElementSibling?.textContent).toBe("Find it. Measure it. Fix it. Undo it.");
+    expect(h1?.nextElementSibling?.nextElementSibling?.className).toBe("hero-subtitle");
   });
-
-  it.each([0, 1])("focus on a link in half %i expands that half and restores on blur", (index) => {
-    const { halves, row } = renderHero();
-    const link = halves[index]?.querySelector("a");
-    if (!link) throw new Error("link missing");
-    fireEvent.focus(link);
-    expect(flags(halves)).toEqual(halves.map((_, i) => String(i === index)));
-    fireEvent.blur(link);
-    expect(flags(halves)).toEqual(["false", "false"]);
-    expect(row.getAttribute("data-expanded")).toBe("none");
-  });
-
-  it("links to both applications", () => {
-    renderHero();
-    expect(screen.getByRole("link", { name: "Enter InfraShield 3D" }).getAttribute("href")).toBe(INFRA_URL);
-    expect(screen.getByRole("link", { name: "Enter NECRO-COMPILER" }).getAttribute("href")).toBe(NECRO_URL);
+  it("embeds the four engine stages and the three chip links", () => {
+    const { container } = render(<Hero />);
+    const stages = [...container.querySelectorAll(".specimen-stage")].map((el) => el.textContent);
+    expect(stages).toEqual([...ENGINE_STAGES]);
+    expect(container.querySelectorAll("a.specimen-chip")).toHaveLength(3);
+    expect(container.querySelector("#demo")).toBeNull();
   });
 });

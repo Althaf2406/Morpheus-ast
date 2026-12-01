@@ -1,0 +1,51 @@
+/* Specimen_Diagram step states and chips. Only transform animates; text keeps full opacity so
+   every step stays at AA contrast. */
+.specimen-stage,
+.specimen-chip,
+.specimen-finding,
+.specimen-outcome .specimen-pre,
+.specimen-badge {
+  transition: transform var(--dur-expand) ease;
+}
+.specimen-stage[data-lit="false"],
+.specimen[data-step="0"] .specimen-finding,
+.specimen[data-step="0"] .specimen-outcome .specimen-pre,
+.specimen[data-step="1"] .specimen-outcome .specimen-pre {
+  transform: translateY(var(--s1));
+}
+.specimen:not([data-step="3"]) .specimen-chip,
+.specimen:not([data-step="3"]) .specimen-badge {
+  transform: translateY(var(--s1));
+}
+.specimen-chip {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--serious-edge);
+  border-radius: var(--s1);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: var(--fs-14);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.specimen-chip--necro {
+  background: var(--ember);
+  border-color: var(--ember);
+  color: var(--gothic-bg);
+}
+.specimen-chip--infra {
+  background: var(--tag-black);
+  border-color: var(--tag-yellow);
+  color: var(--tag-yellow);
+}
+.specimen-chip--cli {
+  background: var(--serious-bg);
+  color: var(--serious-text);
+}
+.specimen-chip:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.specimen-stage[data-lit="true"] { border-color: var(--serious-accent); }
