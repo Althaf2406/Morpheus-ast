@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { CandidateFile, LoadOutcome } from "../../adapter";
+import { tokensStyle } from "../../design/tokens";
 import { GitHubTab } from "./GitHubTab";
 import { LoadSummaryView } from "./LoadSummaryView";
 import { PasteTab } from "./PasteTab";
@@ -52,7 +53,7 @@ export function LoadDialog({ onLoad, onLoadGitHub, onClose, initialTab = "paste"
   };
 
   return (
-    <div className="load-backdrop">
+    <div className="load-backdrop" style={tokensStyle}>
       <div
         className="iw-panel load-dialog"
         role="dialog"

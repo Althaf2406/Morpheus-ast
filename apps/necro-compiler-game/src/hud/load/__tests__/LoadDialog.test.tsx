@@ -66,3 +66,12 @@ describe("LoadDialog submission", () => {
     expect(items).toEqual(["big.tstoo large", "a.pyunsupported"]);
   });
 });
+
+describe("LoadDialog design tokens", () => {
+  it("carries the --iw-* custom properties on the backdrop, outside .game-root", () => {
+    mount(vi.fn());
+    const backdrop = document.querySelector<HTMLElement>(".load-backdrop");
+    expect(backdrop).not.toBeNull();
+    expect(backdrop?.style.getPropertyValue("--iw-crypt")).not.toBe("");
+  });
+});

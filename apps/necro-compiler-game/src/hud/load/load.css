@@ -3,6 +3,7 @@
   position: fixed; inset: 0; z-index: 20;
   display: flex; align-items: center; justify-content: center;
   background: color-mix(in srgb, var(--iw-crypt) 70%, transparent);
+  font-family: var(--iw-font-body); color: var(--iw-bone);
 }
 .load-dialog {
   position: relative; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px);
